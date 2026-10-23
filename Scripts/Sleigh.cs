@@ -1,0 +1,370 @@
+using Godot;
+using System;
+using System.Linq;
+
+namespace SantaDrift;
+
+public partial class Sleigh : Node3D
+{
+    public bool IsPlayer;
+    public bool RemoteHuman;
+    public bool HumanControlled=>IsPlayer||RemoteHuman;
+    public DriveInput RemoteInput=DriveInput.Stopped;
+    private Label3D _nameTag;
+    public void RefreshName(){if(_nameTag!=null){_nameTag.Text=DriverName;_nameTag.Modulate=Paint;_nameTag.Visible=!IsPlayer;}}
+    public string DriverName = "Noel";
+    public Color Paint = Art.Red;
+    public int CharacterIndex,StyleIndex,TrimIndex,DecorationIndex;
+    public void RebuildAppearance()
+    {
+        if(Model!=null){RemoveChild(Model);Model.QueueFree();}
+        Model=Art.Sleigh(this,Paint,CharacterIndex,StyleIndex,TrimIndex,DecorationIndex);
+        Team?.SetStyle(UsesDogs,Paint);
+    }
+    public float Speed, TrackAngle, Progress, Stun, Boost, DriftCharge;
+    public const float TierOneTime=.85f,TierTwoTime=1.65f,TierThreeTime=2.6f;
+    public int DriftTier=>!Drifting?0:DriftCharge>=TierThreeTime?3:DriftCharge>=TierTwoTime?2:DriftCharge>=TierOneTime?1:0;
+    public int BoostTier {get;private set;}
+    public int LastReleasedTier {get;private set;}
+    public static Color TierColor(int tier)=>tier>=3?new("ff526b"):tier==2?new("ffd15c"):new("56cfff");
+    public static float TierDuration(int tier)=>tier>=3?2f:tier==2?1.3f:tier==1?.75f:0;
+    public float AiSpeed = 20, Lane;
+    public int NextGate = 1, CompletedLaps;
+    public bool Drifting;
+    public float FinishTime = -1;
+    public int Cargo { get; private set; } = 20;
+    public int DeliveredGifts { get; private set; }
+    public HolidayAbility Ability { get; private set; }
+    public float ShieldTime { get; private set; }
+    public float CookieTime { get; private set; }
+    private MeshInstance3D _shield;
+    public static string AbilityName(HolidayAbility ability) => ability switch {
+        HolidayAbility.Snowball=>"BOLA DE NEU", HolidayAbility.Shield=>"ESCUT DE GEL",
+        HolidayAbility.Cookies=>"GALETES TURBO", HolidayAbility.Coal=>"CARBÓ",
+        HolidayAbility.ReisGift=>"REGAL DELS REIS", _=>"CAP HABILITAT" };
+    public bool StoreAbility(HolidayAbility ability)
+    {
+        if(Ability!=HolidayAbility.None || ability==HolidayAbility.None || FinishTime>=0)return false;
+        Ability=ability;_abilityHeld=0;return true;
+    }
+    public HolidayAbility ConsumeAbility() { var held=Ability;Ability=HolidayAbility.None;return held; }
+    public void ActivateShield() { ShieldTime=6; _shield.Visible=true; }
+    public void ActivateCookies() { CookieTime=2.5f;Boost=Mathf.Max(Boost,2.5f); }
+    public bool BlockProjectile()
+    {
+        if(ShieldTime<=0)return false;
+        ShieldTime=0;_shield.Visible=false;return true;
+    }
+    public float AdjustedTime => FinishTime - DeliveredGifts;
+    public float Invulnerability, FireCooldown, TerrainLimit = 100, GripMultiplier = 1;
+    public string SurfaceName = "";
+    public bool Airborne { get; private set; }
+    public float VerticalVelocity { get; private set; }
+    public bool AirTrick { get; private set; }
+    public int JumpCount { get; private set; }
+    public int LandingCount { get; private set; }
+    private float _airTime, _jumpCooldown, _landingBounce;
+    public Node3D Model;
+    public DraftTeam Team;
+    public bool UsesDogs;
+    private Vector3 _motion;
+    private Vector3 _bumpVelocity;
+    private float _heading, _driftSide, _fireTimer, _steerInput;
+    private MeshInstance3D _leftSpark, _rightSpark;
+    private StandardMaterial3D _sparkMaterial;
+    private Node3D _cargoVisual;
+    private int _lastVisualCargo = -1;
+
+    public Vector3 Forward => new(-Mathf.Sin(_heading), 0, -Mathf.Cos(_heading));
+    public Vector3 PlanarVelocity => _motion + _bumpVelocity;
+    public (Vector3 from, Vector3 to) CollisionSegment
+    {
+        get { var center = Position + Basis.Y * .72f; return (center + Basis.Z * .55f, center - Basis.Z * 3.3f); }
+    }
+    public Vector3 AimDirection => (Forward + Vector3.Up * (Airborne ? Mathf.Clamp(VerticalVelocity / Mathf.Max(Speed, 8), -.25f, .4f) : SlopeAlongHeading())).Normalized();
+    public override void _Ready()
+    {
+        Model = Art.Sleigh(this, Paint,CharacterIndex,StyleIndex,TrimIndex,DecorationIndex);
+        Team=new DraftTeam { Dogs=UsesDogs, HarnessColor=Paint };AddChild(Team);
+        _cargoVisual = new Node3D(); AddChild(_cargoVisual); UpdateCargo();
+        _leftSpark = Art.Ball(this, new(-.66f, .2f, 1.1f), .16f, Art.Ice);
+        _rightSpark = Art.Ball(this, new(.66f, .2f, 1.1f), .16f, Art.Ice);
+        _leftSpark.Visible = _rightSpark.Visible = false;
+        _sparkMaterial=Art.Material(TierColor(1),true);_leftSpark.MaterialOverride=_rightSpark.MaterialOverride=_sparkMaterial;
+        _shield=Art.Ball(this,new(0,1,-1.4f),2.4f,new Color(.35f,.85f,1,.18f));
+        _shield.Scale=new(1, .8f, 1.55f);
+        var shieldMaterial=(StandardMaterial3D)_shield.MaterialOverride;
+        shieldMaterial.Transparency=BaseMaterial3D.TransparencyEnum.Alpha;
+        shieldMaterial.ShadingMode=BaseMaterial3D.ShadingModeEnum.Unshaded;
+        for(int ring=0;ring<2;ring++)
+        {
+            var rim=Art.Mesh(_shield,new TorusMesh {InnerRadius=2.37f,OuterRadius=2.42f,Rings=32,RingSegments=6},Vector3.Zero,Art.Ice,true);
+            if(ring==1)rim.RotationDegrees=new(90,0,0);
+        }
+        _shield.Visible=false;
+
+        {
+            var name = new Label3D { Text = DriverName, Position = new(0, 3.1f, 0), FontSize = 42, PixelSize = .009f, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Modulate = Paint, OutlineSize = 10 };
+            AddChild(name);_nameTag=name;RefreshName();
+        }
+    }
+
+    public void Reset(float t, float lane)
+    {
+        Reposition(t, lane);
+        Stun = Boost = DriftCharge = Progress = Invulnerability = FireCooldown = 0;
+        CompletedLaps = 0; NextGate = 1; FinishTime = -1; Drifting = false; _fireTimer = 2;
+        Cargo = 20; DeliveredGifts = 0; TerrainLimit = 100; GripMultiplier = 1; SurfaceName = ""; UpdateCargo();
+        JumpCount = LandingCount = 0;
+        BoostTier=LastReleasedTier=0;
+        Ability=HolidayAbility.None; ShieldTime=CookieTime=0;_shield.Visible=false;
+        FoundCaganer=false;
+        Model.Visible = true;
+        Team.Animate(0,0,false,false);
+    }
+
+    public void Reposition(float t, float lane)
+    {
+        TrackAngle = t; Lane = lane; Position = SnowTrack.Surface(t, lane);
+        _heading = SnowTrack.Heading(t); Rotation = new(0, _heading, 0);
+        _motion = _bumpVelocity = Vector3.Zero; Speed = 0; Boost = DriftCharge = 0; Drifting = false;
+        _steerInput=0;
+        BoostTier=0;
+        CookieTime=0;
+        Airborne = AirTrick = false; VerticalVelocity = _airTime = _jumpCooldown = _landingBounce = 0;
+    }
+
+    public bool SpendGift() { if (Cargo <= 0 || FinishTime >= 0) return false; TakeGifts(1); return true; }
+    public int TakeGifts(int amount) { if (FinishTime >= 0) return 0; int lost = Math.Min(Cargo, Math.Max(0, amount)); Cargo -= lost; UpdateCargo(); return lost; }
+    public void GiveGifts(int amount) { if (FinishTime >= 0) return; Cargo += Math.Max(0, amount); UpdateCargo(); }
+    public void Finish(float time)
+    {
+        if (FinishTime >= 0) return;
+        FinishTime = time; DeliveredGifts = Cargo; Speed = Boost = Stun = 0; Model.Visible = true;
+        ShieldTime=CookieTime=0;_shield.Visible=false;
+        Team?.Animate(0,0,false,false);
+    }
+    private void UpdateCargo()
+    {
+        if (_cargoVisual == null || _lastVisualCargo == Cargo) return;
+        _lastVisualCargo = Cargo;
+        foreach (var c in _cargoVisual.GetChildren()) { _cargoVisual.RemoveChild(c); c.QueueFree(); }
+        int visible = Math.Min(12, (Cargo + 1) / 2);
+        for (int i = 0; i < visible; i++)
+            Art.Present(_cargoVisual, new((i % 2 - .5f) * .52f, .95f + i / 4 * .43f, .37f + (i / 2 % 2) * .45f), i % 2 == 0 ? new("65d9b0") : Art.Gold, .42f);
+    }
+
+    public void Tick(float dt, Race race, bool autoDrive = false)
+    {
+        float previousAngle = TrackAngle;
+        Stun = Mathf.Max(0, Stun - dt); Boost = Mathf.Max(0, Boost - dt);
+        ShieldTime=Mathf.Max(0,ShieldTime-dt);CookieTime=Mathf.Max(0,CookieTime-dt);
+        _shield.Visible=ShieldTime>0;
+        if(Boost<=0)BoostTier=0;
+        _jumpCooldown = Mathf.Max(0, _jumpCooldown - dt); _landingBounce = Mathf.Max(0, _landingBounce - dt);
+        Invulnerability = Mathf.Max(0, Invulnerability - dt); FireCooldown = Mathf.Max(0, FireCooldown - dt);
+        race.ApplyTrackEffects(this, dt);
+        if (!HumanControlled || autoDrive) TickAi(dt, race);
+        else TickPlayer(dt, race);
+        Position += _bumpVelocity * dt;
+        _bumpVelocity *= Mathf.Exp(-4.5f * dt);
+        if (HumanControlled && !autoDrive) TrackAngle = SnowTrack.Nearest(Position);
+        UpdateVertical(dt, race, previousAngle, autoDrive);
+        // Ordered quarter-lap gates prevent farming the finish line or reversing for laps.
+        int gate = NextGate % 4;
+        float target = gate * Mathf.Pi / 2;
+        float angleError = Mathf.Abs(Mathf.AngleDifference(TrackAngle, target));
+        if (angleError < .12f && _motion.Dot(SnowTrack.Tangent(TrackAngle)) > 0)
+        {
+            NextGate++;
+            if (gate == 0)
+            {
+                CompletedLaps++;
+                if (CompletedLaps == Race.Laps && FinishTime < 0) Finish(race.Elapsed);
+            }
+        }
+        Progress = (NextGate - 1) * Mathf.Pi / 2 + Mathf.Clamp(Mathf.AngleDifference((NextGate - 1) % 4 * Mathf.Pi / 2, TrackAngle), -.3f, Mathf.Pi / 2);
+        AnimateModel(dt,race.Elapsed);
+    }
+
+    private void AnimateModel(float dt,float elapsed)
+    {
+        float slope = SlopeAlongHeading();
+        float pitch = Airborne ? Mathf.Clamp(VerticalVelocity * .035f, -.3f, .42f) : Mathf.Atan(slope);
+        float roll = Airborne ? 0 : SnowTrack.Bank(TrackAngle) * Mathf.Cos(Mathf.AngleDifference(_heading, SnowTrack.Heading(TrackAngle)));
+        Rotation = new(pitch, _heading, roll);
+        Model.Rotation = new(0, 0, Drifting ? _driftSide * -.12f : 0);
+        Model.Position = new(0, Mathf.Sin(elapsed * 11) * .018f * Mathf.Min(Speed / 10, 1) - Mathf.Sin(_landingBounce * 12) * .08f, 0);
+        if (Airborne && AirTrick) Model.Rotation = new(0, Mathf.Sin(_airTime * 8) * .35f, Mathf.Sin(_airTime * 8) * .15f);
+        Model.Visible = FinishTime >= 0 || Invulnerability <= 0 || (int)(Invulnerability * 12) % 2 == 0;
+        _leftSpark.Visible = _rightSpark.Visible = DriftTier>0 || Boost > 0;
+        int sparkTier=DriftTier>0?DriftTier:Math.Max(1,BoostTier);
+        var sparkColor=TierColor(sparkTier);_sparkMaterial.AlbedoColor=_sparkMaterial.Emission=sparkColor;
+        _leftSpark.Scale = _rightSpark.Scale = Vector3.One * (.65f+sparkTier*.35f)*(1+Mathf.Sin(elapsed*40)*.12f);
+        _shield.Visible=ShieldTime>0;RefreshName();
+        Team.Animate(dt,Speed*(CookieTime>0?1.3f:1),Airborne,Stun>0);
+    }
+
+    public void ApplyBodyImpulse(Vector3 impulse)
+    {
+        impulse.Y = 0;
+        float along = impulse.Dot(Forward);
+        float before = Speed;
+        Speed = Mathf.Clamp(Speed + along, 0, 42);
+        _motion += Forward * (Speed - before);
+        _bumpVelocity += impulse - Forward * along;
+        if (_bumpVelocity.Length() > 12) _bumpVelocity = _bumpVelocity.Normalized() * 12;
+    }
+
+    public void MoveForBodyContact(Vector3 correction)
+    {
+        Position += new Vector3(correction.X, 0, correction.Z);
+        TrackAngle = SnowTrack.Nearest(Position);
+        Lane = Mathf.Clamp((Position - SnowTrack.Point(TrackAngle)).Dot(SnowTrack.Side(TrackAngle)), -SnowTrack.HalfWidth - 1, SnowTrack.HalfWidth + 1);
+        var road = SnowTrack.Surface(TrackAngle, Lane);
+        Position = new(road.X, Airborne ? Position.Y : road.Y, road.Z);
+        Progress = (NextGate - 1) * Mathf.Pi / 2 + Mathf.Clamp(Mathf.AngleDifference((NextGate - 1) % 4 * Mathf.Pi / 2, TrackAngle), -.3f, Mathf.Pi / 2);
+    }
+
+    private void TickPlayer(float dt, Race race)
+    {
+        var controls=RemoteHuman?RemoteInput:race.OnlineMenuOpen?DriveInput.Stopped:DriveInput.Keyboard();
+        float steer = controls.Steer;
+        _steerInput=Mathf.MoveToward(_steerInput,steer,dt*(steer==0?9:5));
+        steer=_steerInput;
+        bool throttle = controls.Throttle;
+        bool brake = controls.Brake;
+        bool wantsDrift = controls.Drift && Speed > 8 && Stun <= 0 && !Airborne;
+        if (wantsDrift && !Drifting && steer != 0) { Drifting = true; _driftSide = Mathf.Sign(steer); }
+        if (Drifting && !wantsDrift)
+        {
+            int tier=DriftTier;
+            bool released=!controls.Drift&&!Airborne&&Stun<=0&&Speed>8;
+            if(released&&tier>0)
+            {
+                Boost=Mathf.Max(Boost,TierDuration(tier));BoostTier=LastReleasedTier=tier;
+                race.NotifyDriver(this,tier==3?"SUPERIMPULS VERMELL!":tier==2?"IMPULS DAURAT!":"IMPULS BLAU!",1);
+            }
+            Drifting = false; DriftCharge = 0;
+        }
+        if (Drifting) DriftCharge = Mathf.Min(TierThreeTime, DriftCharge + dt);
+        float t = SnowTrack.Nearest(Position);
+        var roadOffset = Position - SnowTrack.Point(t); roadOffset.Y = 0;
+        float roadDistance = roadOffset.Length();
+        // Voral de neu tova: frena progressivament i fa perdre una mica d'adherència.
+        float offroad=Mathf.SmoothStep(0,2.5f,Mathf.Max(0,roadDistance-SnowTrack.HalfWidth));
+        OffRoad=Airborne?0:offroad;
+        if(OffRoad>.25f&&SurfaceName.Length==0)SurfaceName="FORA DE PISTA · NEU TOVA";
+        float boostLimit=CookieTime>0||BoostTier==3?43:BoostTier==1?34:39;
+        float maxSpeed = Mathf.Lerp(Boost>0?boostLimit:28,19,offroad);
+        if (!Airborne) maxSpeed = Mathf.Min(maxSpeed, TerrainLimit);
+        if (Stun > 0) { maxSpeed = 0; Drifting = false; DriftCharge = 0; }
+        float acceleration = throttle && Stun <= 0 ? 14 : -5;
+        if (brake) acceleration = -24;
+        if (Boost > 0 && Stun <= 0) acceleration = BoostTier==3?36:BoostTier==1?28:32;
+        if (!Airborne && throttle && Stun <= 0) acceleration -= SlopeAlongHeading() * 7;
+        // Per sobre del límit (voral, neu fonda, final d'un impuls) es frena progressivament, no de cop.
+        Speed = Mathf.Max(0, Speed + Mathf.Min(acceleration, Speed > maxSpeed ? 0 : acceleration) * dt);
+        if (Speed > maxSpeed) Speed = Stun > 0 ? 0 : Mathf.MoveToward(Speed, maxSpeed, (18 + offroad * 8) * dt);
+        float turn = (Drifting ? 1.35f : 1.1f) * Mathf.Clamp(Speed / 11, 0, 1);
+        if (Airborne) turn *= .35f;
+        _heading += (Drifting ? steer * .72f + _driftSide * .48f : steer) * turn * dt;
+        float grip = Airborne ? 1.5f : (Drifting ? 3.1f : 9.5f) * GripMultiplier * (1 - OffRoad * .3f);
+        _motion = _motion.Lerp(Forward * Speed, 1 - Mathf.Exp(-grip * dt));
+        Position += _motion * dt;
+        CollideWithEdge(dt, race);
+    }
+
+    private void TickAi(float dt, Race race)
+    {
+        float old = TrackAngle;
+        // Slow for sharp corners and choose lines instead of following a fixed lane.
+        float bend = Mathf.Abs(Mathf.AngleDifference(SnowTrack.Heading(old), SnowTrack.Heading(old + .16f)));
+        float cruise = AiSpeed <= 0 ? 0 : Mathf.Clamp(AiSpeed - bend * 12, 15, AiSpeed);
+        float limit = Stun > 0 ? 0 : Mathf.Min(TerrainLimit, CookieTime>0?43:Boost > 0 ? 38 : cruise);
+        Speed = Mathf.MoveToward(Speed, limit, (Boost > 0 ? 26 : 16) * dt);
+        if (Stun > 0) Speed = 0;
+        float laneTarget = race.ChooseAiLane(this);
+        if (Stun <= 0 && AiSpeed > 0) Lane = Mathf.MoveToward(Lane, laneTarget, (GripMultiplier < .5f ? 1.5f : 5) * dt);
+        float derivative = (SnowTrack.Point(old + .001f) - SnowTrack.Point(old)).Length() / .001f;
+        TrackAngle = Mathf.PosMod(old + Speed / derivative * dt, Mathf.Tau);
+        var next = SnowTrack.Surface(TrackAngle, Lane); next.Y = Position.Y;
+        _motion = (next - Position) / dt;
+        Position = next;
+        _heading = SnowTrack.Heading(TrackAngle);
+        if (!IsPlayer && Stun <= 0)
+        {
+            if(Ability!=HolidayAbility.None)
+            {
+                _abilityHeld+=dt;
+                bool target=race.Racers.Any(r=>r!=this&&r.FinishTime<0&&r.Position.DistanceTo(Position)<28&&(r.Position-Position).Normalized().Dot(Forward)>.96f);
+                bool chaser=race.Racers.Any(r=>r!=this&&r.FinishTime<0&&r.Position.DistanceTo(Position)<16&&(r.Position-Position).Normalized().Dot(Forward)<-.85f);
+                bool use=Ability switch{
+                    HolidayAbility.Snowball=>target,HolidayAbility.Shield=>race.HasIncomingShot(this),
+                    HolidayAbility.Coal=>!Airborne&&(chaser||_abilityHeld>6),HolidayAbility.ReisGift=>true,
+                    _=>!Airborne&&bend<.35f};
+                if(use)race.UseAbility(this);
+            }
+            _fireTimer -= dt;
+            if (_fireTimer <= 0)
+            {
+                _fireTimer = 1.2f;
+                bool targetAhead = race.Racers.Any(r => r != this && r.FinishTime < 0 && r.Invulnerability <= 0 && r.Position.DistanceTo(Position) < 23 && r.Position.DistanceTo(Position) > 3 && (r.Position - Position).Normalized().Dot(Forward) > .96f);
+                if (Cargo > 5 && targetAhead && race.ThrowGift(this)) _fireTimer = 3.8f;
+            }
+        }
+    }
+
+    private float SlopeAlongHeading()
+    {
+        // Samples the banked surface in the actual driving direction, including sideways travel.
+        var surfaceForward = SnowTrack.SurfaceForward(TrackAngle, (Position - SnowTrack.Point(TrackAngle)).Dot(SnowTrack.Side(TrackAngle)));
+        float forwardSlope = surfaceForward.Y / Mathf.Max(new Vector2(surfaceForward.X, surfaceForward.Z).Length(), .1f);
+        var route = SnowTrack.Tangent(TrackAngle); route.Y = 0; route = route.Normalized();
+        return forwardSlope * Forward.Dot(route) + Mathf.Tan(SnowTrack.Bank(TrackAngle)) * Forward.Dot(SnowTrack.Side(TrackAngle));
+    }
+
+    private void UpdateVertical(float dt, Race race, float previousAngle, bool autoDrive)
+    {
+        float ground = SnowTrack.SurfaceAt(Position).Y;
+        float advance = Mathf.PosMod(TrackAngle - previousAngle, Mathf.Tau);
+        if (!Airborne && _jumpCooldown <= 0 && advance > .000001f && advance < .2f)
+        {
+            foreach (var j in SnowTrack.Jumps)
+            {
+                if (Mathf.PosMod(j.Lip - previousAngle, Mathf.Tau) > advance) continue;
+                if (Speed < 8) break;
+                float lane = (Position - SnowTrack.Point(TrackAngle)).Dot(SnowTrack.Side(TrackAngle));
+                Position = new(Position.X, Mathf.Max(Position.Y, SnowTrack.Surface(j.Lip - .0001f, lane).Y), Position.Z);
+                Airborne = true; AirTrick = false; _airTime = 0; _jumpCooldown = 1.7f;
+                VerticalVelocity = j.Impulse; Drifting = false; DriftCharge = 0; JumpCount++;
+                if (IsPlayer) race.Toast("SALT!  ·  ESPAI PER FER UN TRUC", .8f);
+                break;
+            }
+        }
+        if (!Airborne && ground < Position.Y - .7f) { Airborne = true; VerticalVelocity = 0; _airTime = 0; }
+        if (Airborne)
+        {
+            _airTime += dt;
+            if (!AirTrick && _airTime > .12f && Stun <= 0 && (!HumanControlled || (RemoteHuman?RemoteInput.Drift:Input.IsPhysicalKeyPressed(Key.Space))))
+            { AirTrick = true; if (IsPlayer) race.Toast("TRUC!  ·  IMPULS EN ATERRAR", .8f); }
+            VerticalVelocity -= 22 * dt;
+            Position += Vector3.Up * VerticalVelocity * dt;
+            if (Position.Y <= ground && VerticalVelocity < 0)
+            {
+                Position = new(Position.X, ground, Position.Z); Airborne = false; VerticalVelocity = 0; LandingCount++; _landingBounce = .25f;
+                if (AirTrick && Stun <= 0) { Boost = Mathf.Max(Boost, .9f); if (IsPlayer) race.Toast("BON ATERRATGE! +IMPULS", .8f); }
+                AirTrick = false;
+            }
+        }
+        else Position = new(Position.X, ground, Position.Z);
+    }
+
+    public bool Hit()
+    {
+        if (Invulnerability > 0 || FinishTime >= 0) return false;
+        Invulnerability = 2.7f; Stun = 1.1f; Speed = 0; _motion = _bumpVelocity = Vector3.Zero;
+        Boost = CookieTime = 0; DriftCharge = 0; Drifting = false; return true;
+    }
+    public void ObstacleHit() { Stun = Mathf.Max(Stun, .8f); Speed = 0; _motion = _bumpVelocity = Vector3.Zero; Boost = CookieTime = DriftCharge = 0; Drifting = false; }
+}

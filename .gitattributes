@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.cs text eol=lf
+*.csproj text eol=lf
+*.godot text eol=lf
+*.tscn text eol=lf
+*.md text eol=lf
+*.png binary
+*.wav binary
+*.zip binary

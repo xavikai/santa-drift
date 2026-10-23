@@ -1,0 +1,16 @@
+.godot/
+bin/
+obj/
+*.user
+
+.local/
+
+# Editor settings, generated exports and local credentials.
+.vs/
+.idea/
+exports/
+*.suo
+*.log
+.env
+.env.*
+!.env.example
