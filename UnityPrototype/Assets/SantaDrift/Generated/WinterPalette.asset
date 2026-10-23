@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87cf91a2249a1d540b5260c297352dfa, type: 3}
+  m_Name: WinterPalette
+  m_EditorClassIdentifier: Assembly-CSharp::SantaDrift.UnityDemo.WinterPalette
+  Snow: {fileID: 2100000, guid: f721cafecc244e94f857c02fb35a2901, type: 2}
+  Road: {fileID: 2100000, guid: 23bb5a5d810fad340afe16bab751b72c, type: 2}
+  Red: {fileID: 2100000, guid: c31a1302ac5811043b953c14dd23dd47, type: 2}
+  Gold: {fileID: 2100000, guid: b82705a235cfc574bb403e0279bcfc1f, type: 2}
+  Pine: {fileID: 2100000, guid: c47cc9dc318f5da41b6c2dcbcc43d050, type: 2}
+  Wood: {fileID: 2100000, guid: def713235d6785541bed44e64a6ce7ea, type: 2}
+  Dark: {fileID: 2100000, guid: 3ee37facc273c5a4cbb871e93dd5f536, type: 2}
+  Skin: {fileID: 2100000, guid: ba4ddab69599d9946977477501f0b497, type: 2}
+  Ice: {fileID: 2100000, guid: 7e598675277c3204aa8298357e233eb1, type: 2}
+  White: {fileID: 2100000, guid: ddc94df3188946b4a8c21bb924ef8905, type: 2}
+  Teal: {fileID: 2100000, guid: 7e123337354fb8c488c31ca583a38244, type: 2}
+  Purple: {fileID: 2100000, guid: d255697497750a749a3fa0728213f383, type: 2}
+  Orange: {fileID: 2100000, guid: 13594e63b981aee408ddefb774f4be3d, type: 2}
+  Mountain: {fileID: 2100000, guid: 582e794192c6622498ac4c946cc57531, type: 2}
+  Particle: {fileID: 2100000, guid: d103e40170893784abea7942ba538d9a, type: 2}
+  Bell: {fileID: 8300000, guid: 0d51e9f77e7c5d847ac87ae8e85fa451, type: 3}
+  Throw: {fileID: 8300000, guid: 7799fd2f187094c48a7c15fbacc8c47c, type: 3}
+  Hit: {fileID: 8300000, guid: c67b8c63dfaa5b24eaf4b543e82ad4cc, type: 3}
+  Boost: {fileID: 8300000, guid: 2b604e18dcc500146a2eb6c0080694df, type: 3}

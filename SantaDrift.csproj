@@ -4,4 +4,7 @@
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <RootNamespace>SantaDrift</RootNamespace>
   </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="UnityPrototype/**/*.cs" />
+  </ItemGroup>
 </Project>

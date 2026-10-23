@@ -2,6 +2,14 @@
 
 Prototip 3D en **C# per a Godot 4.7.2 .NET**. Art procedural i interfície en català.
 
+## Prototip Unity per al navegador
+
+**Juga sense instal·lar res: https://santa-drift-xavikai.netlify.app/**
+
+La prova independent amb **Unity 6000.4.9f1 i URP 17.4** és a [`UnityPrototype/`](UnityPrototype/README.md). Inclou un circuit nevat, quatre trineus amb rens, tres nivells de derrapatge i regals disparables i recuperables. És una cursa local contra la IA, preparada per a ordinador amb teclat.
+
+Els fitxers publicats són a `web/`. Vegeu [`DEPLOYMENT.md`](DEPLOYMENT.md) per actualitzar el desplegament. El projecte Godot continua a l'arrel del repositori.
+
 ## Obrir i jugar
 
 Importa `project.godot` a Godot .NET, compila i prem **F5**. Escull mode local o online. En local, tria circuit i equip al garatge; en online, crea una sala o entra a la d'un altre jugador.

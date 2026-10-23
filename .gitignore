@@ -14,3 +14,4 @@ exports/
 .env
 .env.*
 !.env.example
+.netlify/
