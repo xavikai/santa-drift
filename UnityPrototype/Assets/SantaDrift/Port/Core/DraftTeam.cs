@@ -1,0 +1,91 @@
+// Migrated from Scripts/DraftTeam.cs; Unity bridge in Port/.
+using Godot;
+using System.Collections.Generic;
+namespace SantaDrift {
+
+// Two articulated animals pull the sleigh, facing local -Z.
+public partial class DraftTeam : Node3D
+{
+    public bool Dogs;
+    public Color HarnessColor=Art.Red;
+    public int AnimalCount=>_animals.Count;
+    private float _phase;
+    private readonly List<(Node3D root,Node3D[] legs,Node3D head,Node3D tail)> _animals=new();
+    public override void _Ready()=>Build();
+    public void SetStyle(bool dogs,Color paint)
+    {
+        if(Dogs==dogs&&HarnessColor==paint&&AnimalCount==2)return;
+        Dogs=dogs;HarnessColor=paint;Build();
+    }
+    private void Build()
+    {
+        foreach(var c in GetChildren()){RemoveChild(c);c.QueueFree();}_animals.Clear();
+        for(int i=0;i<2;i++)BuildAnimal(i);
+        foreach(float x in new[]{-.63f,.63f})
+        {
+            Art.Rod(this,new(x,.48f,-1.23f),new(x,.83f,-2.55f),.045f,new("55384a"));
+            Art.Rod(this,new(x,.83f,-2.55f),new(x,Dogs?.78f:1.04f,-3.18f),.04f,Art.Gold);
+            Art.Rod(this,new(x*.65f,1.07f,-.8f),new(x,Dogs?1.02f:1.34f,-3.6f),.025f,new("55384a"));
+        }
+        Art.Rod(this,new(-.73f,.84f,-2.55f),new(.73f,.84f,-2.55f),.075f,Art.Gold);
+    }
+    private void BuildAnimal(int index)
+    {
+        var root=new Node3D {Name=$"{(Dogs?"Husky":"Ren")}{index+1}",Position=new(index==0?-.62f:.62f,0,-2.95f)};AddChild(root);
+        Color fur=Dogs?(index==0?new("526477"):new("8c756b")):(index==0?new("9b674c"):new("bc8a60"));
+        Color cream=new("f5e8d3"),hoof=new("433243");
+        float bodyY=Dogs?.7f:.94f,headY=Dogs?1.04f:1.42f;
+        var body=Art.Ball(root,new(0,bodyY,0),.48f,fur);body.Scale=new(.64f,Dogs?.72f:.86f,1.4f);
+        var chest=Art.Ball(root,new(0,bodyY-.05f,-.43f),.3f,cream);chest.Scale=new(.9f,1.1f,.52f);
+        Art.Box(root,new(0,bodyY,-.38f),new(.67f,.16f,.17f),HarnessColor);
+        Art.Box(root,new(0,bodyY+.34f,-.12f),new(.12f,.06f,.55f),Art.Gold);
+        Art.Ball(root,new(0,bodyY-.15f,-.54f),.085f,Art.Gold);
+        var neck=Art.Ball(root,new(0,(bodyY+headY)*.5f,-.5f),.26f,fur);neck.Scale=new(.8f,1.35f,.9f);
+        var head=new Node3D {Position=new(0,headY,-.64f)};root.AddChild(head);
+        var skull=Art.Ball(head,Vector3.Zero,.26f,fur);skull.Scale=new(.85f,1,1.2f);
+        var muzzle=Art.Ball(head,new(0,-.07f,-.29f),.2f,cream);muzzle.Scale=new(.8f,.72f,1.3f);
+        Art.Ball(head,new(0,-.04f,-.5f),Dogs?.09f:.1f,!Dogs&&index==0?Art.Red:hoof);
+        foreach(int side in new[]{-1,1})
+        {
+            Art.Ball(head,new(side*.19f,.055f,-.16f),.052f,Colors.White);
+            Art.Ball(head,new(side*.204f,.055f,-.19f),.028f,hoof);
+            var ear=Art.Cone(head,new(side*.2f,Dogs?.31f:.21f,.02f),Dogs?.13f:.105f,Dogs?.32f:.29f,fur);
+            ear.RotationDegrees=new(Dogs?0:20,0,-side*(Dogs?12:45));
+            if(!Dogs)
+            {
+                Color antler=new("d7b78a");
+                Art.Rod(head,new(side*.13f,.17f,.05f),new(side*.29f,.75f,.12f),.07f,antler);
+                Art.Rod(head,new(side*.22f,.48f,.09f),new(side*.48f,.62f,-.02f),.055f,antler);
+                Art.Rod(head,new(side*.3f,.66f,.1f),new(side*.45f,.9f,.09f),.045f,antler);
+            }
+        }
+        var legs=new Node3D[4];
+        for(int leg=0;leg<4;leg++)
+        {
+            float x=leg%2==0?-.23f:.23f,z=leg<2?-.38f:.39f;
+            var joint=new Node3D {Position=new(x,bodyY-.16f,z)};root.AddChild(joint);legs[leg]=joint;
+            float length=bodyY-.24f;
+            Art.Rod(joint,Vector3.Zero,new(0,-length,0),Dogs?.1f:.085f,fur);
+            Art.Box(joint,new(0,-length,.015f),new(Dogs?.18f:.14f,.13f,.22f),hoof);
+        }
+        var tail=new Node3D {Position=new(0,bodyY+.1f,.55f)};root.AddChild(tail);
+        if(Dogs){Art.Rod(tail,Vector3.Zero,new(0,.4f,.25f),.17f,fur);Art.Ball(tail,new(0,.43f,.17f),.15f,cream);}
+        else {var puff=Art.Ball(tail,Vector3.Zero,.14f,cream);puff.Scale=new(.7f,.6f,1.5f);}
+        _animals.Add((root,legs,head,tail));
+    }
+    public void Animate(float dt,float speed,bool airborne,bool stopped)
+    {
+        float strength=stopped?0:Mathf.Clamp(speed/8,0,1);
+        if(strength>0)_phase+=dt*(5+speed*.55f);
+        for(int i=0;i<_animals.Count;i++)
+        {
+            var rig=_animals[i];float phase=_phase+i*.6f;
+            rig.root.Position=new(i==0?-.62f:.62f,airborne?0:Mathf.Sin(phase*2)*.035f*strength,-2.95f);
+            for(int leg=0;leg<4;leg++)rig.legs[leg].Rotation=new(airborne?(leg<2?-.7f:.65f):Mathf.Sin(phase+(leg==0||leg==3?0:Mathf.Pi))*.72f*strength,0,0);
+            rig.head.Rotation=new(airborne?-.15f:Mathf.Sin(phase)*.045f*strength,0,0);
+            rig.tail.Rotation=new(Dogs?Mathf.Sin(phase*1.5f)*.22f*strength:0,0,0);
+        }
+    }
+}
+
+}

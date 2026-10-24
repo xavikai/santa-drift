@@ -1,0 +1,12 @@
+import {DurableObject} from 'cloudflare:workers';
+import {RoomProtocol} from './room-protocol.mjs';
+export default {async fetch(request,env){const url=new URL(request.url);if(url.pathname==='/health')return Response.json({game:'Santa Drift',protocol:1,status:'ok'});const match=/^\/room\/([A-F0-9]{6})$/.exec(url.pathname);if(!match)return new Response('Santa Drift rooms',{status:404});if(request.headers.get('Upgrade')?.toLowerCase()!=='websocket')return new Response('WebSocket required',{status:426});const origin=request.headers.get('Origin');if(origin&&origin!=='https://santa-drift-xavikai.netlify.app'&&!/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin))return new Response('Origin not allowed',{status:403});return env.ROOMS.get(env.ROOMS.idFromName(match[1])).fetch(request);}};
+export class SantaRoom extends DurableObject {
+ constructor(ctx,env){super(ctx,env);this.ctx=ctx;this.meta={racing:false,preparing:false,round:0,circuit:0,seq:-1};ctx.blockConcurrencyWhile(async()=>{this.meta=await ctx.storage.get('meta')||this.meta;});}
+ protocol(){const ctx=this.ctx;return new RoomProtocol({code:this.code,peers:()=>ctx.getWebSockets().map(ws=>[ws,ws.deserializeAttachment()]),session:ws=>ws.deserializeAttachment(),save:(ws,s)=>ws.serializeAttachment(s),remove:ws=>ws.serializeAttachment(null),send:(ws,p)=>{if(ws)try{ws.send(JSON.stringify(p));}catch{}},close:(ws,code,reason)=>{try{ws.close(code,reason);}catch{}},persist:m=>ctx.storage.put('meta',m),alarm:at=>ctx.storage.setAlarm(at),randomCircuit:()=>crypto.getRandomValues(new Uint32Array(1))[0]%3},this.meta);}
+ async fetch(request){this.code=new URL(request.url).pathname.split('/').pop();const pair=new WebSocketPair();this.ctx.acceptWebSocket(pair[1]);pair[1].serializeAttachment({code:this.code,Seen:Date.now()});return new Response(null,{status:101,webSocket:pair[0]});}
+ async webSocketMessage(ws,message){this.code=ws.deserializeAttachment()?.code||this.code;await this.protocol().receive(ws,message);const s=ws.deserializeAttachment();if(s?.Peer&&!s.code){s.code=this.code;ws.serializeAttachment(s);}}
+ async webSocketClose(ws){await this.protocol().left(ws);}
+ async webSocketError(ws){await this.protocol().left(ws);}
+ async alarm(){const sockets=this.ctx.getWebSockets();for(const ws of sockets){const s=ws.deserializeAttachment();if(!s||Date.now()-(s.Seen||0)>15000){await this.protocol().left(ws);try{ws.close(1001,'Timeout');}catch{}}}if(this.ctx.getWebSockets().length)await this.ctx.storage.setAlarm(Date.now()+10000);}
+}

@@ -1,49 +1,40 @@
-# Santa Drift — prova amb Unity
+# Santa Drift amb Unity
 
-Prototip independent del projecte Godot. Unity **6000.4.9f1**, C# i **Universal Render Pipeline 17.4**. Art de geometria simple creat expressament per a la prova, sense recursos de Nintendo.
+Unity **6000.4.9f1**, C# i **Universal Render Pipeline 17.4**. Joc públic: **https://santa-drift-xavikai.netlify.app/**. Ordinador amb teclat i navegador amb WebGL 2.
 
-## Jugar al navegador
+## Jugar
 
-**Versió publicada: https://santa-drift-xavikai.netlify.app/**. No cal executar cap servidor ni instal·lar Unity per jugar-hi.
+En local, tria un dels tres circuits i personalitza personatge, color, trineu, acabat, adorn i animals. Hi ha set rivals amb IA.
 
-Les instruccions següents són per provar una compilació nova en local. El menú **Santa Drift → Build Web** de Unity genera `Builds/Web`. El repositori també inclou la còpia comprimida preparada per a Netlify a `../web`; vegeu `../DEPLOYMENT.md`.
-
-Executa `Play-Web.cmd` (o `python serve.py`) des d'aquesta carpeta i obre **http://127.0.0.1:5197/**. Cal servir `Builds/Web` per HTTP; fer doble clic a `index.html` no carrega WebAssembly correctament. La primera càrrega descarrega el motor i pot trigar uns segons. Pensat per a ordinador amb teclat i un navegador amb WebGL 2. El llançador fa servir el Python inclòs amb Codex quan està disponible.
+En online, crea una sala i comparteix el codi. Els altres jugadors entren amb el codi, tothom marca **Ja estic a punt** i l'amfitrió comença. De 2 a 8 humans, amb IA a les places lliures. El circuit és aleatori i la cursa espera que tots l'hagin carregat. L'amfitrió simula la cursa i ha de mantenir el joc obert. Si surt un convidat, el substitueix la IA; si surt l'amfitrió, la sala es tanca. No hi ha migració d'amfitrió ni reconnexió a mitja cursa.
 
 | Tecla | Acció |
 |---|---|
-| W / ↑ | Accelerar |
-| S / ↓ | Frenar |
-| A, D / ←, → | Girar |
-| Espai + gir | Derrapar; deixar anar Espai activa l'impuls |
-| E | Llançar un regal |
-| R | Recol·locar el trineu a la pista |
-| Esc | Pausa |
-| M | Activar/desactivar els efectes de so |
-| Enter | Començar / repetir en acabar tots |
+| WASD / fletxes | Accelerar, frenar i girar |
+| Espai + gir | Derrapar; deixar anar activa l'impuls |
+| Espai en vol | Truc amb impuls en aterrar |
+| E | Disparar un regal de la càrrega |
+| F | Usar l'habilitat independent de la caixa sorpresa |
+| R | Recol·locar |
+| M / N / + / − | So, música i volum |
+| Esc | Pausa local o menú online |
 
-## Què inclou
+Comences amb **20 regals**, cada tret en gasta un i un impacte fa caure fins a tres regals recuperables. Guanya el menor **temps d'arribada − regals entregats**, després de tres voltes. Inclou contactes entre trineus, tres nivells de derrapatge, salts, peralts, gel, neu fonda, acceleradors, obstacles, boles de neu, escuts, galetes, carbó, regals dels Reis, tions i caganer. Art procedural i sons originals; sense recursos de Nintendo.
 
-- Polar Sprint: circuit ample de neu amb corbes, desnivells, bosc, poble, muntanyes, arbre de Nadal i arcs il·luminats.
-- Quatre trineus amb dos rens cadascun; un jugador i tres rivals amb IA. Contactes entre vehicles.
-- Tres voltes. Comences amb 20 regals. Cada tret costa un regal; un impacte atura breument el rival i li fa caure fins a tres regals recuperables. També hi ha regals a la pista.
-- Classificació final per **temps en segons menys regals entregats**. Guanya la puntuació més baixa.
-- Derrapatge carregat en tres nivells (0,75 / 1,5 / 2,4 segons), impuls en deixar-lo anar, partícules de neu, espurnes i efectes de so originals.
-- Zones turqueses d'acceleració i neu exterior que frena.
-- Menú, compte enrere, marcador, pausa, resultats i pantalla completa al navegador.
+## Desenvolupar i compilar
 
-Aquesta prova és local contra la IA. Encara no porta el multijugador, la personalització ni tots els circuits de la versió Godot. La conducció arcade es calcula en C# amb passos petits i col·lisions de càpsules; no utilitza WheelColliders.
+Afegeix aquesta carpeta a Unity Hub. L'escena és `Assets/SantaDrift/Scenes/PolarSprint.unity`. El menú **Santa Drift → Prepare full game** regenera l'escena completa; **Validate migrated game** comprova les mecàniques i simula els tres circuits amb vuit corredors. **Build Web** genera `Builds/Web`.
 
-## Obrir a Unity
+Per validar i compilar en mode batch, executa el mètode `SantaDrift.UnityDemo.EditorTools.MigrationBuild.ValidateAndBuild`. El resum de validació queda a `work/migration-validation.txt`.
 
-Afegeix aquesta carpeta a Unity Hub i obre-la amb **6000.4.9f1**. Obre `Assets/SantaDrift/Scenes/PolarSprint.unity` i prem Play. La construcció visual del circuit i dels vehicles es fa en començar l'escena.
+`python serve.py --port 5198` serveix l'exportació a `http://127.0.0.1:5198/`. `?qa=1` mostra l'estat de diagnòstic; `?autoplay=1&circuit=2` activa conducció automàtica per provar un circuit (0–2).
 
-Menú **Santa Drift**:
+## Codi migrat i xarxa
 
-- **Prepare prototype**: regenera la paleta, la configuració URP i l'escena inicial.
-- **Validate mechanics**: simula una cursa i comprova les mecàniques principals. Resultat a `work/validation.txt`.
-- **Build Web**: genera la versió per navegador a `Builds/Web` (requereix Web Build Support).
+`Port/Core` conserva les regles i l'art procedural de vint fitxers del projecte original. `Port/EngineMath`, `EngineNodes` i `EngineMeshes` adapten aquest codi a Unity. El namespace `Godot` d'aquesta capa és vocabulari de compatibilitat: el joc publicat executa Unity, sense carregar el motor ni l'SDK de Godot. `tools/migrate-core.mjs` regenera les còpies; revisa els canvis abans de tornar-lo a executar.
 
-La compilació web usa fitxers sense compressió per facilitar l'allotjament estàtic. Per publicar-la, puja el contingut sencer de `Builds/Web` a un servidor HTTPS que serveixi `.wasm` com `application/wasm`.
+`FullRaceBootstrap` proporciona l'entrada, interfície i HUD. `OnlineSession` usa WebSocket segur, el connector JavaScript del navegador i snapshots de la simulació de l'amfitrió. El servei és a `../online` i l'adreça s'incorpora a l'escena des d'`../online/endpoint.txt`. No hi ha claus privades al client.
 
-`?qa=1` mostra un estat de diagnòstic llegible per a comprovacions de navegador. `?autoplay=1` fa que la IA condueixi també el trineu del jugador.
+Les antigues classes `DemoRace` i les comprovacions de quatre corredors es conserven com a referència de la primera prova. Per preparar i validar el joc actual fes servir els menús de migració completa.
+
+Vegeu [`../DEPLOYMENT.md`](../DEPLOYMENT.md) per publicar a Netlify i Cloudflare.

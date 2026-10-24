@@ -9,7 +9,7 @@
 
 ## Actualitzar el joc
 
-1. Obre `UnityPrototype` a Unity i executa **Santa Drift → Build Web**. Això genera `UnityPrototype/Builds/Web`.
+1. Obre `UnityPrototype` a Unity. Executa **Santa Drift → Prepare full game**, **Validate migrated game** i **Build Web**. Això genera `UnityPrototype/Builds/Web`. En batch, `SantaDrift.UnityDemo.EditorTools.MigrationBuild.ValidateAndBuild` fa els tres passos.
 2. Des de l'arrel del repositori, executa `node tools/package-web.mjs`. També pots indicar una altra carpeta d'exportació com a primer argument.
 3. Revisa i puja els canvis de codi i `web/` a GitHub.
 4. Amb el compte de Netlify autenticat, executa:
@@ -26,4 +26,22 @@ El preparador comprimeix amb gzip les dades, el codi JavaScript del motor i el W
 
 `web/_headers` declara `Content-Encoding: gzip` i els tipus MIME corresponents, inclòs `application/wasm`. Cal conservar aquests encapçalaments; els fitxers `.gz` no funcionen correctament servits amb un servidor que els ignori. La configuració permet revalidar els fitxers quan es publica una versió nova.
 
-El joc és una cursa local contra tres rivals amb IA; publicar-lo al web no activa multijugador online. Els usuaris necessiten un navegador amb WebGL 2 i teclat.
+El joc inclou cursa local amb set rivals i sales online de 2 a 8 humans. Cal un navegador amb WebGL 2 i teclat.
+
+## Sales online a Cloudflare
+
+El servidor WebSocket funciona a **https://santa-drift-rooms.carrotrevoltstudio.workers.dev**. `/health` comprova el servei. El client connecta amb `wss://santa-drift-rooms.carrotrevoltstudio.workers.dev/room/CODI`.
+
+`online/worker.mjs` usa un Durable Object SQLite per sala. `online/room-protocol.mjs` aplica identitats, límit de vuit places, preparació, càrrega, circuit aleatori, inici, missatges i desconnexions. L'amfitrió executa la simulació; el servei retransmet entrades i snapshots. No és un servidor autoritatiu independent i no evita que un amfitrió manipuli la simulació.
+
+Amb Wrangler autenticat al compte existent:
+
+```powershell
+node online/protocol.test.mjs
+node online/live-check.mjs
+npx.cmd --yes wrangler@latest deploy --config online/wrangler.jsonc
+```
+
+La prova live crea una sala temporal amb vuit connexions reals i la tanca. El servei accepta l'origen de Netlify i localhost per desenvolupament. Si canvies de domini, actualitza els orígens a `worker.mjs`. Si canvies de servei, modifica `online/endpoint.txt` i recompila Unity.
+
+L'amfitrió ha de mantenir la pestanya oberta. Unity permet executar-se en segon pla, però el navegador encara pot alentir o suspendre pestanyes ocultes. No hi ha migració d'amfitrió ni reconnexió. Les quotes i els costos del compte de Cloudflare continuen aplicant-se; no s'ha canviat de pla.

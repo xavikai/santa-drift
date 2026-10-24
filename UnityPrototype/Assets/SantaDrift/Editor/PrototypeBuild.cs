@@ -40,7 +40,7 @@ namespace SantaDrift.UnityDemo.EditorTools
             p.Bell=Tone("Bells",880,.3f);p.Throw=Tone("Present throw",440,.13f);p.Hit=Tone("Present hit",155,.2f);p.Boost=Tone("Drift boost",660,.45f);
             EditorUtility.SetDirty(p);EditorUtility.SetDirty(renderer);EditorUtility.SetDirty(pipeline);
             PlayerSettings.companyName="Santa Drift";PlayerSettings.productName="Santa Drift";PlayerSettings.bundleVersion="0.1.0";
-            PlayerSettings.colorSpace=ColorSpace.Linear;PlayerSettings.runInBackground=false;
+            PlayerSettings.colorSpace=ColorSpace.Linear;PlayerSettings.runInBackground=true;
             PlayerSettings.WebGL.compressionFormat=WebGLCompressionFormat.Disabled;
             PlayerSettings.WebGL.template="PROJECT:SantaDrift";
             PlayerSettings.defaultWebScreenWidth=1280;PlayerSettings.defaultWebScreenHeight=720;
@@ -125,3 +125,4 @@ namespace SantaDrift.UnityDemo.EditorTools
         public static void ValidateAndBuild(){Validate();BuildWeb();}
     }
 }
+
