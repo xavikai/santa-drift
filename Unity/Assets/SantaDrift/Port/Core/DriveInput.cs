@@ -1,0 +1,14 @@
+// Migrated from Scripts/DriveInput.cs; Unity bridge in Port/.
+using Godot;
+namespace SantaDrift {
+
+public readonly struct DriveInput { public readonly float Steer; public readonly bool Throttle,Brake,Drift; public DriveInput(float steer,bool throttle,bool brake,bool drift){Steer=steer;Throttle=throttle;Brake=brake;Drift=drift;}
+    public static DriveInput Stopped=>new(0,false,true,false);
+    // Unity's chase camera projects the migrated world with the opposite horizontal handedness.
+    public static DriveInput FromButtons(bool left,bool right,bool throttle,bool brake,bool drift)=>new((right?1:0)-(left?1:0),throttle,brake,drift);
+    public static DriveInput Keyboard()=>FromButtons(
+        Input.IsPhysicalKeyPressed(Key.A)||Input.IsPhysicalKeyPressed(Key.Left),Input.IsPhysicalKeyPressed(Key.D)||Input.IsPhysicalKeyPressed(Key.Right),
+        Input.IsPhysicalKeyPressed(Key.W)||Input.IsPhysicalKeyPressed(Key.Up),Input.IsPhysicalKeyPressed(Key.S)||Input.IsPhysicalKeyPressed(Key.Down),Input.IsPhysicalKeyPressed(Key.Space));
+}
+
+}

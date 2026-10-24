@@ -4,12 +4,13 @@
 - Projecte de Netlify: `santa-drift-xavikai`
 - ID del lloc: `295a9c01-f75a-488c-a2b0-5368073d1176`
 - Repositori privat: https://github.com/xavikai/santa-drift
-- Codi Unity: `UnityPrototype/` (Unity 6000.4.9f1, URP 17.4).
+- Projecte Godot (versió original): `Godot/`
+- Codi Unity: `Unity/` (Unity 6000.4.9f1, URP 17.4).
 - Directori publicat: `web/`. Conté només el joc per navegador; el codi font no es publica al lloc web.
 
 ## Actualitzar el joc
 
-1. Obre `UnityPrototype` a Unity. Executa **Santa Drift → Prepare full game**, **Validate migrated game** i **Build Web**. Això genera `UnityPrototype/Builds/Web`. En batch, `SantaDrift.UnityDemo.EditorTools.MigrationBuild.ValidateAndBuild` fa els tres passos.
+1. Obre la carpeta `Unity/` a Unity. Executa **Santa Drift → Prepare full game**, **Validate migrated game** i **Build Web**. Això genera `Unity/Builds/Web`. En batch, `SantaDrift.UnityDemo.EditorTools.MigrationBuild.ValidateAndBuild` fa els tres passos. També pots tancar Unity i executar `Unity/work/build-web.cmd`, que fa els tres passos i el pas 2.
 2. Des de l'arrel del repositori, executa `node tools/package-web.mjs`. També pots indicar una altra carpeta d'exportació com a primer argument.
 3. Revisa i puja els canvis de codi i `web/` a GitHub.
 4. Amb el compte de Netlify autenticat, executa:
@@ -26,7 +27,7 @@ El preparador comprimeix amb gzip les dades, el codi JavaScript del motor i el W
 
 `web/_headers` declara `Content-Encoding: gzip` i els tipus MIME corresponents, inclòs `application/wasm`. Cal conservar aquests encapçalaments; els fitxers `.gz` no funcionen correctament servits amb un servidor que els ignori. La configuració permet revalidar els fitxers quan es publica una versió nova.
 
-El joc inclou cursa local amb set rivals i sales online de 2 a 8 humans. Cal un navegador amb WebGL 2 i teclat.
+El joc inclou cursa local amb set rivals i sales online de 2 a 8 humans. Cal un navegador amb WebGL 2. Es juga amb teclat a l'ordinador i amb controls tàctils al mòbil o la tauleta (en horitzontal).
 
 ## Sales online a Cloudflare
 

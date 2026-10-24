@@ -4,7 +4,7 @@ import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const source = resolve(process.argv[2] || join(root, 'UnityPrototype/Builds/Web'));
+const source = resolve(process.argv[2] || join(root, 'Unity/Builds/Web'));
 const output = join(root, 'web');
 const names = ['Web.data', 'Web.framework.js', 'Web.wasm'];
 let html = await readFile(join(source, 'index.html'), 'utf8');
