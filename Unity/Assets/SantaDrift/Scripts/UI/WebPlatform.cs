@@ -12,6 +12,10 @@ namespace SantaDrift.UnityDemo
         [DllImport("__Internal")] static extern int SantaDriftIsTouch();
         [DllImport("__Internal")] static extern void SantaDriftFullscreen();
         [DllImport("__Internal")] static extern int SantaDriftCanFullscreen();
+        [DllImport("__Internal")] static extern void SantaDriftMobileInit();
+        [DllImport("__Internal")] static extern float SantaDriftTilt();
+        [DllImport("__Internal")] static extern int SantaDriftTiltState();
+        [DllImport("__Internal")] static extern int SantaDriftIsStandalone();
 #endif
         public static bool IsBrowser => Application.platform == RuntimePlatform.WebGLPlayer;
 
@@ -82,6 +86,53 @@ namespace SantaDrift.UnityDemo
                 return SantaDriftCanFullscreen() == 1;
 #else
                 return true;
+#endif
+            }
+        }
+
+        // Instal·la al navegador la pantalla completa automàtica del mòbil i la lectura de la inclinació.
+        public static void InitMobile()
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            SantaDriftMobileInit();
+#endif
+        }
+
+        // Inclinació del telèfon en graus (positiu = cap a la dreta), o null si encara no n'hi ha.
+        public static float? Tilt
+        {
+            get
+            {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                float v = SantaDriftTilt();
+                return v < -900 ? (float?)null : v;
+#else
+                return null;
+#endif
+            }
+        }
+
+        public static bool TiltUnavailable
+        {
+            get
+            {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                return SantaDriftTiltState() == 2;
+#else
+                return true;
+#endif
+            }
+        }
+
+        // Obert com a app des de la pantalla d'inici: ja és a pantalla completa.
+        public static bool IsStandalone
+        {
+            get
+            {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                return SantaDriftIsStandalone() == 1;
+#else
+                return false;
 #endif
             }
         }

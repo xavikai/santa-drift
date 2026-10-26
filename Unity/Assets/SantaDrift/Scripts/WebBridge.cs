@@ -10,7 +10,7 @@ namespace SantaDrift.UnityDemo
         {
 #if UNITY_WEBGL && !UNITY_EDITOR
             var r=entry.Race;var p=r.Player;
-            SantaDriftStatus(JsonUtility.ToJson(new FullState{phase=r.ModeScreen?"menu":r.RoomOpen?"room":r.GarageOpen?"garage":r.Countdown>0?"countdown":r.Finished?"finished":"racing",circuit=SantaDrift.SnowTrack.CircuitName,ability=SantaDrift.Sleigh.AbilityName(p.Ability),room=r.Online.Code,players=r.Online.Players.Count,received=r.Online.ReceivedFrames,racers=r.Racers.Count,cargo=p.Cargo,lap=p.CompletedLaps,driftLevel=p.DriftTier,character=p.CharacterIndex,animals=p.UsesDogs?1:0,speed=p.Speed,time=r.Elapsed,charge=p.DriftCharge,boost=p.Boost,airborne=p.Airborne,paused=r.Paused,online=r.Online.InMatch}));
+            SantaDriftStatus(JsonUtility.ToJson(new FullState{phase=r.ModeScreen?"menu":r.RoomOpen?"room":r.GarageOpen?"garage":r.Countdown>0?"countdown":r.Finished?"finished":"racing",circuit=SantaDrift.SnowTrack.CircuitName,ability=SantaDrift.Sleigh.AbilityName(p.Ability),room=r.Online.Code,players=r.Online.Players.Count,received=r.Online.ReceivedFrames,racers=r.Racers.Count,cargo=p.Cargo,lap=p.CompletedLaps,driftLevel=p.DriftTier,character=p.CharacterIndex,animals=p.AnimalKind,speed=p.Speed,time=r.Elapsed,charge=p.DriftCharge,boost=p.Boost,airborne=p.Airborne,paused=r.Paused,online=r.Online.InMatch}));
 #endif
         }
         [System.Serializable] private sealed class State

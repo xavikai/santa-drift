@@ -60,7 +60,7 @@ public partial class TrackFeature : Node3D
     }
     private void Sign(string text, Color color)
     {
-        float post = SnowTrack.PostLane(Angle) + .9f;
+        float post = SnowTrack.PostLane(Angle, Lane < 0 ? -1 : 1) + .9f;
         var side = (Lane > 0 ? post : -post) - Lane;
         Art.Box(this, new(side, 1.2f, 0), new(.12f, 2.4f, .12f), new("34566a"));
         AddChild(new Label3D { Text = text, Position = new(side, 2.6f, 0), FontSize = 42, PixelSize = .008f, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Modulate = color, OutlineSize = 10 });
@@ -97,7 +97,8 @@ public partial class TrackFeature : Node3D
             }
             else
             {
-                sled.ObstacleHit();
+                sled.ObstacleHit(ToGlobal(new Vector3(Type == Kind.Snowball ? _movingLane : 0, 0, 0)));
+                race.WallImpact(sled, sled.Position + Vector3.Up * .8f, .8f);
                 if (sled.IsPlayer) race.Toast(Type == Kind.Snowball ? "VIGILA LA BOLA DE NEU!" : "HAS TOPAT AMB UN NINOT!", 1.2f);
             }
         }

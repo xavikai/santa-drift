@@ -69,7 +69,7 @@ public sealed class OnlineSession:Node {
  case "error":Status=m.message;if(!Active)Connecting=false;break;
  case "closed":if(Active||Connecting){bool joining=Connecting&&!Active;Leave();if(joining)StayInRoom("No s'ha pogut connectar amb la sala. Revisa la connexió i torna-ho a provar.");else Status="S'ha tancat la connexió amb la sala.";}break;
  }}
- void ApplyRoster(){for(int i=0;i<Race.Racers.Count;i++){var s=Race.Racers[i];var p=Players.FirstOrDefault(p=>p.Slot==i);s.IsPlayer=i==LocalSlot;s.RemoteHuman=p!=null&&i!=LocalSlot;s.DriverName=p?.Name??Race.RacerNames[i];if(p!=null&&ValidStyle(p.Style)){var style=p.Style;s.CharacterIndex=style[0];s.Paint=GarageConfig.Paints[style[1]];s.StyleIndex=style[2];s.TrimIndex=style[3];s.DecorationIndex=style[4];s.UsesDogs=style[5]==1;s.RebuildAppearance();}s.RefreshName();}Race.Player=Race.Racers[LocalSlot];}
+ void ApplyRoster(){for(int i=0;i<Race.Racers.Count;i++){var s=Race.Racers[i];var p=Players.FirstOrDefault(p=>p.Slot==i);s.IsPlayer=i==LocalSlot;s.RemoteHuman=p!=null&&i!=LocalSlot;s.DriverName=p?.Name??Race.RacerNames[i];if(p!=null&&ValidStyle(p.Style)){var style=p.Style;s.CharacterIndex=style[0];s.Paint=GarageConfig.Paints[style[1]];s.StyleIndex=style[2];s.TrimIndex=style[3];s.DecorationIndex=style[4];s.AnimalKind=style[5];s.RebuildAppearance();}s.RefreshName();}Race.Player=Race.Racers[LocalSlot];}
  // Si la connexió falla abans d'entrar, el jugador continua a la pantalla de la sala per tornar-ho a provar.
  void StayInRoom(string message){Race.ModeScreen=false;Race.RoomOpen=true;Status=message;}
  public static bool ValidStyle(int[] a)=>a!=null&&a.Length==6&&a.Select((v,i)=>v>=0&&v<GarageConfig.Options[i].Length).All(v=>v);
@@ -77,7 +77,7 @@ public sealed class OnlineSession:Node {
  public void UpdateLocalStyle()=>Send(new NetPacket{op="style",style=Race.Appearance.Values.ToArray()});
  public void Notify(int slot,string text,float seconds)=>Send(new NetPacket{op="notice",slot=slot,message=text});
  public void SendAction(int action){if(IsHost)Action(Race.Player,action);else Send(new NetPacket{op="action",action=action});}
- void Action(Sleigh s,int action){if(!InMatch||!Race.Started||Race.Countdown>0||Race.Finished||s.FinishTime>=0||s.Stun>0)return;if(action==1)Race.ThrowGift(s);if(action==2)Race.UseAbility(s);if(action==3)s.Reposition(SnowTrack.Nearest(s.Position),0);}
+ void Action(Sleigh s,int action){if(!InMatch||!Race.Started||Race.Countdown>0||Race.Finished||s.FinishTime>=0||s.Stun>0)return;if(action==1)Race.ThrowGift(s);if(action==2)Race.UseAbility(s);if(action==3){float t=SnowTrack.Nearest(s.Position);s.Reposition(t,SnowTrack.DividerHalf(t)>.05f?SnowTrack.BranchCenter(s.LaneSide):0);}}
  public void Leave(){Active=Connecting=InMatch=IsHost=false;
 #if UNITY_WEBGL && !UNITY_EDITOR
  SantaDriftDisconnect();

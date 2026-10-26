@@ -19,11 +19,28 @@ public partial class Sleigh
         float t = SnowTrack.Nearest(Position);
         var center = SnowTrack.Point(t);
         var offset = Position - center; offset.Y = 0;
-        float distance = offset.Length(), limit = SnowTrack.EdgeLimit(t);
-        if (distance <= limit) return;
-        var outward = offset / distance;
-        var edge = center + outward * limit;
-        Position = new(edge.X, Position.Y, edge.Z);
+        var sideAxis = SnowTrack.Side(t); sideAxis.Y = 0; sideAxis = sideAxis.Normalized();
+        float lane = offset.Dot(sideAxis);
+        int edgeSide = lane < 0 ? -1 : 1;
+        float limit = SnowTrack.EdgeLimit(t, edgeSide), divider = SnowTrack.DividerHalf(t);
+        Vector3 outward;
+        if (Mathf.Abs(lane) > limit)
+        {
+            // Vora exterior: marge de neu, barana del pont o paret de la gorja.
+            outward = sideAxis * edgeSide;
+            Position += outward * (limit - Mathf.Abs(lane));
+        }
+        else if (divider > .05f && Mathf.Abs(lane) < divider + .75f)
+        {
+            // Illa central: et torna al camí d'on venies.
+            outward = sideAxis * -LaneSide;
+            Position += sideAxis * (LaneSide * (divider + .75f) - lane);
+        }
+        else
+        {
+            if (divider <= .05f || Mathf.Abs(lane) > divider + .75f) LaneSide = edgeSide;
+            return;
+        }
         var velocity = _motion + _bumpVelocity; velocity.Y = 0;
         float into = velocity.Dot(outward);
         if (into <= 0) return;

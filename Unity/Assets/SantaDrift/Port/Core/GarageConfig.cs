@@ -12,16 +12,24 @@ public sealed class GarageConfig
         new[]{"Clàssic", "Esportiu", "Bastó de caramel"},
         new[]{"Or", "Plata", "Vermell cirera"},
         new[]{"Sense adorns", "Campanetes", "Estrelles", "Bastons de caramel"},
-        new[]{"Parella de rens", "Parella de huskies"}
+        new[]{"Parella de rens", "Parella de huskies", "Parella de camells"}
     };
     public static readonly Color[] Paints={Art.Red,new("269e73"),new("53aee6"),new("aa75e0"),new("eab44f"),new("f08fba")};
     public static readonly Color[] Trims={Art.Gold,new("d2e8f4"),new("bb304d")};
     public readonly int[] Values=new int[6];
-    public void Cycle(int row,int direction) => Values[row]=Mathf.PosMod(Values[row]+direction,Options[row].Length);
+    public const int KingCharacter=6,Camels=2;
+    public void Cycle(int row,int direction)
+    {
+        int before=Values[row];
+        Values[row]=Mathf.PosMod(Values[row]+direction,Options[row].Length);
+        // Els Reis arriben amb camells; si deixes el rei, tornen els rens.
+        if(row==0&&Values[0]==KingCharacter)Values[5]=Camels;
+        else if(row==0&&before==KingCharacter&&Values[5]==Camels)Values[5]=0;
+    }
     public void Apply(Sleigh sled)
     {
         sled.CharacterIndex=Values[0];sled.Paint=Paints[Values[1]];sled.StyleIndex=Values[2];
-        sled.TrimIndex=Values[3];sled.DecorationIndex=Values[4];sled.UsesDogs=Values[5]==1;
+        sled.TrimIndex=Values[3];sled.DecorationIndex=Values[4];sled.AnimalKind=Values[5];
         if(sled.IsPlayer)sled.DriverName=$"Tu · {Options[0][Values[0]]}";
         sled.RebuildAppearance();
     }

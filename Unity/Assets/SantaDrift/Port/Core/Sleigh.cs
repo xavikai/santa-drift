@@ -20,7 +20,7 @@ public partial class Sleigh : Node3D
     {
         if(Model!=null){RemoveChild(Model);Model.QueueFree();}
         Model=Art.Sleigh(this,Paint,CharacterIndex,StyleIndex,TrimIndex,DecorationIndex);
-        Team?.SetStyle(UsesDogs,Paint);
+        Team?.SetStyle(AnimalKind,Paint);
     }
     public float Speed, TrackAngle, Progress, Stun, Boost, DriftCharge;
     public const float TierOneTime=.85f,TierTwoTime=1.65f,TierThreeTime=2.6f;
@@ -67,9 +67,13 @@ public partial class Sleigh : Node3D
     private float _airTime, _jumpCooldown, _landingBounce;
     public Node3D Model;
     public DraftTeam Team;
-    public bool UsesDogs;
+    // 0 = rens, 1 = huskies, 2 = camells.
+    public int AnimalKind;
+    public bool UsesDogs { get => AnimalKind == 1; set => AnimalKind = value ? 1 : 0; }
     private Vector3 _motion;
     private Vector3 _bumpVelocity;
+    // Animació de topada (estil Mario Kart 8): trontoll en xocar i trompo en caure.
+    private float _wobble, _stunPeak;
     private float _heading, _driftSide, _fireTimer, _steerInput;
     private MeshInstance3D _leftSpark, _rightSpark;
     private StandardMaterial3D _sparkMaterial;
@@ -86,7 +90,7 @@ public partial class Sleigh : Node3D
     public override void _Ready()
     {
         Model = Art.Sleigh(this, Paint,CharacterIndex,StyleIndex,TrimIndex,DecorationIndex);
-        Team=new DraftTeam { Dogs=UsesDogs, HarnessColor=Paint };AddChild(Team);
+        Team=new DraftTeam { Kind=AnimalKind, HarnessColor=Paint };AddChild(Team);
         _cargoVisual = new Node3D(); AddChild(_cargoVisual); UpdateCargo();
         _leftSpark = Art.Ball(this, new(-.66f, .2f, 1.1f), .16f, Art.Ice);
         _rightSpark = Art.Ball(this, new(.66f, .2f, 1.1f), .16f, Art.Ice);
@@ -119,13 +123,16 @@ public partial class Sleigh : Node3D
         JumpCount = LandingCount = 0;
         BoostTier=LastReleasedTier=0;
         Ability=HolidayAbility.None; ShieldTime=CookieTime=0;_shield.Visible=false;
-        FoundCaganer=false;
+        FoundCaganer=false;BranchesTaken=0;
         Model.Visible = true;
         Team.Animate(0,0,false,false);
     }
 
     public void Reposition(float t, float lane)
     {
+        // Mai dins de l'illa central d'una bifurcació.
+        lane = SnowTrack.DividerHalf(t) > .05f ? SnowTrack.SafeLane(t, lane, lane < 0 ? -1 : 1) : lane;
+        LaneSide = lane < 0 ? -1 : 1;
         TrackAngle = t; Lane = lane; Position = SnowTrack.Surface(t, lane);
         _heading = SnowTrack.Heading(t); Rotation = new(0, _heading, 0);
         _motion = _bumpVelocity = Vector3.Zero; Speed = 0; Boost = DriftCharge = 0; Drifting = false;
@@ -169,6 +176,8 @@ public partial class Sleigh : Node3D
         else TickPlayer(dt, race);
         Position += _bumpVelocity * dt;
         _bumpVelocity *= Mathf.Exp(-4.5f * dt);
+        // La IA segueix la pista per carril: si una topada l'ha desplaçada, recalcula el carril des d'on ha quedat.
+        if ((!HumanControlled || autoDrive) && _bumpVelocity.LengthSquared() > .04f) MoveForBodyContact(Vector3.Zero);
         if (HumanControlled && !autoDrive) TrackAngle = SnowTrack.Nearest(Position);
         UpdateVertical(dt, race, previousAngle, autoDrive);
         // Ordered quarter-lap gates prevent farming the finish line or reversing for laps.
@@ -203,6 +212,7 @@ public partial class Sleigh : Node3D
         var sparkColor=TierColor(sparkTier);_sparkMaterial.AlbedoColor=_sparkMaterial.Emission=sparkColor;
         _leftSpark.Scale = _rightSpark.Scale = Vector3.One * (.65f+sparkTier*.35f)*(1+Mathf.Sin(elapsed*40)*.12f);
         _shield.Visible=ShieldTime>0;RefreshName();
+        AnimateKnock(dt);
         Team.Animate(dt,Speed*(CookieTime>0?1.3f:1),Airborne,Stun>0);
     }
 
@@ -211,17 +221,40 @@ public partial class Sleigh : Node3D
         impulse.Y = 0;
         float along = impulse.Dot(Forward);
         float before = Speed;
-        Speed = Mathf.Clamp(Speed + along, 0, 42);
+        // Com al Mario Kart 8: la topada et desplaça de costat i gairebé no et treu velocitat.
+        Speed = Mathf.Clamp(Speed + along * .45f, 0, 42);
         _motion += Forward * (Speed - before);
-        _bumpVelocity += impulse - Forward * along;
-        if (_bumpVelocity.Length() > 12) _bumpVelocity = _bumpVelocity.Normalized() * 12;
+        _bumpVelocity += (impulse - Forward * along) * 1.35f + Forward * along * .35f;
+        if (_bumpVelocity.Length() > 14) _bumpVelocity = _bumpVelocity.Normalized() * 14;
+        if (impulse.Length() > 2) _wobble = Mathf.Max(_wobble, Mathf.Clamp(impulse.Length() * .05f, .18f, .45f));
+    }
+
+    // Trontoll després d'una topada i trompo amb salt quan et toquen o xoques amb un obstacle.
+    // Es calcula a partir de Stun, que també arriba als convidats online.
+    private void AnimateKnock(float dt)
+    {
+        _wobble = Mathf.Max(0, _wobble - dt);
+        if (Stun > 0)
+        {
+            if (Stun > _stunPeak + .02f) _stunPeak = Stun;
+            float phase = Mathf.Clamp((_stunPeak - Stun) / .5f, 0, 1);
+            Model.Rotation = new(Model.Rotation.X, Model.Rotation.Y + Stun * 7.4f, Model.Rotation.Z);
+            Model.Position = Model.Position + Vector3.Up * Mathf.Sin(phase * Mathf.Pi) * .7f;
+        }
+        else _stunPeak = 0;
+        if (_wobble > 0) Model.Rotation = new(Model.Rotation.X, Model.Rotation.Y + Mathf.Sin(_wobble * 38) * _wobble * .35f, Model.Rotation.Z + Mathf.Sin(_wobble * 45) * _wobble * .5f);
     }
 
     public void MoveForBodyContact(Vector3 correction)
     {
         Position += new Vector3(correction.X, 0, correction.Z);
         TrackAngle = SnowTrack.Nearest(Position);
-        Lane = Mathf.Clamp((Position - SnowTrack.Point(TrackAngle)).Dot(SnowTrack.Side(TrackAngle)), -SnowTrack.HalfWidth - 1, SnowTrack.HalfWidth + 1);
+        float width = SnowTrack.HalfWidthAt(TrackAngle);
+        Lane = Mathf.Clamp((Position - SnowTrack.Point(TrackAngle)).Dot(SnowTrack.Side(TrackAngle)), -width - 1, width + 1);
+        // Les topades no poden empènyer ningú a través de l'illa central.
+        float divider = SnowTrack.DividerHalf(TrackAngle);
+        if (divider > .05f && Mathf.Abs(Lane) < divider + .8f) Lane = LaneSide * (divider + .8f);
+        else if (divider <= .05f || Mathf.Abs(Lane) > divider + .8f) LaneSide = Lane < 0 ? -1 : 1;
         var road = SnowTrack.Surface(TrackAngle, Lane);
         Position = new(road.X, Airborne ? Position.Y : road.Y, road.Z);
         Progress = (NextGate - 1) * Mathf.Pi / 2 + Mathf.Clamp(Mathf.AngleDifference((NextGate - 1) % 4 * Mathf.Pi / 2, TrackAngle), -.3f, Mathf.Pi / 2);
@@ -233,6 +266,7 @@ public partial class Sleigh : Node3D
         float steer = controls.Steer;
         _steerInput=Mathf.MoveToward(_steerInput,steer,dt*(steer==0?9:5));
         steer=_steerInput;
+        if (Stun > 0) steer = 0; // Durant el trompo no es governa.
         bool throttle = controls.Throttle;
         bool brake = controls.Brake;
         bool wantsDrift = controls.Drift && Speed > 8 && Stun <= 0 && !Airborne;
@@ -251,9 +285,9 @@ public partial class Sleigh : Node3D
         if (Drifting) DriftCharge = Mathf.Min(TierThreeTime, DriftCharge + dt);
         float t = SnowTrack.Nearest(Position);
         var roadOffset = Position - SnowTrack.Point(t); roadOffset.Y = 0;
-        float roadDistance = roadOffset.Length();
+        float roadDistance = Mathf.Abs(roadOffset.Dot(SnowTrack.Side(t)));
         // Voral de neu tova: frena progressivament i fa perdre una mica d'adherència.
-        float offroad=Mathf.SmoothStep(0,2.5f,Mathf.Max(0,roadDistance-SnowTrack.HalfWidth));
+        float offroad=Mathf.SmoothStep(0,2.5f,Mathf.Max(0,roadDistance-SnowTrack.HalfWidthAt(t)));
         OffRoad=Airborne?0:offroad;
         if(OffRoad>.25f&&SurfaceName.Length==0)SurfaceName="FORA DE PISTA · NEU TOVA";
         float boostLimit=CookieTime>0||BoostTier==3?43:BoostTier==1?34:39;
@@ -266,7 +300,7 @@ public partial class Sleigh : Node3D
         if (!Airborne && throttle && Stun <= 0) acceleration -= SlopeAlongHeading() * 7;
         // Per sobre del límit (voral, neu fonda, final d'un impuls) es frena progressivament, no de cop.
         Speed = Mathf.Max(0, Speed + Mathf.Min(acceleration, Speed > maxSpeed ? 0 : acceleration) * dt);
-        if (Speed > maxSpeed) Speed = Stun > 0 ? 0 : Mathf.MoveToward(Speed, maxSpeed, (18 + offroad * 8) * dt);
+        if (Speed > maxSpeed) Speed = Mathf.MoveToward(Speed, maxSpeed, (Stun > 0 ? 30 : 18 + offroad * 8) * dt);
         float turn = (Drifting ? 1.35f : 1.1f) * Mathf.Clamp(Speed / 11, 0, 1);
         if (Airborne) turn *= .35f;
         _heading += (Drifting ? steer * .72f + _driftSide * .48f : steer) * turn * dt;
@@ -284,11 +318,18 @@ public partial class Sleigh : Node3D
         float cruise = AiSpeed <= 0 ? 0 : Mathf.Clamp(AiSpeed - bend * 12, 15, AiSpeed);
         float limit = Stun > 0 ? 0 : Mathf.Min(TerrainLimit, CookieTime>0?43:Boost > 0 ? 38 : cruise);
         Speed = Mathf.MoveToward(Speed, limit, (Boost > 0 ? 26 : 16) * dt);
-        if (Stun > 0) Speed = 0;
+        if (Stun > 0) Speed = Mathf.MoveToward(Speed, 0, 30 * dt);
         float laneTarget = race.ChooseAiLane(this);
-        if (Stun <= 0 && AiSpeed > 0) Lane = Mathf.MoveToward(Lane, laneTarget, (GripMultiplier < .5f ? 1.5f : 5) * dt);
+        // Abans d'una bifurcació la IA canvia de carril més de pressa per triar camí a temps.
+        float laneRate = GripMultiplier < .5f ? 1.5f : race.NearFork(this) ? 7.5f : 5;
+        if (Stun <= 0 && AiSpeed > 0) Lane = Mathf.MoveToward(Lane, laneTarget, laneRate * dt);
         float derivative = (SnowTrack.Point(old + .001f) - SnowTrack.Point(old)).Length() / .001f;
         TrackAngle = Mathf.PosMod(old + Speed / derivative * dt, Mathf.Tau);
+        // La IA va per carrils: es manté dins del seu camí i fora de l'illa central.
+        float divider = SnowTrack.DividerHalf(TrackAngle), width = SnowTrack.HalfWidthAt(TrackAngle);
+        if (divider > .05f) { if (Mathf.Abs(Lane) < divider + 1.2f) Lane = LaneSide * (divider + 1.2f); }
+        else LaneSide = (Mathf.Abs(Lane) > .3f ? Lane : laneTarget) < 0 ? -1 : 1;
+        Lane = SnowTrack.ClampLaneToBend(TrackAngle, Mathf.Clamp(Lane, -width + 1.2f, width - 1.2f));
         var next = SnowTrack.Surface(TrackAngle, Lane); next.Y = Position.Y;
         _motion = (next - Position) / dt;
         Position = next;
@@ -329,6 +370,20 @@ public partial class Sleigh : Node3D
     {
         float ground = SnowTrack.SurfaceAt(Position).Y;
         float advance = Mathf.PosMod(TrackAngle - previousAngle, Mathf.Tau);
+        // El pont del camí alt s'acaba de cop: el trineu surt volant i pot fer un truc.
+        if (!Airborne && _jumpCooldown <= 0 && advance > .000001f && advance < .2f)
+            foreach (var fork in SnowTrack.Forks)
+            {
+                float drop = fork.At(SnowTrack.DropU);
+                if (fork.Rise <= 0 || Mathf.PosMod(drop - previousAngle, Mathf.Tau) > advance) continue;
+                float lane = (Position - SnowTrack.Point(TrackAngle)).Dot(SnowTrack.Side(TrackAngle));
+                // Només si va per dalt del pont (no si ve de sota, pel camí del costat).
+                if (Mathf.Sign(lane) != fork.UpSide || Position.Y < SnowTrack.EdgeY(drop - .01f, fork.UpSide) - 1.5f) break;
+                Airborne = true; AirTrick = false; _airTime = 0; _jumpCooldown = 1.2f;
+                VerticalVelocity = Speed < 8 ? 0 : 5.5f; Drifting = false; DriftCharge = 0; JumpCount++;
+                if (IsPlayer) race.Toast("SALT DEL PONT!  ·  ESPAI PER FER UN TRUC", .9f);
+                break;
+            }
         if (!Airborne && _jumpCooldown <= 0 && advance > .000001f && advance < .2f)
         {
             foreach (var j in SnowTrack.Jumps)
@@ -361,13 +416,27 @@ public partial class Sleigh : Node3D
         else Position = new(Position.X, ground, Position.Z);
     }
 
+    // Carril respecte a l'illa central (−1 esquerra, 1 dreta) i camins que ha fet a cada bifurcació.
+    public int LaneSide = 1;
+    public int BranchesTaken;
     public bool Hit()
     {
         if (Invulnerability > 0 || FinishTime >= 0) return false;
-        Invulnerability = 2.7f; Stun = 1.1f; Speed = 0; _motion = _bumpVelocity = Vector3.Zero;
+        // Com un closca al Mario Kart 8: el trineu salta i fa un trompo, i frena ràpid però no en sec.
+        Invulnerability = 2.7f; Stun = 1.1f; Speed *= .4f; _motion = Forward * Speed; _bumpVelocity = Vector3.Zero;
         Boost = CookieTime = 0; DriftCharge = 0; Drifting = false; return true;
     }
-    public void ObstacleHit() { Stun = Mathf.Max(Stun, .8f); Speed = 0; _motion = _bumpVelocity = Vector3.Zero; Boost = CookieTime = DriftCharge = 0; Drifting = false; }
+    // Xoc amb un obstacle: rebota enrere i cap a fora, fa un trompo i en menys d'un segon tornes a accelerar.
+    public void ObstacleHit(Vector3 obstacle)
+    {
+        float speed = Mathf.Max(Speed, PlanarVelocity.Length());
+        var away = Position - obstacle; away.Y = 0;
+        away = away.LengthSquared() > .01f ? away.Normalized() : -Forward;
+        var push = away * .7f - Forward * .7f; push.Y = 0;
+        push = (push.LengthSquared() > .001f ? push.Normalized() : -Forward) * Mathf.Clamp(speed * .42f, 3.5f, 11);
+        Stun = Mathf.Max(Stun, .8f); Boost = CookieTime = DriftCharge = 0; Drifting = false;
+        Speed = speed * .12f; _motion = Forward * Speed; _bumpVelocity = push; _wobble = .35f;
+    }
 }
 
 }

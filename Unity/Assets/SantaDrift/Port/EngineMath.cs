@@ -39,6 +39,8 @@ public enum Key {A,D,W,S,Left,Right,Up,Down,Space,Enter,Escape,E,F,R,C,V,M,N,Equ
 public static class Input {
  // Keys held by the on-screen touch controls; read exactly like physical keys.
  public static readonly System.Collections.Generic.HashSet<Key> Virtual=new();
+ // Analog steering from the phone's tilt (-1 left, +1 right); keys take priority.
+ public static float VirtualSteer;
  public static bool IsPhysicalKeyPressed(Key k)=>Virtual.Contains(k)||U.Input.GetKey(Code(k));public static U.KeyCode Code(Key k)=>k switch{Key.Left=>U.KeyCode.LeftArrow,Key.Right=>U.KeyCode.RightArrow,Key.Up=>U.KeyCode.UpArrow,Key.Down=>U.KeyCode.DownArrow,Key.Enter=>U.KeyCode.Return,Key.Equal=>U.KeyCode.Equals,Key.Plus=>U.KeyCode.KeypadPlus,Key.Minus=>U.KeyCode.Minus,_=>Enum.TryParse<U.KeyCode>(k.ToString(),out var c)?c:U.KeyCode.None};}
 public class InputEvent {}public class InputEventKey:InputEvent {public Key PhysicalKeycode;public bool Pressed=true,Echo;}
 public enum Error {Ok,Failed,InvalidParameter}

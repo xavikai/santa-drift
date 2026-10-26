@@ -253,7 +253,7 @@
 }
 
 .sd .chip {
-    margin: 0;
+    margin: 0 4px 6px 4px;
     height: 40px;
     padding: 0 16px;
     border-radius: 20px;
@@ -358,12 +358,13 @@
 
 .menu-footer {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
     margin-top: 16px;
 }
 
 .menu-footer > * {
-    margin: 0 5px;
+    margin: 0 5px 6px 5px;
 }
 
 /* ---------- Sala online ---------- */
@@ -721,7 +722,7 @@
 .touch .surface {
     left: 50%;
     translate: -50% 0;
-    bottom: 104px;
+    bottom: 124px;
 }
 
 .hint {
@@ -997,4 +998,66 @@
     background-color: rgba(16, 36, 52, 0.6);
     border-radius: 10px;
     padding: 2px 14px;
+}
+
+/* ---------- Controls del mòbil: gas, derrapatge i volant per inclinació ---------- */
+.tbtn--gas {
+    background-color: rgba(46, 125, 72, 0.5);
+    border-color: rgba(150, 240, 170, 0.6);
+}
+
+.tbtn--gas.tbtn--down {
+    background-color: rgba(92, 214, 128, 0.6);
+    border-color: #b8ffcb;
+}
+
+.tbtn--drift {
+    background-color: rgba(30, 70, 110, 0.5);
+}
+
+.tbtn-label--big {
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.tilt-meter {
+    position: absolute;
+    left: 50%;
+    bottom: 98px;
+    width: 180px;
+    height: 12px;
+    margin-left: -90px;
+    border-radius: 6px;
+    background-color: rgba(16, 36, 52, 0.55);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.tilt-mid {
+    position: absolute;
+    left: 50%;
+    top: -3px;
+    bottom: -3px;
+    width: 2px;
+    margin-left: -1px;
+    background-color: rgba(255, 255, 255, 0.45);
+}
+
+.tilt-knob {
+    position: absolute;
+    left: 50%;
+    top: -5px;
+    width: 20px;
+    height: 20px;
+    margin-left: -10px;
+    border-radius: 10px;
+    background-color: var(--gold);
+    border-width: 2px;
+    border-color: #ffffff;
+}
+
+/* Garatge al mòbil: el botó de començar va a la capçalera. */
+.garage-start-top {
+    margin-left: 10px;
+    min-width: 210px;
 }

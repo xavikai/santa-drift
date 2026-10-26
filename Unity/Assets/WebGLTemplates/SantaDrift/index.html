@@ -2,6 +2,7 @@
 <html lang="ca"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1b28"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <title>Santa Drift · Curses de Nadal</title>
 <style>
 *{box-sizing:border-box}
@@ -25,7 +26,7 @@ button{border:1px solid #536f82;background:#1b3e53;color:#e8f8ff;border-radius:8
   body{display:block}
   main{width:100vw;height:100vh;height:100dvh}
   header,footer,#qa-state{display:none}
-  #stage{width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+  #stage{width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#0b1b28}
 }
 @media (pointer:coarse) and (orientation:portrait){#rotate{display:grid}}
 @media (max-width:650px) and (pointer:fine){header span,footer span{display:none}h1{font-size:32px}header,footer{padding:12px}#stage{border-radius:0}}
@@ -46,9 +47,20 @@ window.addEventListener('keydown',e=>{if(document.activeElement===canvas&&['Arro
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('touchmove',e=>{if(e.touches.length>1||e.target===canvas)e.preventDefault()},{passive:false});
 if(new URLSearchParams(location.search).get('qa')==='1')document.getElementById('qa-state').style.display='block';
+// Els fitxers .gz es descomprimeixen aquí si el servidor no envia Content-Encoding (així funciona a qualsevol allotjament).
+const nativeFetch=window.fetch.bind(window);
+const gzTypes={wasm:'application/wasm',js:'application/javascript',data:'application/octet-stream'};
+window.fetch=async(input,init)=>{
+const url=typeof input==='string'?input:input.url;const response=await nativeFetch(input,init);
+const m=/\.(wasm|js|data)\.gz(\?|$)/.exec(url);if(!m||!response.ok)return response;
+let bytes=new Uint8Array(await response.arrayBuffer());
+if(bytes[0]===0x1f&&bytes[1]===0x8b)bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+return new Response(bytes,{status:200,headers:{'Content-Type':gzTypes[m[1]]}});};
+// El motor es carrega com a <script>, que no passa per fetch: es descomprimeix abans.
+const gzScript=async url=>url.endsWith('.gz')?URL.createObjectURL(await (await fetch(url)).blob()):url;
 const script=document.createElement('script');script.src='Build/{{{ LOADER_FILENAME }}}';
-script.onload=()=>createUnityInstance(canvas,{
-dataUrl:'Build/{{{ DATA_FILENAME }}}',frameworkUrl:'Build/{{{ FRAMEWORK_FILENAME }}}',codeUrl:'Build/{{{ CODE_FILENAME }}}',
+script.onload=async()=>createUnityInstance(canvas,{
+dataUrl:'Build/{{{ DATA_FILENAME }}}',frameworkUrl:await gzScript('Build/{{{ FRAMEWORK_FILENAME }}}'),codeUrl:'Build/{{{ CODE_FILENAME }}}',
 streamingAssetsUrl:'StreamingAssets',companyName:'{{{ COMPANY_NAME }}}',productName:'{{{ PRODUCT_NAME }}}',productVersion:'{{{ PRODUCT_VERSION }}}',
 devicePixelRatio:Math.min(window.devicePixelRatio||1,touch?1.75:1.5),
 showBanner:(message,type)=>{if(type==='error')document.getElementById('error').textContent=message}

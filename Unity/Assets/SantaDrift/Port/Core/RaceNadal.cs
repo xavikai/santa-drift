@@ -16,9 +16,9 @@ public partial class Race
 
     private void BuildTions()
     {
-        foreach (var (angle, lane) in new[] { (1.05f, -6f), (4.55f, 6f) })
+        foreach (var (angle, lane) in new[] { (1.05f, -6f * SnowTrack.LaneScale), (4.55f, 6f * SnowTrack.LaneScale) })
         {
-            var tio = new TioStation { Angle = angle, Lane = lane }; AddChild(tio); Tions.Add(tio);
+            var tio = new TioStation { Angle = angle, Lane = SnowTrack.FitLane(angle, lane) }; AddChild(tio); Tions.Add(tio);
         }
     }
     private void RemoveTions()
@@ -41,7 +41,7 @@ public partial class Race
         for (int i = 0; i < TioStation.GiftsPerHit; i++)
         {
             var spot = SnowTrack.Point(t) + SnowTrack.Tangent(t) * (6 + i * 3.2f) + SnowTrack.Side(t) * (tio.Lane * .6f + (i - 1) * 2.6f);
-            SpawnPickup(SnowTrack.SurfaceAt(spot), true, 1, tio.Position + Vector3.Up * 1.2f);
+            SpawnPickup(SnowTrack.OnRoad(spot, tio.Lane < 0 ? -1 : 1), true, 1, tio.Position + Vector3.Up * 1.2f);
             TioGiftsSpawned++;
         }
         Burst(tio.Position + Vector3.Up * 1.5f, Art.Barretina);
@@ -53,7 +53,7 @@ public partial class Race
     {
         if (TryShieldBlock(target) || !target.Hit()) return false;
         int lost = target.TakeGifts(1);
-        if (lost > 0) SpawnPickup(SnowTrack.SurfaceAt(at + SnowTrack.Tangent(target.TrackAngle) * 5), true, 1, at + Vector3.Up);
+        if (lost > 0) SpawnPickup(SnowTrack.OnRoad(at + SnowTrack.Tangent(target.TrackAngle) * 5, target.LaneSide), true, 1, at + Vector3.Up);
         Burst(at + Vector3.Up, new("1d1d24"));
         NotifyDriver(target, lost > 0 ? "CARBÓ! −1 REGAL" : "CARBÓ! T'HAS ATURAT", 1.3f);
         if (owner != null && owner != target) NotifyDriver(owner, $"{target.DriverName.ToUpper()} HA TREPITJAT EL CARBÓ!", 1.3f);
@@ -64,7 +64,7 @@ public partial class Race
     public CoalTrap DropCoal(Sleigh owner)
     {
         float t = SnowTrack.Nearest(owner.Position - owner.Forward * 5.5f);
-        float lane = Mathf.Clamp((owner.Position - SnowTrack.Point(t)).Dot(SnowTrack.Side(t)), -SnowTrack.HalfWidth + 1, SnowTrack.HalfWidth - 1);
+        float lane = SnowTrack.SafeLane(t, (owner.Position - SnowTrack.Point(t)).Dot(SnowTrack.Side(t)), owner.LaneSide, 1);
         var trap = new CoalTrap { Owner = owner, NetworkId = ++_nextEntityId, Position = SnowTrack.Surface(t, lane) };
         AddChild(trap); _coal.Add(trap);
         return trap;

@@ -51,7 +51,7 @@ public static class SleighContacts
                 float closing=(a.PlanarVelocity-b.PlanarVelocity).Dot(normal);
                 if(closing>0)
                 {
-                    float impulse=Mathf.Min(25,closing*.54f);
+                    float impulse=Mathf.Min(18,closing*.9f+2);
                     a.ApplyBodyImpulse(-normal*impulse); b.ApplyBodyImpulse(normal*impulse);
                 }
                 var correction=normal*(depth+.008f)*.5f;
