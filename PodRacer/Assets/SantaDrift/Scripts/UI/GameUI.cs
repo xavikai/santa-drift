@@ -255,13 +255,13 @@ namespace SantaDrift.UnityDemo
             Chip(tabs, "guia-puntuacio", () => "PUNTUACIÓ", () => showScoring, () => SelectPage(true));
 
             GuideSection(controls, "Teclat",
-                "A / D o ← / → · Gira",
-                "Espai o K · Accelera     Q o J · Frena",
-                "W o ↑ · Puja     S o ↓ · Baixa",
+                "A / D o fletxes esquerra i dreta · Gira",
+                "Espai o K · Accelera | Q o J · Frena",
+                "W o fletxa amunt · Puja | S o fletxa avall · Baixa",
                 "Maj o L · Derrapa o fes un truc en un salt",
-                "E · Llança un regal     F · Activa l’habilitat",
-                "R · Recol·loca el trineu     Esc · Obre la pausa",
-                "M · Silencia     N · Canvia la música     + / − · Volum");
+                "E · Llança un regal | F · Activa l’habilitat",
+                "R · Recol·loca el trineu | Esc · Obre la pausa",
+                "M · Silencia | N · Música sí/no | + / − · Volum");
             GuideSection(controls, "Mòbil",
                 "Inclina el mòbil o prem les fletxes per girar. Fes servir GAS i FRENA per ajustar la velocitat.",
                 "Arrossega ALÇADA per pujar o baixar. La reserva permet uns 6 s de vol i es recarrega en 5 s a terra.",
