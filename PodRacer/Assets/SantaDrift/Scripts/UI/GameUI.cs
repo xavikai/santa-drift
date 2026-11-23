@@ -680,6 +680,21 @@ namespace SantaDrift.UnityDemo
             if (!on) SantaDrift.Engine.Input.Virtual.Clear();
         }
 
+#if UNITY_EDITOR
+        public void PreviewInputMode(bool touch)
+        {
+            forcedTouch = touch;
+            forcedKeyboard = !touch;
+            SetTouch(touch);
+            ApplyTouchLayout();
+        }
+
+        public void PreviewMenu(bool showOptions)
+        {
+            optionsOpen = showOptions;
+        }
+#endif
+
         void DetectInputMode()
         {
             if (!TouchMode && !forcedKeyboard && Input.touchCount > 0) SetTouch(true);
@@ -815,7 +830,7 @@ namespace SantaDrift.UnityDemo
                 var p = net.Players.FirstOrDefault(x => x.Slot == i);
                 bool me = p != null && i == net.LocalSlot;
                 Set(slotNames[i], p == null ? "Màquina" : p.Name + (me ? " (tu)" : ""));
-                string character = p != null && Game.OnlineSession.ValidStyle(p.Style) ? Game.GarageConfig.Options[0][p.Style[0]] : "";
+                string character = p != null && Game.OnlineSession.ValidStyle(p.Style) ? Game.GarageConfig.OptionName(0, p.Style[0]) : "";
                 Set(slotDetails[i], p == null ? "Plaça lliure" : $"{character}{(character.Length > 0 ? " · " : "")}{(p.Ready ? "PREPARAT" : "Preparant…")}");
                 slots[i].EnableInClassList("slot--human", p != null);
                 slots[i].EnableInClassList("slot--ready", p?.Ready == true);
@@ -838,10 +853,10 @@ namespace SantaDrift.UnityDemo
             var values = R.Appearance.Values;
             for (int i = 0; i < 6; i++)
             {
-                Set(optionValues[i], Game.GarageConfig.Options[i][values[i]]);
+                Set(optionValues[i], Game.GarageConfig.OptionName(i, values[i]));
                 optionRows[i].EnableInClassList("option--selected", R.Garage.Row == i && !TouchMode);
             }
-            Set(caption, $"{Game.GarageConfig.Options[0][values[0]]} · {Game.GarageConfig.Options[2][values[2]]}");
+            Set(caption, $"{Game.GarageConfig.OptionName(0, values[0])} · {Game.GarageConfig.OptionName(2, values[2])}");
             Set(garageStart, online ? "TORNA A LA SALA" : "A LA GRAELLA!");
             Set(garageStartTop, online ? "TORNA A LA SALA" : "A LA GRAELLA!");
             var texture = boot.GaragePreviewTexture;

@@ -14,6 +14,8 @@ Per provar l'exportació local que genera Unity, executa `PodRacer/Play-Web.cmd`
 
 El joc és a [Santa Drift Racer](https://santa-drift-racer.pages.dev/). Amb l'accés de Wrangler configurat, `publica-cloudflare.cmd` publica `santa-racer-web/` al projecte de Pages `santa-drift-racer` i actualitza el Worker de sales. L'exportació inclou `_headers` amb els tipus MIME i la codificació gzip dels fitxers del joc.
 
+La [guia pública](https://santa-drift-racer.pages.dev/guia/) forma part de `santa-racer-web/guia/`. En actualitzar-la, mantén sincronitzat el ZIP del paquet de l'aula a l'arrel del repositori.
+
 ```powershell
 node online/protocol.test.mjs
 node online/live-check.mjs

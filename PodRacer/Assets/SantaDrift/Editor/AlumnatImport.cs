@@ -54,6 +54,28 @@ public sealed class AlumnatImport : AssetPostprocessor
         string name = Path.GetFileNameWithoutExtension(path).ToLowerInvariant().Trim();
         return Slot.All.Where(s => name == s.Key || name.EndsWith("-" + s.Key)).OrderByDescending(s => s.Key.Length).FirstOrDefault();
     }
+
+    public static string ReadCharacterName(string modelPath, out string error)
+    {
+        error = null;
+        string namePath = Path.ChangeExtension(modelPath, ".txt");
+        if (!File.Exists(namePath)) return null;
+        try
+        {
+            if (new FileInfo(namePath).Length <= 1024)
+            {
+                string title = File.ReadAllText(namePath).Trim();
+                if (title.Length is > 0 and <= 32 &&
+                    !title.Any(c => char.IsControl(c) || c is '<' or '>' or '\u2028' or '\u2029' ||
+                                    char.GetUnicodeCategory(c) == System.Globalization.UnicodeCategory.Format))
+                    return title;
+            }
+            error = "Escriu el nom del personatge en una sola línia de text, amb un màxim de 32 caràcters i sense etiquetes.";
+        }
+        catch (IOException) { error = "No s'ha pogut llegir el fitxer del nom."; }
+        catch (UnauthorizedAccessException) { error = "No s'ha pogut llegir el fitxer del nom."; }
+        return null;
+    }
     public static IEnumerable<string> Files(string folder, params string[] extensions)
     {
         if (!AssetDatabase.IsValidFolder(folder)) return Enumerable.Empty<string>();
@@ -80,7 +102,11 @@ public sealed class AlumnatImport : AssetPostprocessor
         {
             var newest = group.OrderByDescending(x => File.GetLastWriteTimeUtc(x.path)).First();
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(newest.path);
-            if (model) catalog.models.Add(new AlumnatCatalog.ModelEntry { key = group.Key, file = newest.path, model = model });
+            if (!model) continue;
+            catalog.models.Add(new AlumnatCatalog.ModelEntry {
+                key = group.Key, file = newest.path, model = model,
+                displayName = newest.slot.Rig == Rig.Conductor ? ReadCharacterName(newest.path, out _) : null
+            });
         }
         foreach (var path in Files(UiFolder, ".png", ".jpg", ".jpeg"))
         {

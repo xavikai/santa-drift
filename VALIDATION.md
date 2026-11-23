@@ -1,3 +1,9 @@
+# Guia d'aula i escena de proves · 23/11/2026
+
+- Unity: un GLB importat amb un TXT al costat mostra el nom personalitzat al garatge i a la cursa local. El comprovador detecta noms amb diverses línies o de més de 32 caràcters.
+- La previsualització de Unity obre la interfície real del joc i mostra el menú, les opcions, la pantalla de sales, el garatge, el compte enrere, el HUD, la pausa, els resultats i els controls tàctils.
+- Blender: vuit referències amb esquelet i vuit col·leccions de treball, cinc de personatge i tres d'animal.
+
 # Santa Drift Racer v0.2.0 · 23/11/2026
 
 - Unity 6000.6.8f1: tres curses completes amb vuit corredors, salts i aterratges, habilitats i controls tàctils. La validació dels recursos de l'alumnat ha acabat amb zero errors i zero avisos.

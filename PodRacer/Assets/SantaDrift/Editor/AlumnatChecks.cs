@@ -20,6 +20,7 @@ public static class AlumnatChecks
 
     public static void Run()
     {
+        Directory.CreateDirectory("work");
         if (File.Exists(Cleanup))
         {
             foreach (var line in File.ReadAllLines(Cleanup))
@@ -62,6 +63,13 @@ public static class AlumnatChecks
             var rig = Rigs.Get(sleigh);
             Check(rig != null && rig.Has("cap") && rig.Has("bras.R"), "student driver rig attached to the sleigh");
             Check(sleigh.Go.GetComponentsInChildren<Transform>(true).Any(t => t.name == "trineu-classic"), "student sleigh replaces the coded one");
+            Check(GarageConfig.OptionName(0, 0) == "Pare Noel", "driver without a name file keeps the original label");
+            test.models.Single(m => m.key == "conductor-pare-noel").displayName = CheckCharacterNameFile();
+            Check(GarageConfig.OptionName(0, 0) == "Llum d'Hivern", "student character name is displayed in the garage");
+            var racer = new Sleigh { IsPlayer = true };
+            world.AddChild(racer);
+            new GarageConfig().Apply(racer);
+            Check(racer.DriverName == "Tu · Llum d'Hivern", "student character name reaches the local race");
             // Paleta repintada amb el color del trineu.
             var tinted = Palette.Tint(catalog.palette, SantaDrift.Art.Red, SantaDrift.Art.Gold);
             Check(tinted && tinted.width == catalog.palette.width, "palette tint for sleigh colours");
@@ -79,8 +87,26 @@ public static class AlumnatChecks
         Check(SantaDrift.SnowTrack.CircuitCount == 3 + custom, "custom circuits listed after the three original ones");
         // Comprovador: el ren de referència ha de passar sense errors.
         var lines = AlumnatValidator.Run(out var report);
-        Directory.CreateDirectory("work");
         File.WriteAllText("work/alumnat-validation.txt", report);
+    }
+
+    static string CheckCharacterNameFile()
+    {
+        string path = Path.Combine("work", Guid.NewGuid().ToString("N") + ".glb");
+        string namePath = Path.ChangeExtension(path, ".txt");
+        try
+        {
+            Check(AlumnatImport.ReadCharacterName(path, out string error) == null && error == null, "name file is optional");
+            File.WriteAllText(namePath, "Llum d'Hivern\r\n");
+            string name = AlumnatImport.ReadCharacterName(path, out error);
+            Check(name == "Llum d'Hivern" && error == null, "single-line character name is read from its companion text file");
+            File.WriteAllText(namePath, "Llum\nHivern");
+            Check(AlumnatImport.ReadCharacterName(path, out error) == null && error != null, "multi-line character name is rejected");
+            File.WriteAllText(namePath, new string('A', 33));
+            Check(AlumnatImport.ReadCharacterName(path, out error) == null && error != null, "overlong character name is rejected");
+            return name;
+        }
+        finally { File.Delete(namePath); }
     }
 }
 }

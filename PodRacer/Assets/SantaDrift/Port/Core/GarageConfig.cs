@@ -18,6 +18,15 @@ public sealed class GarageConfig
     public static readonly Color[] Trims={Art.Gold,new("d2e8f4"),new("bb304d")};
     public readonly int[] Values=new int[6];
     public const int KingCharacter=6,Camels=2;
+
+    public static string OptionName(int row, int option)
+    {
+        if (row != 0) return Options[row][option];
+        var catalog = Alumnat.Models.Catalog;
+        var displayName = catalog ? catalog.ModelName(Art.ConductorSlots[option]) : null;
+        return string.IsNullOrEmpty(displayName) ? Options[row][option] : displayName;
+    }
+
     public void Cycle(int row,int direction)
     {
         int before=Values[row];
@@ -30,7 +39,7 @@ public sealed class GarageConfig
     {
         sled.CharacterIndex=Values[0];sled.Paint=Paints[Values[1]];sled.StyleIndex=Values[2];
         sled.TrimIndex=Values[3];sled.DecorationIndex=Values[4];sled.AnimalKind=Values[5];
-        if(sled.IsPlayer)sled.DriverName=$"Tu · {Options[0][Values[0]]}";
+        if(sled.IsPlayer)sled.DriverName=$"Tu · {OptionName(0, Values[0])}";
         sled.RebuildAppearance();
     }
     public Error Save(string path="") {for(int i=0;i<Values.Length;i++)UnityEngine.PlayerPrefs.SetInt("SantaDrift.style."+i,Values[i]);UnityEngine.PlayerPrefs.Save();return Error.Ok;}

@@ -31,4 +31,8 @@ Obre aquesta carpeta a Unity Hub amb Unity **6000.6.8f1** i el mòdul WebGL. Per
 
 ## Material per a l'alumnat
 
-Descomprimeix el [paquet de l'alumnat](../carpeta-alumnat-santa-drift.zip) i obre `COMENCA-AQUI.md`. Les referències d'interfície són a `plantilla-ui/guia-ui-menu.png` i `plantilla-ui/guia-ui-cursa.png`. Per provar models, interfícies o circuits a Unity, segueix les instruccions de [`Assets/ALUMNAT/LLEGEIX-ME.txt`](Assets/ALUMNAT/LLEGEIX-ME.txt).
+Per triar el nom d'un conductor sense tocar codi, desa un `.txt` amb el mateix nom base que el seu `.glb` a `Assets/ALUMNAT/Models`. Escriu el nom en una sola línia, fins a 32 caràcters. El sufix del GLB determina quin lloc ocupa el model al garatge. La [guia de l'alumnat](https://santa-drift-racer.pages.dev/guia/) pot generar el TXT.
+
+Per provar la interfície, executa **Santa Drift › Alumnat › Proves de la interfície**. Unity obre l'escena `ProvesUI`. Prem **Play**, selecciona una pantalla a la finestra de proves i comprova el resultat a **Game**. Si modifiques un PNG, surt de Play i torna-hi a entrar.
+
+Descomprimeix el [paquet de l'aula](../carpeta-alumnat-santa-drift.zip) i obre `COMENCA-AQUI.md`. La plantilla de Blender proporciona cinc referències de personatge i tres d'animal. Les referències d'interfície són a `plantilla-ui/guia-ui-menu.png` i `plantilla-ui/guia-ui-cursa.png`.

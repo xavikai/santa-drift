@@ -1,0 +1,47 @@
+﻿Grup;Fitxer;Mida (px);Com s'adapta;Estats (fitxers extra: nom-estat.png);On surt;Nota
+Menús;fons-menu.png;2560 x 1440;omple la pantalla (retalla);;Fons de les pantalles de menú, garatge i sala;
+Menús;logo.png;1400 x 360;encaixa sense deformar;;Títol SANTA DRIFT del menú principal;"Mida màxima; es manté la proporció"
+Menús;panell.png;512 x 384;9-slice (48 px);;Targetes del menú, finestres de pausa i resultats;
+Pantalla final;panell-resultats.png;512 x 384;9-slice (48 px);;Finestra de resultats del final de la cursa;Si no hi és, es fa servir panell.png
+Pantalla final;fila-resultat.png;400 x 62;9-slice (18 px);jo;Fila de cada corredor a la taula de resultats;fila-resultat-jo.png és la fila del jugador
+Botons;boto-principal.png;360 x 108;9-slice (36 px);hover, premut, desactivat;Botons importants (JUGAR, A LA GRAELLA!...);
+Botons;boto-secundari.png;360 x 108;9-slice (36 px);hover, premut, desactivat;Botons secundaris (MENÚ, SURT...);
+Botons;boto-fletxa-esquerra.png;96 x 92;s'estira a la mida;hover, premut, desactivat;Fletxa ‹ dels selectors;
+Botons;boto-fletxa-dreta.png;96 x 92;s'estira a la mida;hover, premut, desactivat;Fletxa › dels selectors;
+Botons;boto.png;360 x 108;9-slice (36 px);hover, premut, desactivat;La resta de botons;
+Botons;boto-rodo.png;112 x 112;s'estira a la mida;hover, premut, desactivat;Botó rodó de pausa (cantonada);
+Botons;xip.png;240 x 80;9-slice (38 px);hover, actiu;Interruptors petits del menú (SO, CONTROLS...);
+Garatge;opcio.png;640 x 112;9-slice (32 px);seleccionada;Files d'opcions del garatge;
+Sala online;placa.png;600 x 112;9-slice (32 px);jo;Places dels jugadors a la sala online;
+HUD;panell-hud.png;320 x 152;9-slice (34 px);;Requadres del HUD durant la cursa;
+HUD;logo-hud.png;360 x 80;encaixa sense deformar;;Nom del joc a dalt a l'esquerra del HUD;
+HUD;avis.png;400 x 88;9-slice (30 px);;Fons dels avisos (TURBO!, +2 REGALS...);
+Controls tàctils;tactil-gas.png;256 x 256;s'estira a la mida;premut;Botó GAS;
+Controls tàctils;tactil-fre.png;256 x 256;s'estira a la mida;premut;Botó FRENA;
+Controls tàctils;tactil-derrapa.png;256 x 256;s'estira a la mida;premut;Botó DERRAPA;
+Controls tàctils;tactil-regal.png;256 x 256;s'estira a la mida;premut;Botó per llançar regals (el número es manté);
+Controls tàctils;tactil-habilitat.png;256 x 256;s'estira a la mida;premut;Botó d'habilitat (la icona de l'habilitat es manté);
+Controls tàctils;tactil-recupera.png;128 x 128;s'estira a la mida;premut;Botó per tornar a la pista;
+Controls tàctils;tactil-esquerra.png;256 x 256;s'estira a la mida;premut;Gir a l'esquerra (si no es juga inclinant el mòbil);
+Controls tàctils;tactil-dreta.png;256 x 256;s'estira a la mida;premut;Gir a la dreta (si no es juga inclinant el mòbil);
+Controls tàctils;tactil-alcada.png;160 x 560;s'estira a la mida;;Barra d'alçada del vol (el carril);El joc escriu ALÇADA a sobre
+Controls tàctils;tactil-alcada-boto.png;160 x 96;s'estira a la mida;premut;Mànec de la barra d'alçada (el que es llisca);
+Icones;icona-regal.png;96 x 96;encaixa sense deformar;;Regals (HUD i botó de llançar);
+Icones;icona-caganer.png;96 x 96;encaixa sense deformar;;Caganer del pessebre (HUD);
+Icones;icona-estrella.png;96 x 96;encaixa sense deformar;;Estrella dels resultats;
+Icones;icona-pausa.png;96 x 96;encaixa sense deformar;;Botó de pausa;
+Icones;icona-recupera.png;96 x 96;encaixa sense deformar;;Tornar a la pista;
+Icones;icona-esquerra.png;96 x 96;encaixa sense deformar;;Fletxa de gir esquerra;
+Icones;icona-dreta.png;96 x 96;encaixa sense deformar;;Fletxa de gir dreta;
+Icones;icona-amunt.png;96 x 96;encaixa sense deformar;;Fletxa del mànec de la barra d'alçada;
+Icones;icona-floc.png;96 x 96;encaixa sense deformar;;Floc de neu;
+Icones;icona-habilitat-buida.png;96 x 96;encaixa sense deformar;;Sense habilitat;
+Icones;icona-habilitat-bola.png;96 x 96;encaixa sense deformar;;Habilitat: bola de neu;
+Icones;icona-habilitat-escut.png;96 x 96;encaixa sense deformar;;Habilitat: escut;
+Icones;icona-habilitat-galetes.png;96 x 96;encaixa sense deformar;;Habilitat: galetes (turbo);
+Icones;icona-habilitat-carbo.png;96 x 96;encaixa sense deformar;;Habilitat: carbó;
+Icones;icona-habilitat-reis.png;96 x 96;encaixa sense deformar;;Habilitat: regal dels Reis;
+Compte enrere;compte-3.png;512 x 384;encaixa sense deformar;;Número del compte enrere;
+Compte enrere;compte-2.png;512 x 384;encaixa sense deformar;;Número del compte enrere;
+Compte enrere;compte-1.png;512 x 384;encaixa sense deformar;;Número del compte enrere;
+Compte enrere;compte-som-hi.png;512 x 384;encaixa sense deformar;;Número del compte enrere;

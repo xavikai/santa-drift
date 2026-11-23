@@ -1,0 +1,26 @@
+FITXA DE LLIURAMENT · SANTA DRIFT RACER
+
+Nom de l'equip o noms i cognoms:
+Curs:
+
+PERSONATGES
+Completa cada línia amb el nom al joc, el fitxer GLB, el TXT i els triangles.
+1 · conductor-pare-noel:
+2 · conductor-mare-noel:
+3 · conductor-elf:
+4 · conductor-ninot-de-neu:
+5 · conductor-caganer:
+
+ANIMALS
+Completa cada línia amb el fitxer GLB i els triangles.
+1 · animal-ren:
+2 · animal-husky:
+3 · animal-camell:
+
+INTERFÍCIE
+Fitxers PNG i estats:
+Pantalles provades a l'escena ProvesUI:
+
+COMPROVACIÓ I CAPTURES
+Resultat del comprovador de Unity (errors i avisos):
+Captures adjuntes del garatge i de les pantalles que heu redissenyat:

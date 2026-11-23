@@ -1,0 +1,38 @@
+# Santa Drift Racer · Comença aquí
+
+Prepareu **cinc personatges i tres animals**, redissenyeu peces de la **interfície** i proveu el resultat a Unity. Podeu inventar l'aspecte i el nom dels personatges. Els circuits queden per a una altra pràctica.
+
+## Què hi ha al paquet
+
+| Fitxer | Per a què serveix |
+| --- | --- |
+| `santa-drift-inici.blend` | Vuit referències amb malla i esquelet, vuit col·leccions de treball i el material de la paleta. |
+| `models-referencia/` | Un GLB per cadascuna de les vuit places. |
+| `mides-i-limits.csv` | Mides, triangles, pes, ossos i sufix de cada plaça. |
+| `paleta-santa-drift.png` i `paleta-guia.png` | Textura oficial i llegenda de colors. |
+| `plantilla-ui/` | PSD, PNG de referència, mides i esquemes de la interfície. |
+| `FITXA-ENTREGA.txt` | Llista dels models i fitxers que cal lliurar. |
+
+## Models 3D amb Blender
+
+1. Obre `santa-drift-inici.blend`. Tria una plaça a **REFERÈNCIES** i treballa a la col·lecció equivalent d’**EL MEU MODEL**. La mida de la referència és a `mides-i-limits.csv`. Una unitat és un metre.
+2. Orienta el davant cap a **−Y** i mantén la base a **Z = 0**. Assigna un sol material amb la paleta oficial a **Base Color** i interpolació **Closest**. Desplega els UV dins de les caselles. Als animals, les zones **COLOR TRINEU** i **ADORNS** poden agafar els colors del garatge.
+3. Duplica l'esquelet de la referència i conserva els noms dels ossos. Assigna els pesos i comprova que el model es deforma bé. Mantén-te dins del límit de triangles.
+4. Posa l’arrel a l’origen de l’escena. Selecciona la malla i l’esquelet, i exporta només la selecció en **glTF Binary (.glb)** amb **+Y Up**. Fes servir el patró `curs-cognom-nom-peça.glb`. El sufix de la plaça és al CSV.
+
+### El nom del personatge al joc
+
+Per a cada personatge, crea un TXT amb el mateix nom base que el seu GLB. Per exemple, al costat de `3d-garcia-marta-conductor-pare-noel.glb` desa `3d-garcia-marta-conductor-pare-noel.txt` amb el text **Llum d’Hivern**. Fes servir una sola línia de fins a 32 caràcters. El sufix del GLB assigna la plaça al garatge. El TXT dona nom al personatge. La [guia web](https://santa-drift-racer.pages.dev/guia/) pot generar aquest fitxer.
+
+## Interfície amb Photoshop
+
+- Consulta els esquemes de `plantilla-ui/` i obre el PSD. Cada peça té un nom exacte i una mida de llenç al CSV.
+- Crea els estats que necessitis amb els sufixos indicats, com ara `-hover`, `-premut` i `-desactivat`. El joc fa servir la peça base per als estats que no tinguin una imatge pròpia.
+- Als elements amb **9-slice**, posa el detall a les cantonades i deixa el centre llis o repetible. El joc posa el text a sobre dels botons habituals. Logos, números del compte enrere i controls tàctils poden portar el text al PNG.
+
+## Prova a Unity
+
+1. Desa els GLB i TXT a `Assets/ALUMNAT/Models` i els PNG a `Assets/ALUMNAT/UI`.
+2. Executa **Santa Drift › Alumnat › Comprova els assets**. Revisa els avisos i corregeix els errors. Busca els personatges i els animals al garatge.
+3. Obre **Santa Drift › Alumnat › Proves de la interfície** i prem **Play**. Tria la pantalla i mira-la a la pestanya **Game**. Pots activar els controls tàctils. Quan canviïs un PNG, surt de Play i torna-hi a entrar.
+4. Adjunta la fitxa, els fitxers i captures que mostrin el resultat al joc.

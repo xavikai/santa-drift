@@ -4,10 +4,13 @@ Deixa aquí els teus fitxers. Unity els detecta sols i el joc els fa servir en p
 
   Models/    models 3D en .glb (Blender > Export > glTF Binary)
              nom: curs-cognom-nom-peça.glb   (ex.: 3d-garcia-marta-animal-ren.glb)
+             Per posar nom al teu conductor, afegeix un .txt amb el mateix nom base
+             del .glb. Escriu el nom que es veurà al garatge en una sola línia (fins a 32 caràcters).
   UI/        imatges de la interfície en .png fetes amb Photoshop
              nom exacte de la peça (ex.: boto-principal.png, boto-principal-hover.png)
   Circuits/  circuits fets amb Santa Drift > Constructor de circuits
 
 Per comprovar-ho tot: menú Santa Drift > Alumnat > Comprova els assets.
 L'informe també es desa a INFORME.txt dins d'aquesta carpeta.
+Per provar els PNG en diferents pantalles: Santa Drift > Alumnat > Proves de la interfície.
 Si una peça no té fitxer, el joc fa servir la peça original.

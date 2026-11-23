@@ -62,6 +62,13 @@ public sealed class AlumnatValidator : EditorWindow
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (!prefab) { Add(Level.Error, file, "Unity no ha pogut importar el fitxer. Torna'l a exportar des de Blender (glTF Binary)."); continue; }
             CheckModel(slot, path, prefab, (lv, t) => Add(lv, file, t));
+            if (slot.Rig == Rig.Conductor)
+            {
+                string name = AlumnatImport.ReadCharacterName(path, out string error);
+                string nameFile = Path.ChangeExtension(file, ".txt");
+                if (error != null) Add(Level.Error, nameFile, error);
+                else if (name != null) Add(Level.Ok, nameFile, $"Nom al garatge: {name}.");
+            }
         }
         var catalog = AssetDatabase.LoadAssetAtPath<AlumnatCatalog>(AlumnatImport.CatalogPath);
         foreach (var group in models.Select(p => (p, s: AlumnatImport.SlotForFile(p))).Where(x => x.s != null).GroupBy(x => x.s.Key).Where(g => g.Count() > 1))
