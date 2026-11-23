@@ -1,7 +1,7 @@
 // Compatibility vocabulary for the migrated gameplay. All rendering and input run in Unity.
 using U = UnityEngine;
 using System;
-namespace Godot {
+namespace SantaDrift.Engine {
 public struct Vector3 {
  public float X,Y,Z; public Vector3(float x,float y,float z){X=x;Y=y;Z=z;}
  public static Vector3 Zero=>new(0,0,0);public static Vector3 One=>new(1,1,1);public static Vector3 Up=>new(0,1,0);public static Vector3 Down=>new(0,-1,0);public static Vector3 Right=>new(1,0,0);public static Vector3 Forward=>new(0,0,-1);
@@ -35,14 +35,16 @@ public static class Mathf {
 public class RandomNumberGenerator {System.Random rng=new(241225);public ulong Seed{set{rng=new System.Random((int)value);}}public float Randf()=>(float)rng.NextDouble();public float RandfRange(float a,float b)=>a+(b-a)*Randf();}
 public static class GD {public static float Randf()=>U.Random.value;public static int RandRange(int a,int b)=>U.Random.Range(a,b+1);public static void Print(object s)=>U.Debug.Log(s);public static void PushWarning(object s)=>U.Debug.LogWarning(s);}
 public static class Time {public static ulong GetTicksMsec()=>(ulong)(U.Time.realtimeSinceStartupAsDouble*1000);}
-public enum Key {A,D,W,S,Left,Right,Up,Down,Space,Enter,Escape,E,F,R,C,V,M,N,Equal,Plus,Minus}
+public enum Key {A,D,W,S,Left,Right,Up,Down,Space,Enter,Escape,E,F,R,C,V,M,N,Equal,Plus,Minus,Q,J,K,L,Shift}
 public static class Input {
  // Keys held by the on-screen touch controls; read exactly like physical keys.
  public static readonly System.Collections.Generic.HashSet<Key> Virtual=new();
  // Analog steering from the phone's tilt (-1 left, +1 right); keys take priority.
  public static float VirtualSteer;
- public static bool IsPhysicalKeyPressed(Key k)=>Virtual.Contains(k)||U.Input.GetKey(Code(k));public static U.KeyCode Code(Key k)=>k switch{Key.Left=>U.KeyCode.LeftArrow,Key.Right=>U.KeyCode.RightArrow,Key.Up=>U.KeyCode.UpArrow,Key.Down=>U.KeyCode.DownArrow,Key.Enter=>U.KeyCode.Return,Key.Equal=>U.KeyCode.Equals,Key.Plus=>U.KeyCode.KeypadPlus,Key.Minus=>U.KeyCode.Minus,_=>Enum.TryParse<U.KeyCode>(k.ToString(),out var c)?c:U.KeyCode.None};}
+ // Controls tàctils: barra d'alçada del vol (0..1), o -1 si no es fa servir.
+ public static bool Touch; public static float VirtualAltitude=-1;
+ public static bool IsPhysicalKeyPressed(Key k)=>Virtual.Contains(k)||U.Input.GetKey(Code(k))||(k==Key.Shift&&U.Input.GetKey(U.KeyCode.RightShift));public static U.KeyCode Code(Key k)=>k switch{Key.Left=>U.KeyCode.LeftArrow,Key.Right=>U.KeyCode.RightArrow,Key.Up=>U.KeyCode.UpArrow,Key.Down=>U.KeyCode.DownArrow,Key.Enter=>U.KeyCode.Return,Key.Equal=>U.KeyCode.Equals,Key.Plus=>U.KeyCode.KeypadPlus,Key.Minus=>U.KeyCode.Minus,Key.Shift=>U.KeyCode.LeftShift,_=>Enum.TryParse<U.KeyCode>(k.ToString(),out var c)?c:U.KeyCode.None};}
 public class InputEvent {}public class InputEventKey:InputEvent {public Key PhysicalKeycode;public bool Pressed=true,Echo;}
 public enum Error {Ok,Failed,InvalidParameter}
-public static class GodotObject {public static bool IsInstanceValid(Node n)=>n!=null&&n.Go;}
+public static class EngineObject {public static bool IsInstanceValid(Node n)=>n!=null&&n.Go;}
 }

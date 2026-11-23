@@ -21,14 +21,21 @@ button{border:1px solid #536f82;background:#1b3e53;color:#e8f8ff;border-radius:8
 #rotate{display:none;position:fixed;inset:0;z-index:10;background:#0b1b28;color:#e8f8ff;place-content:center;text-align:center;gap:14px;padding:24px}
 #rotate b{font-size:28px;color:#ffce66;letter-spacing:.05em}#rotate svg{justify-self:center}
 /* Pantalla tàctil: el joc ocupa tota la pantalla, sense marges ni capçalera. */
-@media (pointer:coarse){
-  html,body{position:fixed;inset:0;overflow:hidden;touch-action:none}
-  body{display:block}
-  main{width:100vw;height:100vh;height:100dvh}
-  header,footer,#qa-state{display:none}
-  #stage{width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#0b1b28}
+.touch-device,.touch-device body{position:fixed;inset:0;overflow:hidden;touch-action:none}
+.touch-device body{display:block;min-height:0}
+.touch-device main{
+  position:absolute;left:var(--view-left,0px);top:var(--view-top,0px);
+  width:var(--view-width,100vw);height:var(--view-height,100dvh);
 }
-@media (pointer:coarse) and (orientation:portrait){#rotate{display:grid}}
+.touch-device header,.touch-device footer,.touch-device #qa-state{display:none!important}
+.touch-device #stage{width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;background:#0b1b28}
+/* Mida explícita: el canvas i la interfície Unity queden dins de la zona segura. */
+.touch-device #unity-canvas{
+  position:absolute;left:max(8px,env(safe-area-inset-left,0px));top:max(8px,env(safe-area-inset-top,0px));
+  width:calc(100% - max(8px,env(safe-area-inset-left,0px)) - max(8px,env(safe-area-inset-right,0px)))!important;
+  height:calc(100% - max(8px,env(safe-area-inset-top,0px)) - max(8px,env(safe-area-inset-bottom,0px)))!important;
+}
+@media (orientation:portrait){.touch-device #rotate{display:grid}}
 @media (max-width:650px) and (pointer:fine){header span,footer span{display:none}h1{font-size:32px}header,footer{padding:12px}#stage{border-radius:0}}
 </style></head><body><main>
 <header><strong>SANTA DRIFT RACER</strong><span>ELS RENS VOLEN · ORDINADOR I MÒBIL</span></header>
@@ -38,7 +45,24 @@ button{border:1px solid #536f82;background:#1b3e53;color:#e8f8ff;border-radius:8
 <div id="rotate" role="alert"><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><rect x="22" y="8" width="28" height="48" rx="5" fill="none" stroke="#8be9ed" stroke-width="4"/><path d="M14 50a26 26 0 0 0 38 14" fill="none" stroke="#ffce66" stroke-width="4" stroke-linecap="round"/><path d="M50 58l3 7-8 1" fill="none" stroke="#ffce66" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>GIRA EL MÒBIL</b><span>Santa Drift es juga amb la pantalla en horitzontal.</span></div>
 <script>
 const canvas=document.getElementById('unity-canvas');let game;
-const touch=matchMedia('(pointer:coarse)').matches;
+const touch=matchMedia('(pointer:coarse)').matches||new URLSearchParams(location.search).get('touch')==='1';
+document.documentElement.classList.toggle('touch-device',touch);
+// Safari i Chrome poden canviar l'espai visible sense canviar la mida de la pantalla.
+function fitMobileViewport(){
+  if(!touch)return;
+  const view=window.visualViewport;
+  const style=document.documentElement.style;
+  style.setProperty('--view-width',`${view?.width??window.innerWidth}px`);
+  style.setProperty('--view-height',`${view?.height??window.innerHeight}px`);
+  style.setProperty('--view-left',`${view?.offsetLeft??0}px`);
+  style.setProperty('--view-top',`${view?.offsetTop??0}px`);
+}
+fitMobileViewport();
+window.addEventListener('resize',fitMobileViewport);
+window.addEventListener('orientationchange',fitMobileViewport);
+document.addEventListener('fullscreenchange',fitMobileViewport);
+window.visualViewport?.addEventListener('resize',fitMobileViewport);
+window.visualViewport?.addEventListener('scroll',fitMobileViewport);
 document.getElementById('fullscreen').onclick=()=>{if(game)game.SetFullscreen(1);canvas.focus()};
 canvas.addEventListener('pointerdown',()=>canvas.focus());
 window.addEventListener('keydown',e=>{if(document.activeElement===canvas&&['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault()});

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using U=UnityEngine;
-namespace Godot {
+namespace SantaDrift.Engine {
 public class Mesh {public enum PrimitiveType{Triangles}public U.Mesh Native;public Vector3 NativeScale=Vector3.One;public StandardMaterial3D Material;public virtual void Prepare(){}}
 public class PrimitiveMesh:Mesh {}
 public class BoxMesh:PrimitiveMesh {public Vector3 Size=Vector3.One;static U.Mesh cube;public override void Prepare(){if(!cube){var go=U.GameObject.CreatePrimitive(U.PrimitiveType.Cube);cube=go.GetComponent<U.MeshFilter>().sharedMesh;if(U.Application.isPlaying)U.Object.Destroy(go);else U.Object.DestroyImmediate(go);}Native=cube;NativeScale=Size;}}
@@ -34,7 +34,7 @@ public class MultiMeshInstance3D:GeometryInstance3D {
 public static class StaticWorldBatch {
  public static void Combine(Node root){var filters=root.Go.GetComponentsInChildren<U.MeshFilter>();foreach(var group in filters.Where(f=>f.GetComponent<U.MeshRenderer>()&&f.sharedMesh).GroupBy(f=>f.GetComponent<U.MeshRenderer>().sharedMaterial)){
  var instances=group.Select(f=>new U.CombineInstance{mesh=f.sharedMesh,transform=root.Go.transform.worldToLocalMatrix*f.transform.localToWorldMatrix}).ToArray();var mesh=new U.Mesh{indexFormat=U.Rendering.IndexFormat.UInt32};mesh.CombineMeshes(instances,true,true);
- var go=new U.GameObject("Batched scenery");go.transform.SetParent(root.Go.transform,false);go.AddComponent<U.MeshFilter>().sharedMesh=mesh;go.AddComponent<U.MeshRenderer>().sharedMaterial=group.Key;foreach(var source in group)source.GetComponent<U.MeshRenderer>().enabled=false;
+ var go=new U.GameObject("Batched scenery");go.transform.SetParent(root.Go.transform,false);go.AddComponent<U.MeshFilter>().sharedMesh=mesh;var batched=go.AddComponent<U.MeshRenderer>();batched.sharedMaterial=group.Key;if(SantaDrift.Race.LowPower)batched.shadowCastingMode=U.Rendering.ShadowCastingMode.Off;foreach(var source in group)source.GetComponent<U.MeshRenderer>().enabled=false;
  }}
 }
 }

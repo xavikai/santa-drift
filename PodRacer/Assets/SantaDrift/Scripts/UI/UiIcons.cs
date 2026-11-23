@@ -13,29 +13,41 @@ namespace SantaDrift.UnityDemo
             Panel = Hex("1c3345"), Line = Hex("54778e"), Road = Hex("a2d0df"), Purple = Hex("c889ff"), Coal = Hex("ff6a2b"), Bark = Hex("7a4a2a"),
             Barretina = Hex("c8283b"), Skin = Hex("ffd7bb"), Dim = Hex("49647a");
         public static Color Hex(string hex) { ColorUtility.TryParseHtmlString("#" + hex, out var c); return c; }
-        public static Color Of(Godot.Color c) => new Color(c.R, c.G, c.B, c.A);
+        public static Color Of(SantaDrift.Engine.Color c) => new Color(c.R, c.G, c.B, c.A);
         public static Color Alpha(this Color c, float a) => new Color(c.r, c.g, c.b, a);
     }
 
     // Icones vectorials dibuixades amb Painter2D: no cal cap imatge externa.
     public sealed class UiIcon : VisualElement
     {
-        public enum Kind { Ability, Gift, Caganer, Star, Left, Right, Pause, Recover, Snowflake }
+        public enum Kind { Ability, Gift, Caganer, Star, Left, Right, Pause, Recover, Snowflake, Up, Down }
         Kind kind;
         Game.HolidayAbility ability;
         bool on = true;
+        bool hasImage;
         public UiIcon(Kind kind)
         {
             this.kind = kind;
             pickingMode = PickingMode.Ignore;
             AddToClassList("icon");
             generateVisualContent += Draw;
+            RefreshImage();
         }
-        public void Set(Game.HolidayAbility value) { if (ability == value) return; ability = value; MarkDirtyRepaint(); }
-        public void Set(bool value) { if (on == value) return; on = value; MarkDirtyRepaint(); }
+        public void Set(Game.HolidayAbility value) { if (ability == value) return; ability = value; RefreshImage(); MarkDirtyRepaint(); }
+        public void Set(bool value) { if (on == value) return; on = value; RefreshImage(); MarkDirtyRepaint(); }
+        // Icona feta per l'alumnat (Assets/ALUMNAT/UI/icona-*.png): si n'hi ha, substitueix el dibuix.
+        void RefreshImage()
+        {
+            var image = UiSkin.Icon(kind, ability);
+            hasImage = image != null;
+            style.backgroundImage = hasImage ? new StyleBackground(image) : new StyleBackground(StyleKeyword.Null);
+            style.backgroundSize = new BackgroundSize(BackgroundSizeType.Contain);
+            style.unityBackgroundImageTintColor = on ? Color.white : new Color(1, 1, 1, .4f);
+        }
 
         void Draw(MeshGenerationContext ctx)
         {
+            if (hasImage) return;
             var r = contentRect;
             if (r.width < 2 || r.height < 2) return;
             float s = Mathf.Min(r.width, r.height) / 48f;
@@ -98,6 +110,8 @@ namespace SantaDrift.UnityDemo
                     }
                 case Kind.Left: Poly(Color.white, P(10, -15), P(10, 15), P(-13, 0)); break;
                 case Kind.Right: Poly(Color.white, P(-10, -15), P(-10, 15), P(13, 0)); break;
+                case Kind.Up: Poly(Color.white, P(-15, 10), P(15, 10), P(0, -13)); break;
+                case Kind.Down: Poly(Color.white, P(-15, -10), P(15, -10), P(0, 13)); break;
                 case Kind.Pause: Poly(Color.white, P(-11, -13), P(-3, -13), P(-3, 13), P(-11, 13)); Poly(Color.white, P(3, -13), P(11, -13), P(11, 13), P(3, 13)); break;
                 case Kind.Recover:
                     p.strokeColor = Color.white; p.lineWidth = 4.5f * s; p.lineCap = LineCap.Round;
@@ -112,7 +126,7 @@ namespace SantaDrift.UnityDemo
         }
     }
 
-    // Minimapa del circuit amb tots els elements del mapa de Godot.
+    // Minimapa del circuit amb tots els elements del mapa.
     public sealed class MiniMap : VisualElement
     {
         public Game.Race Race;
@@ -122,11 +136,11 @@ namespace SantaDrift.UnityDemo
         float clock;
         public MiniMap() { pickingMode = PickingMode.Ignore; AddToClassList("minimap"); generateVisualContent += Draw; }
         public void Tick(float dt) { clock += dt; if (clock < .066f) return; clock = 0; MarkDirtyRepaint(); }
-        static Vector2 Flat(Godot.Vector3 p) => new Vector2(p.X, -p.Z);
+        static Vector2 Flat(SantaDrift.Engine.Vector3 p) => new Vector2(p.X, -p.Z);
         void Rebuild()
         {
             circuit = Game.SnowTrack.Circuit;
-            track = Enumerable.Range(0, 121).Select(i => Flat(Game.SnowTrack.Point(i * Godot.Mathf.Tau / 120))).ToArray();
+            track = Enumerable.Range(0, 121).Select(i => Flat(Game.SnowTrack.Point(i * SantaDrift.Engine.Mathf.Tau / 120))).ToArray();
             var pts = track.Concat(new[] { Flat(Game.SnowTrack.PessebreCenter) }).ToArray();
             float minX = pts.Min(v => v.x), maxX = pts.Max(v => v.x), minY = pts.Min(v => v.y), maxY = pts.Max(v => v.y);
             bounds = Rect.MinMaxRect(minX, minY, maxX, maxY);
@@ -139,14 +153,14 @@ namespace SantaDrift.UnityDemo
             if (r.width < 10) return;
             float pad = 10, scale = Mathf.Min((r.width - pad * 2) / Mathf.Max(bounds.width, 1), (r.height - pad * 2) / Mathf.Max(bounds.height, 1));
             Vector2 offset = r.center - bounds.center * scale;
-            Vector2 M(Godot.Vector3 v) => Flat(v) * scale + offset;
+            Vector2 M(SantaDrift.Engine.Vector3 v) => Flat(v) * scale + offset;
             var p = ctx.painter2D;
             p.lineJoin = LineJoin.Round; p.lineCap = LineCap.Round;
             void Path(float width, Color color) { p.strokeColor = color; p.lineWidth = width; p.BeginPath(); p.MoveTo(track[0] * scale + offset); for (int i = 1; i < track.Length; i++) p.LineTo(track[i] * scale + offset); p.ClosePath(); p.Stroke(); }
             void Dot(Vector2 at, float radius, Color color) { p.fillColor = color; p.BeginPath(); p.Arc(at, radius, Angle.Degrees(0), Angle.Degrees(360)); p.ClosePath(); p.Fill(); }
             Path(9, UiColors.Line); Path(2, UiColors.Road);
             foreach (var f in Race.Features)
-                Dot(M(Game.SnowTrack.Point(f.Angle) + Game.SnowTrack.Side(f.Angle) * f.CurrentLane), 2.4f, f.Type == Game.TrackFeature.Kind.Boost ? UiColors.Ice : UiColors.Gold);
+                Dot(M(Game.SnowTrack.Point(f.Angle) + Game.SnowTrack.Side(f.Angle) * f.CurrentLane), 2.4f, f.Type == Game.TrackFeature.Kind.Ring ? UiColors.Ice : UiColors.Gold);
             foreach (var jump in Game.SnowTrack.Jumps) Dot(M(Game.SnowTrack.Point(jump.Lip)), 3.6f, UiColors.Red);
             foreach (var box in Race.MysteryBoxes) if (box.Available) Dot(M(box.Position), 2.2f, UiColors.Purple);
             foreach (var tio in Race.Tions) { Dot(M(tio.Position), 4, tio.Awake ? UiColors.Bark : UiColors.Hex("4a3a30")); if (tio.Awake) Dot(M(tio.Position) + new Vector2(0, -2), 1.6f, UiColors.Barretina); }

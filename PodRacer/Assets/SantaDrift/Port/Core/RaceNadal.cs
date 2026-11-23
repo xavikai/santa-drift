@@ -1,5 +1,5 @@
 // Migrated from Scripts/RaceNadal.cs; Unity bridge in Port/.
-using Godot;
+using SantaDrift.Engine;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -16,8 +16,9 @@ public partial class Race
 
     private void BuildTions()
     {
-        foreach (var (angle, lane) in new[] { (1.05f, -6f * SnowTrack.LaneScale), (4.55f, 6f * SnowTrack.LaneScale) })
+        foreach (var (raw, lane) in new[] { (1.05f, -6f * SnowTrack.LaneScale), (4.55f, 6f * SnowTrack.LaneScale) })
         {
+            float angle = SnowTrack.Place(raw);
             var tio = new TioStation { Angle = angle, Lane = SnowTrack.FitLane(angle, lane) }; AddChild(tio); Tions.Add(tio);
         }
     }
@@ -41,7 +42,7 @@ public partial class Race
         for (int i = 0; i < TioStation.GiftsPerHit; i++)
         {
             var spot = SnowTrack.Point(t) + SnowTrack.Tangent(t) * (6 + i * 3.2f) + SnowTrack.Side(t) * (tio.Lane * .6f + (i - 1) * 2.6f);
-            SpawnPickup(SnowTrack.OnRoad(spot, tio.Lane < 0 ? -1 : 1), true, 1, tio.Position + Vector3.Up * 1.2f);
+            SpawnPickup(LooseGift.Hover(SnowTrack.OnRoad(spot, tio.Lane < 0 ? -1 : 1), LooseGift.DroppedHover), true, 1, tio.Position + Vector3.Up * 1.2f);
             TioGiftsSpawned++;
         }
         Burst(tio.Position + Vector3.Up * 1.5f, Art.Barretina);
@@ -53,7 +54,7 @@ public partial class Race
     {
         if (TryShieldBlock(target) || !target.Hit()) return false;
         int lost = target.TakeGifts(1);
-        if (lost > 0) SpawnPickup(SnowTrack.OnRoad(at + SnowTrack.Tangent(target.TrackAngle) * 5, target.LaneSide), true, 1, at + Vector3.Up);
+        if (lost > 0) SpawnPickup(LooseGift.Hover(SnowTrack.OnRoad(at + SnowTrack.Tangent(target.TrackAngle) * 5, target.LaneSide), LooseGift.DroppedHover), true, 1, at + Vector3.Up);
         Burst(at + Vector3.Up, new("1d1d24"));
         NotifyDriver(target, lost > 0 ? "CARBÓ! −1 REGAL" : "CARBÓ! T'HAS ATURAT", 1.3f);
         if (owner != null && owner != target) NotifyDriver(owner, $"{target.DriverName.ToUpper()} HA TREPITJAT EL CARBÓ!", 1.3f);

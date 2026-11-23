@@ -1,0 +1,86 @@
+// Proves automàtiques del sistema d'assets de l'alumnat (s'executen en compilar amb work/build-web.cmd).
+// Fan servir els models de referència (Assets/SantaDrift/Referencies) com si fossin entregues de l'alumnat.
+using System;
+using System.IO;
+using System.Linq;
+using SantaDrift.Alumnat;
+using UnityEditor;
+using UnityEngine;
+using G = SantaDrift.Engine;
+
+namespace SantaDrift.UnityDemo.EditorTools {
+
+public static class AlumnatChecks
+{
+    const string References = "Assets/SantaDrift/Referencies";
+    static void Check(bool ok, string label) { if (!ok) throw new Exception("Alumnat validation failed: " + label); Debug.Log("PASS: " + label); }
+
+    // Fitxers de prova que s'han d'esborrar de la carpeta de l'alumnat abans de compilar (un per línia).
+    const string Cleanup = "work/neteja-alumnat.txt";
+
+    public static void Run()
+    {
+        if (File.Exists(Cleanup))
+        {
+            foreach (var line in File.ReadAllLines(Cleanup))
+                if (line.Trim().StartsWith(AlumnatImport.Root + "/") && !line.Contains("..")) AssetDatabase.DeleteAsset(line.Trim());
+            File.Delete(Cleanup);
+            AssetDatabase.Refresh();
+        }
+        var catalog = AlumnatImport.Rebuild();
+        Check(catalog && catalog.palette && catalog.palette.isReadable, "student catalog and readable palette");
+        GameObject Ref(string key) => AssetDatabase.LoadAssetAtPath<GameObject>($"{References}/{key}.glb");
+        var ren = Ref("animal-ren");
+        Check(ren, "reference GLB imported with glTFast");
+        var test = ScriptableObject.CreateInstance<AlumnatCatalog>();
+        test.palette = catalog.palette;
+        foreach (var key in new[] { "animal-ren", "conductor-pare-noel", "trineu-classic", "regal", "anella-vent", "avet" })
+            test.models.Add(new AlumnatCatalog.ModelEntry { key = key, model = Ref(key), file = key });
+        Check(test.models.All(m => m.model), "reference models load as prefabs");
+        Models.UseCatalog(test);
+        var world = new G.Node3D { Name = "Alumnat checks" }; world.Enter();
+        try
+        {
+            // Orientació: el ren de referència ha de quedar igual que el ren fet per codi (cap a -Z, esquerra a +X).
+            var node = Models.Spawn("animal-ren", world, G.Vector3.Zero);
+            Check(node != null, "student model spawns");
+            var bones = node.Go.GetComponentsInChildren<Transform>(true);
+            var cap = bones.FirstOrDefault(t => t.name == "cap"); var left = bones.FirstOrDefault(t => t.name == "pota_davant.L"); var right = bones.FirstOrDefault(t => t.name == "pota_davant.R");
+            Check(cap && left && right, "reference rig bones keep their names");
+            Check(cap.position.z < -.15f, $"student animal faces forward (-Z), head z={cap.position.z:0.00}");
+            Check(left.position.x > 0 && right.position.x < 0, $"no mirror: left leg at +X ({left.position.x:0.00}), right leg at -X ({right.position.x:0.00})");
+            var renderer = node.Go.GetComponentInChildren<Renderer>();
+            Check(renderer && renderer.sharedMaterial && renderer.sharedMaterial.name.StartsWith("Paleta"), "palette material applied to student model");
+            // El rig es mou.
+            var team = new SantaDrift.DraftTeam { Kind = 0, HarnessColor = SantaDrift.Art.Red }; world.AddChild(team);
+            var leg = team.Go.GetComponentsInChildren<Transform>(true).First(t => t.name == "pota_davant.L");
+            var rest = leg.localRotation;
+            team.Animate(.25f, 20, false, false);
+            Check(Quaternion.Angle(rest, leg.localRotation) > 2, "student reindeer legs are animated by the game");
+            // Conductor amb rig dins del trineu de l'alumnat.
+            var sleigh = SantaDrift.Art.Sleigh(world, SantaDrift.Art.Red, 0, 0, 0, 0);
+            var rig = Rigs.Get(sleigh);
+            Check(rig != null && rig.Has("cap") && rig.Has("bras.R"), "student driver rig attached to the sleigh");
+            Check(sleigh.Go.GetComponentsInChildren<Transform>(true).Any(t => t.name == "trineu-classic"), "student sleigh replaces the coded one");
+            // Paleta repintada amb el color del trineu.
+            var tinted = Palette.Tint(catalog.palette, SantaDrift.Art.Red, SantaDrift.Art.Gold);
+            Check(tinted && tinted.width == catalog.palette.width, "palette tint for sleigh colours");
+        }
+        finally
+        {
+            world.QueueFree();
+            Models.UseCatalog(null); Models.Reload();
+            UnityEngine.Object.DestroyImmediate(test);
+        }
+        // Circuits del constructor (els exemples d'Assets/ALUMNAT/Circuits).
+        SantaDrift.Circuits.CircuitPlan.Use(null);
+        int custom = SantaDrift.Circuits.CircuitPlan.Loaded.Count;
+        Check(custom >= 1, $"student circuits loaded ({custom})");
+        Check(SantaDrift.SnowTrack.CircuitCount == 3 + custom, "custom circuits listed after the three original ones");
+        // Comprovador: el ren de referència ha de passar sense errors.
+        var lines = AlumnatValidator.Run(out var report);
+        Directory.CreateDirectory("work");
+        File.WriteAllText("work/alumnat-validation.txt", report);
+    }
+}
+}

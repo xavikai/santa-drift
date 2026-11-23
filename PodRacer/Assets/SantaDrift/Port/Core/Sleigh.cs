@@ -1,5 +1,5 @@
 // Migrated from Scripts/Sleigh.cs; Unity bridge in Port/.
-using Godot;
+using SantaDrift.Engine;
 using System;
 using System.Linq;
 
@@ -12,7 +12,8 @@ public partial class Sleigh : Node3D
     public bool HumanControlled=>IsPlayer||RemoteHuman;
     public DriveInput RemoteInput=DriveInput.Stopped;
     private Label3D _nameTag;
-    public void RefreshName(){if(_nameTag!=null){_nameTag.Text=DriverName;_nameTag.Modulate=Paint;_nameTag.Visible=!IsPlayer;}}
+    string _shownName;Color _shownPaint;bool _shownPlayer;
+    public void RefreshName(){if(_nameTag!=null){if(_shownName!=DriverName){_nameTag.Text=DriverName;_shownName=DriverName;}if(_shownPaint!=Paint){_nameTag.Modulate=Paint;_shownPaint=Paint;}if(_shownPlayer!=IsPlayer){_nameTag.Visible=!IsPlayer;_shownPlayer=IsPlayer;}}}
     public string DriverName = "Noel";
     public Color Paint = Art.Red;
     public int CharacterIndex,StyleIndex,TrimIndex,DecorationIndex;
@@ -21,6 +22,15 @@ public partial class Sleigh : Node3D
         if(Model!=null){RemoveChild(Model);Model.QueueFree();}
         Model=Art.Sleigh(this,Paint,CharacterIndex,StyleIndex,TrimIndex,DecorationIndex);
         Team?.SetStyle(AnimalKind,Paint);
+        OptimizeVisuals();
+    }
+    public void OptimizeVisuals()
+    {
+        // Els models articulats de l'alumnat mantenen el seu rig original.
+        if(Alumnat.Rigs.Get(Model)==null&&!Alumnat.Models.Has(Art.SleighSlots[Mathf.Clamp(StyleIndex,0,2)]))
+            SantaDrift.UnityDemo.RacerMeshBatch.Combine(Model);
+        SantaDrift.UnityDemo.RacerMeshBatch.Combine(_cargoVisual);
+        Team?.OptimizeVisuals();
     }
     public float Speed, TrackAngle, Progress, Stun, Boost, DriftCharge;
     public const float TierOneTime=.85f,TierTwoTime=1.65f,TierThreeTime=2.6f;
@@ -79,6 +89,7 @@ public partial class Sleigh : Node3D
     private StandardMaterial3D _sparkMaterial;
     private Node3D _cargoVisual;
     private int _lastVisualCargo = -1;
+    private int _sparkVisualTier = -1;
 
     public Vector3 Forward => new(-Mathf.Sin(_heading), 0, -Mathf.Cos(_heading));
     public Vector3 PlanarVelocity => _motion + _bumpVelocity;
@@ -112,6 +123,7 @@ public partial class Sleigh : Node3D
             var name = new Label3D { Text = DriverName, Position = new(0, 3.1f, 0), FontSize = 42, PixelSize = .009f, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Modulate = Paint, OutlineSize = 10 };
             AddChild(name);_nameTag=name;RefreshName();
         }
+        OptimizeVisuals();
     }
 
     public void Reset(float t, float lane)
@@ -119,8 +131,8 @@ public partial class Sleigh : Node3D
         Reposition(t, lane);
         Stun = Boost = DriftCharge = Progress = Invulnerability = FireCooldown = 0;
         CompletedLaps = 0; NextGate = 1; FinishTime = -1; Drifting = false; _fireTimer = 2;
-        Cargo = 20; DeliveredGifts = 0; TerrainLimit = 100; GripMultiplier = 1; SurfaceName = ""; UpdateCargo();
-        JumpCount = LandingCount = 0;
+        Cargo = 20; DeliveredGifts = 0; Lift = FlightReady = Flight = _altitudeTarget = _climbInput = 0; TerrainLimit = 100; GripMultiplier = 1; SurfaceName = ""; UpdateCargo();
+        JumpCount = LandingCount = RingsPassed = 0;
         BoostTier=LastReleasedTier=0;
         Ability=HolidayAbility.None; ShieldTime=CookieTime=0;_shield.Visible=false;
         FoundCaganer=false;BranchesTaken=0;
@@ -156,10 +168,13 @@ public partial class Sleigh : Node3D
     {
         if (_cargoVisual == null || _lastVisualCargo == Cargo) return;
         _lastVisualCargo = Cargo;
+        SantaDrift.UnityDemo.RacerMeshBatch.Clear(_cargoVisual);
         foreach (var c in _cargoVisual.GetChildren()) { _cargoVisual.RemoveChild(c); c.QueueFree(); }
-        int visible = Math.Min(12, (Cargo + 1) / 2);
+        // Pila baixa a la part del darrere (màx. 2 pisos) perquè la càmera vegi el conductor per sobre.
+        int visible = Math.Min(8, (Cargo + 2) / 3);
         for (int i = 0; i < visible; i++)
-            Art.Present(_cargoVisual, new((i % 2 - .5f) * .52f, .95f + i / 4 * .43f, .37f + (i / 2 % 2) * .45f), i % 2 == 0 ? new("65d9b0") : Art.Gold, .42f);
+            Art.Present(_cargoVisual, new((i % 2 - .5f) * .46f, .82f + i / 4 * .3f, .42f + (i / 2 % 2) * .36f), i % 2 == 0 ? new("65d9b0") : Art.Gold, .32f);
+        SantaDrift.UnityDemo.RacerMeshBatch.Combine(_cargoVisual);
     }
 
     public void Tick(float dt, Race race, bool autoDrive = false)
@@ -197,16 +212,44 @@ public partial class Sleigh : Node3D
         AnimateModel(dt,race.Elapsed);
     }
 
-    // Vol màgic: a poca velocitat els rens galopen per terra; quan agafen velocitat s'enlairen.
-    // Només és visual: la física i les col·lisions continuen a la pista.
-    public const float FlightStart=14,FlightFull=25,FlightHeight=2.1f;
-    public float Flight { get; private set; }
+    // Vol màgic: a poca velocitat els rens galopen per terra; quan agafen velocitat poden volar.
+    // El jugador puja amb W/↑ i baixa amb S/↓ (fins a FlightCeiling); la IA i els controls tàctils volen sols (FlightHeight).
+    // La física de la pista no canvia: l'alçada decideix què es toca (regals, anelles, tió, obstacles).
+    public const float FlightStart=14,FlightFull=25,FlightHeight=2.1f,FlightCeiling=4.6f,ClimbRate=3.4f;
+    public float Flight { get; private set; }        // 0..1, per a les animacions
+    public float FlightReady { get; private set; }   // 0..1, velocitat suficient per volar
+    public float Lift { get; private set; }          // alçada de vol (m)
     public float VisualLift { get; private set; }
+    public bool ManualAltitude => _manualAltitude;
+    private float _altitudeTarget, _climbInput, _altitudeLevel=-1; private bool _manualAltitude, _replicaLift;
+    // Volum que ocupa el trineu amb el conductor, a l'alçada on es veu (els rens el fan volar fins a uns 2 m).
+    public int RingsPassed;
+    public float ReachBottom => Position.Y + VisualLift - .9f;
+    public float ReachTop => Position.Y + VisualLift + 3.0f;
+    public Vector3 BodyCenter => Position + Vector3.Up * (VisualLift + 1.0f);
+    // Un objecte flotant és a l'abast si és a prop en planta i dins la franja d'alçada del trineu.
+    public bool Reaches(Vector3 point, float radius)
+    {
+        var flat = point - Position; flat.Y = 0;
+        return flat.Length() <= radius && point.Y >= ReachBottom && point.Y <= ReachTop;
+    }
     private void UpdateFlight(float dt,float elapsed)
     {
-        float target=Stun>0||FinishTime>=0?0:Mathf.SmoothStep(FlightStart,FlightFull,Speed);
-        Flight=Mathf.MoveToward(Flight,target,dt*(target>Flight?.75f:1.5f));
-        VisualLift=Flight*FlightHeight+Mathf.Sin(elapsed*2.3f+CharacterIndex)*.14f*Flight;
+        float ready=Stun>0||FinishTime>=0?0:Mathf.SmoothStep(FlightStart,FlightFull,Speed);
+        FlightReady=Mathf.MoveToward(FlightReady,ready,dt*(ready>FlightReady?.75f:1.5f));
+        if(!_replicaLift)
+        {
+            if(_manualAltitude)
+            {
+                // Sense prou velocitat el sostre baixa i el trineu torna a terra.
+                if(_altitudeLevel>=0)_altitudeTarget=_altitudeLevel*FlightCeiling; // barra d'alçada del mòbil
+                _altitudeTarget=Mathf.Clamp(_altitudeTarget+_climbInput*ClimbRate*dt,0,FlightReady*FlightCeiling);
+                Lift=Mathf.MoveToward(Lift,_altitudeTarget,dt*4.5f);
+            }
+            else Lift=FlightReady*FlightHeight;
+        }
+        Flight=Mathf.Clamp(Lift/FlightHeight,0,1);
+        VisualLift=Lift+Mathf.Sin(elapsed*2.3f+CharacterIndex)*.14f*Flight;
         var lift=Vector3.Up*VisualLift;
         Team.Position=lift+Vector3.Up*Flight*.35f;
         Team.Rotation=new(Flight*.12f,0,0);
@@ -228,11 +271,29 @@ public partial class Sleigh : Node3D
         Model.Visible = FinishTime >= 0 || Invulnerability <= 0 || (int)(Invulnerability * 12) % 2 == 0;
         _leftSpark.Visible = _rightSpark.Visible = DriftTier>0 || Boost > 0;
         int sparkTier=DriftTier>0?DriftTier:Math.Max(1,BoostTier);
-        var sparkColor=TierColor(sparkTier);_sparkMaterial.AlbedoColor=_sparkMaterial.Emission=sparkColor;
+        if(_sparkVisualTier!=sparkTier){_sparkVisualTier=sparkTier;var sparkColor=TierColor(sparkTier);_sparkMaterial.AlbedoColor=_sparkMaterial.Emission=sparkColor;}
         _leftSpark.Scale = _rightSpark.Scale = Vector3.One * (.65f+sparkTier*.35f)*(1+Mathf.Sin(elapsed*40)*.12f);
         _shield.Visible=ShieldTime>0;RefreshName();
         AnimateKnock(dt);
         Team.Flight=Flight;Team.Animate(dt,Speed*(CookieTime>0?1.3f:1),Airborne,Stun>0);
+        AnimateStudentDriver(elapsed);
+    }
+
+    // Conductor de l'alumnat: s'inclina als revolts, gira el cap i aixeca els braços en llançar o amb turbo.
+    private void AnimateStudentDriver(float elapsed)
+    {
+        var rig = Alumnat.Rigs.Get(Model);
+        if (rig == null) return;
+        float steer = _steerInput, speedK = Mathf.Clamp(Speed / 25, 0, 1);
+        float bounce = Mathf.Sin(elapsed * 9) * .03f * speedK * (1 - Flight);
+        float lean = -steer * .14f * speedK + (Drifting ? _driftSide * -.12f : 0) + (Stun > 0 ? Mathf.Sin(elapsed * 30) * .2f : 0);
+        rig.Set("cos", bounce - (Boost > 0 ? .08f : 0), steer * .12f, lean);
+        rig.Set("cap", Mathf.Sin(elapsed * 2.2f) * .03f, steer * .35f, 0);
+        bool throwing = FireCooldown > 0;
+        float wave = Mathf.Sin(elapsed * 14) * .25f;
+        rig.Set("bras.R", throwing ? -2.3f : Boost > 0 ? -1.2f + wave : Mathf.Sin(elapsed * 3) * .05f, 0, 0);
+        rig.Set("bras.L", Boost > 0 ? -1.2f - wave : Mathf.Sin(elapsed * 3 + 1) * .05f, 0, 0);
+        rig.Apply();
     }
 
     public void ApplyBodyImpulse(Vector3 impulse)
@@ -282,6 +343,7 @@ public partial class Sleigh : Node3D
     private void TickPlayer(float dt, Race race)
     {
         var controls=RemoteHuman?RemoteInput:race.OnlineMenuOpen?DriveInput.Stopped:DriveInput.Keyboard();
+        _manualAltitude=!controls.AutoAltitude;_climbInput=Stun>0?0:controls.Climb;_altitudeLevel=controls.Level;
         float steer = controls.Steer;
         _steerInput=Mathf.MoveToward(_steerInput,steer,dt*(steer==0?9:5));
         steer=_steerInput;
@@ -331,6 +393,7 @@ public partial class Sleigh : Node3D
 
     private void TickAi(float dt, Race race)
     {
+        _manualAltitude=false;_climbInput=0;_altitudeLevel=-1;
         float old = TrackAngle;
         // Slow for sharp corners and choose lines instead of following a fixed lane.
         float bend = Mathf.Abs(Mathf.AngleDifference(SnowTrack.Heading(old), SnowTrack.Heading(old + .16f)));
@@ -400,7 +463,7 @@ public partial class Sleigh : Node3D
                 if (Mathf.Sign(lane) != fork.UpSide || Position.Y < SnowTrack.EdgeY(drop - .01f, fork.UpSide) - 1.5f) break;
                 Airborne = true; AirTrick = false; _airTime = 0; _jumpCooldown = 1.2f;
                 VerticalVelocity = Speed < 8 ? 0 : 5.5f; Drifting = false; DriftCharge = 0; JumpCount++;
-                if (IsPlayer) race.Toast("SALT DEL PONT!  ·  ESPAI PER FER UN TRUC", .9f);
+                if (IsPlayer) race.Toast("SALT DEL PONT!  ·  SHIFT PER FER UN TRUC", .9f);
                 break;
             }
         if (!Airborne && _jumpCooldown <= 0 && advance > .000001f && advance < .2f)
@@ -413,7 +476,7 @@ public partial class Sleigh : Node3D
                 Position = new(Position.X, Mathf.Max(Position.Y, SnowTrack.Surface(j.Lip - .0001f, lane).Y), Position.Z);
                 Airborne = true; AirTrick = false; _airTime = 0; _jumpCooldown = 1.7f;
                 VerticalVelocity = j.Impulse; Drifting = false; DriftCharge = 0; JumpCount++;
-                if (IsPlayer) race.Toast("SALT!  ·  ESPAI PER FER UN TRUC", .8f);
+                if (IsPlayer) race.Toast("SALT!  ·  SHIFT PER FER UN TRUC", .8f);
                 break;
             }
         }
@@ -421,7 +484,7 @@ public partial class Sleigh : Node3D
         if (Airborne)
         {
             _airTime += dt;
-            if (!AirTrick && _airTime > .12f && Stun <= 0 && (!HumanControlled || (RemoteHuman?RemoteInput.Drift:Input.IsPhysicalKeyPressed(Key.Space))))
+            if (!AirTrick && _airTime > .12f && Stun <= 0 && (!HumanControlled || (RemoteHuman?RemoteInput.Drift:DriveInput.Keyboard().Drift)))
             { AirTrick = true; if (IsPlayer) race.Toast("TRUC!  ·  IMPULS EN ATERRAR", .8f); }
             VerticalVelocity -= 22 * dt;
             Position += Vector3.Up * VerticalVelocity * dt;

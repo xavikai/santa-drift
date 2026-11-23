@@ -1,20 +1,14 @@
-# Santa Drift
+# Santa Drift Racer
 
-Joc de curses de trineus nadalencs. **Juga sense instal·lar res: https://santa-drift-xavikai.netlify.app/**
-
-El repositori conté les versions del joc, cadascuna en una carpeta independent:
+Joc de curses de trineus voladors amb set rivals, partides en línia de fins a vuit persones i controls per a teclat i pantalles tàctils. [Juga al navegador](https://santa-drift-racer.pages.dev/).
 
 | Carpeta | Contingut |
-|---|---|
-| [`Godot/`](Godot/README.md) | Projecte original amb **Godot 4.7.2 .NET (C#)**. Obre `Godot/project.godot` a Godot. |
-| [`Unity/`](Unity/README.md) | Versió per al navegador (ordinador i mòbil) amb **Unity 6000.4.9f1 i URP 17.4** i interfície UI Toolkit. Afegeix la carpeta `Unity/` a Unity Hub. |
-| [`PodRacer/`](PodRacer/README.md) | **Dust Runners**: versió ambientada en un planeta desert, amb naus de dos motors. Mateixa base que `Unity/`. |
+| --- | --- |
+| [`PodRacer/`](PodRacer/README.md) | Projecte del joc per a Unity 6000.6.8f1 amb URP 17.6. |
+| [`santa-racer-web/`](santa-racer-web/) | Exportació WebGL del joc. |
+| [`online/`](online/) | Servidor de sales per a Cloudflare Workers. |
+| [`tools/`](tools/) | Eines d'empaquetat web i de preparació de material de l'alumnat. |
 
-Carpetes compartides a l'arrel:
+El [paquet de l'alumnat](carpeta-alumnat-santa-drift.zip) conté `COMENCA-AQUI.md`, els models de referència de Blender, la plantilla de Photoshop i els esquemes del menú i de la cursa.
 
-- `online/`: servidor de sales online (Cloudflare Workers) que fa servir la versió Unity.
-- `web/`: exportació web de Santa Drift publicada a Netlify.
-- `dust-runners-web/`: exportació web de Dust Runners (encara no publicada).
-- `tools/`: scripts de migració (Godot → Unity) i d'empaquetat web.
-
-Vegeu [`DEPLOYMENT.md`](DEPLOYMENT.md) per publicar el joc i [`VALIDATION.md`](VALIDATION.md) per a l'última validació.
+Consulta les [instruccions de desplegament](DEPLOYMENT.md) i el [registre de validació](VALIDATION.md).

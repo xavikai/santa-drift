@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2974bad4ca2d5644ea151ce63d80f587, type: 3}
+  m_Name: AlumnatCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::SantaDrift.Alumnat.AlumnatCatalog
+  palette: {fileID: 2800000, guid: dfff03e8fc4cc0445a185cd669e827fb, type: 3}
+  models:
+  - key: adorn-bastons
+    file: Assets/ALUMNAT/Models/adorn-bastons.glb
+    model: {fileID: 4702544068557833802, guid: f968444c37d63f4418c96dc3a03f68ec, type: 3}
+  - key: adorn-campanetes
+    file: Assets/ALUMNAT/Models/adorn-campanetes.glb
+    model: {fileID: 6788531356311275830, guid: c167bbcd57ed54f45bb34dc9fb7479b8, type: 3}
+  - key: adorn-estrelles
+    file: Assets/ALUMNAT/Models/adorn-estrelles.glb
+    model: {fileID: 865613361711752231, guid: c1b999e60ba7e674f98efa3a8f6fc05f, type: 3}
+  - key: arc-sortida
+    file: Assets/ALUMNAT/Models/arc-sortida.glb
+    model: {fileID: -2644975901801875441, guid: 20814c4ac7a24704e834fdb66743e277, type: 3}
+  - key: carbo
+    file: Assets/ALUMNAT/Models/carbo.glb
+    model: {fileID: 9190676096156403553, guid: 5bc27e010e8da644a9940ea95c513dc9, type: 3}
+  images:
+  - key: fila-resultat-jo
+    file: Assets/ALUMNAT/UI/fila-resultat-jo.png
+    image: {fileID: 2800000, guid: 1f1e0b4a221a5074fb72c519d774b0b7, type: 3}
+  - key: fila-resultat
+    file: Assets/ALUMNAT/UI/fila-resultat.png
+    image: {fileID: 2800000, guid: 0d7a59b8e8389c84c8d4db2830cd083c, type: 3}
+  circuits:
+  - key: exemple-eses
+    file: Assets/ALUMNAT/Circuits/exemple-eses.json
+    text: {fileID: 4900000, guid: acb0a939d6158ba4a8689e3c8d31290e, type: 3}
+  - key: exemple-rectangle
+    file: Assets/ALUMNAT/Circuits/exemple-rectangle.json
+    text: {fileID: 4900000, guid: cb6211120da0ca24a906fce13f882dbb, type: 3}
+  font: {fileID: 0}

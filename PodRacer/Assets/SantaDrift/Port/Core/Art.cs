@@ -1,5 +1,5 @@
 // Migrated from Scripts/Art.cs; Unity bridge in Port/.
-using Godot;
+using SantaDrift.Engine;
 
 namespace SantaDrift {
 
@@ -49,12 +49,33 @@ public static partial class Art
         return root;
     }
 
+    public static readonly string[] SleighSlots = { "trineu-classic", "trineu-esportiu", "trineu-caramel" };
+    public static readonly string[] ConductorSlots = { "conductor-pare-noel", "conductor-mare-noel", "conductor-elf", "conductor-ninot-de-neu", "conductor-caganer", "conductor-tio", "conductor-rei-melcior" };
+    // Seient del trineu: on es posa la base del conductor de l'alumnat.
+    public static readonly Vector3 SeatPoint = new(0, .62f, -.15f);
+
+    // Adorns de l'alumnat: una peça per adorn, que es col·loca a banda i banda del trineu (punt = base de l'adorn).
+    public static readonly string[] DecorationSlots = { "", "adorn-campanetes", "adorn-estrelles", "adorn-bastons" };
+    private static readonly Vector3[] DecorationPoints = { new(0, 0, 0), new(.78f, .8f, -.7f), new(.79f, .63f, -.1f), new(.69f, .99f, .91f) };
+    private static bool StudentDecoration(Node3D root, int decoration, Color paint, Color trim)
+    {
+        if (decoration < 1 || decoration >= DecorationSlots.Length || !Alumnat.Models.Has(DecorationSlots[decoration])) return false;
+        var point = DecorationPoints[decoration];
+        Alumnat.Models.Place(DecorationSlots[decoration], root, new Vector3(-point.X, point.Y, point.Z), 1, paint, trim);
+        Alumnat.Models.Place(DecorationSlots[decoration], root, point, 1, paint, trim);
+        return true;
+    }
+
     public static Node3D Sleigh(Node3D parent, Color color,int character=0,int style=0,int trimIndex=0,int decoration=0)
     {
         var root = new Node3D();
         parent.AddChild(root);
         var wood = new Color("612b43");
         var trim=GarageConfig.Trims[trimIndex];
+        // Adorn de l'alumnat: es posa tant sobre el trineu original com sobre el de l'alumnat.
+        if(StudentDecoration(root,decoration,color,trim))decoration=0;
+        // Trineu de l'alumnat: substitueix la carrosseria (els adorns originals del garatge només van amb el trineu original).
+        if(Alumnat.Models.Place(SleighSlots[Mathf.Clamp(style,0,2)],root,Vector3.Zero,1,color,trim)){Character(root,character,color,trim);return root;}
         Box(root, new(0, .42f, 0), new(1.45f, .35f, 2.25f), color);
         Box(root, new(0, .75f, .88f), new(1.5f, .72f, .2f), color);
         Box(root, new(-.74f, .63f, .1f), new(.12f, .55f, 1.9f), color);
@@ -97,13 +118,15 @@ public static partial class Art
                 for(int stripe=0;stripe<6;stripe++)Box(root,new(x,1.05f+stripe*.12f,.91f),new(.12f,.12f,.12f),stripe%2==0?Red:Colors.White);
                 Ball(root,new(x,1.73f,.91f),.12f,Red);Ball(root,new(x*.8f,1.77f,.91f),.12f,Colors.White);
             }
-        Character(root,character);
+        Character(root,character,color,trim);
         return root;
     }
 
-    private static void Character(Node3D parent,int character)
+    private static void Character(Node3D parent,int character,Color paint,Color trim)
     {
         var root=new Node3D {Name="Character"};parent.AddChild(root);
+        var student=Alumnat.Models.Spawn(ConductorSlots[Mathf.Clamp(character,0,ConductorSlots.Length-1)],root,SeatPoint,1,paint,trim);
+        if(student!=null){Alumnat.Rigs.Attach(parent,new Alumnat.StudentRig(student));return;}
         // Personatges nadalencs catalans: vegeu NadalArt.cs.
         if(character>=4){NadalDriver(root,character);return;}
         Color outfit=character==1?new("b73365"):character==2?new("259767"):Red;

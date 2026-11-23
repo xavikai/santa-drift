@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Concurrent;
 using System.Linq;
 using System.Runtime.InteropServices;
-using Godot;
+using SantaDrift.Engine;
 using U=UnityEngine;
 #if !UNITY_WEBGL || UNITY_EDITOR
 using System.Net.WebSockets;
@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 using System.Text;
 #endif
 namespace SantaDrift {
-[Serializable] public sealed class NetPacket {public string op="",code="",name="",data="",message="";public int peer,slot,circuit,round,seq,action;public int[] style;public RoomPlayer[] players;public bool ready,throttle,brake,drift;public float steer;}
+[Serializable] public sealed class NetPacket {public string op="",code="",name="",data="",message="";public int peer,slot,circuit,round,seq,action;public int[] style;public RoomPlayer[] players;public bool ready,throttle,brake,drift,manual;public float steer,climb,level=-1;}
 public sealed class OnlineSession:Node {
  public Race Race;public bool Active{get;private set;}public bool IsHost{get;private set;}public bool IsClient=>Active&&!IsHost;public bool InMatch{get;private set;}public bool Connecting{get;private set;}public bool CanStart=>IsHost&&!InMatch&&Players.Count>=2&&Players.All(p=>p.Ready);
  public string Status="Crea una sala o entra amb un codi.",Code="",Endpoint="",LocalName="Noel";public int LocalSlot,Round,Circuit,ReceivedFrames;public readonly List<RoomPlayer> Players=new();public readonly ConcurrentQueue<string> Inbox=new();
@@ -51,8 +51,8 @@ public sealed class OnlineSession:Node {
   if(Active&&clock-lastHeartbeat>3){lastHeartbeat=clock;Send(new NetPacket{op="ping"});}
   if(!InMatch)return;
   if(IsHost){foreach(var p in Players.Where(p=>p.Peer!=peer))if(lastControls.TryGetValue(p.Slot,out var last)&&clock-last>.6f)Race.Racers[p.Slot].RemoteInput=DriveInput.Stopped;
-   if(clock-lastFrame>=.05f){lastFrame=clock;Send(new NetPacket{op="frame",round=Round,seq=++sequence,data=Wire.Encode(Race.CaptureFrame(Round,sequence))});}}
-  else if(clock-lastInput>=1f/30){lastInput=clock;var c=Race.OnlineMenuOpen?DriveInput.Stopped:DriveInput.Keyboard();Send(new NetPacket{op="input",steer=c.Steer,throttle=c.Throttle,brake=c.Brake,drift=c.Drift});}
+   if(clock-lastFrame>=.05f-.0001f){lastFrame=clock;Send(new NetPacket{op="frame",round=Round,seq=++sequence,data=Wire.Encode(Race.CaptureFrame(Round,sequence))});}}
+  else if(clock-lastInput>=1f/30-.0001f){lastInput=clock;var c=Race.OnlineMenuOpen?DriveInput.Stopped:DriveInput.Keyboard();Send(new NetPacket{op="input",steer=c.Steer,throttle=c.Throttle,brake=c.Brake,drift=c.Drift,climb=c.Climb,manual=!c.AutoAltitude,level=c.Level});}
  }
  void Receive(NetPacket m){switch(m.op){
  case "connected":Send(new NetPacket{op=connectOp,code=requestedCode,name=LocalName,style=Race.Appearance.Values.ToArray()});break;
@@ -60,7 +60,7 @@ public sealed class OnlineSession:Node {
  case "roster":Players.Clear();if(m.players!=null)Players.AddRange(m.players);if(Active&&!InMatch)ApplyRoster();break;
  case "prepare":Round=m.round;Circuit=m.circuit;lastSequence=-1;sequence=0;InMatch=false;Race.ChangeCircuit(Circuit);Race.Reset();ApplyRoster();Race.RoomOpen=true;Status="Preparant "+SnowTrack.CircuitName+"…";SantaDrift.UnityDemo.FullRaceBootstrap.Current?.BatchWorld();Send(new NetPacket{op="loaded"});break;
  case "start":InMatch=true;Race.RoomOpen=Race.ModeScreen=Race.OnlineMenuOpen=false;Race.Start();break;
- case "input":if(IsHost&&InMatch){var p=Players.FirstOrDefault(p=>p.Peer==m.peer);if(p!=null){Race.Racers[p.Slot].RemoteInput=new DriveInput(Mathf.Clamp(m.steer,-1,1),m.throttle,m.brake,m.drift);lastControls[p.Slot]=clock;}}break;
+ case "input":if(IsHost&&InMatch){var p=Players.FirstOrDefault(p=>p.Peer==m.peer);if(p!=null){Race.Racers[p.Slot].RemoteInput=new DriveInput(Mathf.Clamp(m.steer,-1,1),m.throttle,m.brake,m.drift,Mathf.Clamp(m.climb,-1,1),!m.manual,m.level<0?-1:Mathf.Clamp(m.level,0,1));lastControls[p.Slot]=clock;}}break;
  case "action":if(IsHost){var p=Players.FirstOrDefault(p=>p.Peer==m.peer);if(p!=null)Action(Race.Racers[p.Slot],m.action);}break;
  case "frame":if(IsClient&&InMatch&&m.round==Round&&m.seq>lastSequence){var frame=Wire.Decode<RaceFrame>(m.data,131072);if(frame!=null&&frame.Round==Round){lastSequence=m.seq;ReceivedFrames++;Race.ApplyFrame(frame);}}break;
  case "notice":Race.Toast(m.message,2);break;

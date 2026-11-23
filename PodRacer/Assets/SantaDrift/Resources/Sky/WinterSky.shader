@@ -1,4 +1,4 @@
-// Cel de capvespre de Nadal (equivalent al ProceduralSkyMaterial de la versió Godot).
+// Cel de capvespre de Nadal.
 // Viu dins de Resources perquè s'inclogui sempre a la compilació web.
 Shader "SantaDrift/WinterSky"
 {

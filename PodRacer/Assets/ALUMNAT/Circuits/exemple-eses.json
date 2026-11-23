@@ -1,0 +1,25 @@
+{
+  "nom": "Les esses del bosc",
+  "autor": "Exemple",
+  "peces": [
+    "sortida",
+    "recta",
+    "corba-dreta-45",
+    "corba-esquerra-90",
+    "salt",
+    "corba-esquerra-90",
+    "pujada",
+    "baixada",
+    "corba-esquerra-45",
+    "recta",
+    "recta",
+    "corba-dreta-45",
+    "corba-esquerra-90",
+    "salt",
+    "corba-esquerra-90",
+    "recta",
+    "recta",
+    "recta",
+    "corba-esquerra-45"
+  ]
+}

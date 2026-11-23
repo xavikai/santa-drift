@@ -1,0 +1,46 @@
+Comprovació dels assets de l'alumnat · 23/11/2026 10:03
+Errors: 0 · Avisos: 0
+
+adorn-bastons.glb
+  OK     Peça: Adorn: bastó de caramel (adorn-bastons).
+  OK     Alçada 0,85 m (referència 0,85 m).
+  OK     144 triangles (màxim 200).
+  OK     Material amb la paleta oficial.
+
+adorn-campanetes.glb
+  OK     Peça: Adorn: campaneta (adorn-campanetes).
+  OK     Alçada 0,36 m (referència 0,35 m).
+  OK     112 triangles (màxim 200).
+  OK     Material amb la paleta oficial.
+
+adorn-estrelles.glb
+  OK     Peça: Adorn: estrella (adorn-estrelles).
+  OK     Alçada 0,45 m (referència 0,45 m).
+  OK     40 triangles (màxim 200).
+  OK     Material amb la paleta oficial.
+
+arc-sortida.glb
+  OK     Peça: Arc de sortida i meta (arc-sortida).
+  OK     Alçada 6,33 m (referència 6,30 m).
+  OK     180 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+
+carbo.glb
+  OK     Peça: Pila de carbó (carbo).
+  OK     Alçada 0,66 m (referència 0,60 m).
+  OK     288 triangles (màxim 300).
+  OK     Material amb la paleta oficial.
+
+fila-resultat-jo.png
+  OK     Mida 400x62 px.
+  OK     Fila de cada corredor a la taula de resultats · estat jo.
+
+fila-resultat.png
+  OK     Mida 400x62 px.
+  OK     Fila de cada corredor a la taula de resultats.
+
+exemple-eses.json
+  OK     Circuit correcte: es pot triar al menú.
+
+exemple-rectangle.json
+  OK     Circuit correcte: es pot triar al menú.

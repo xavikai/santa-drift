@@ -1,5 +1,5 @@
 // Migrated from Scripts/NadalFeatures.cs; Unity bridge in Port/.
-using Godot;
+using SantaDrift.Engine;
 
 namespace SantaDrift {
 
@@ -22,9 +22,12 @@ public partial class TioStation : Node3D
     {
         Position = SnowTrack.Surface(Angle, Lane);
         Rotation = new(0, SnowTrack.Heading(Angle) + Mathf.Pi, 0); // La cara mira els trineus que arriben.
-        _awake = Art.Tio(this, Vector3.Zero, 2.1f);
-        _asleep = Art.Tio(this, Vector3.Zero, 2.1f, true);
-        _label = new Label3D { Position = new(0, 3.9f, 0), FontSize = 64, PixelSize = .011f, OutlineSize = 12,
+        // Tió de l'alumnat: el mateix model desperte o adormit (adormit, una mica ajagut).
+        _awake = Alumnat.Models.Spawn("tio-pista", this, Vector3.Zero, 2.1f) ?? Art.Tio(this, Vector3.Zero, 2.1f);
+        var sleeping = Alumnat.Models.Spawn("tio-pista", this, Vector3.Zero, 2.1f);
+        if (sleeping != null) sleeping.Rotation = new(0, 0, .18f);
+        _asleep = sleeping ?? Art.Tio(this, Vector3.Zero, 2.1f, true);
+        _label = new Label3D { Hint = true, Position = new(0, 3.9f, 0), FontSize = 64, PixelSize = .011f, OutlineSize = 12,
             Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Modulate = Art.Gold };
         AddChild(_label);
         // Bastó per picar el tió, clavat a la neu.
@@ -41,7 +44,8 @@ public partial class TioStation : Node3D
     }
     public bool TryHit(Sleigh sled, Race race)
     {
-        if (!Awake || sled.FinishTime >= 0 || sled.Airborne || sled.Speed < 5) return false;
+        // Volant alt el tió queda a sota: cal baixar (S) per picar-lo.
+        if (!Awake || sled.FinishTime >= 0 || sled.Airborne || sled.Speed < 5 || sled.VisualLift > 1.3f) return false;
         var offset = sled.Position - Position;
         if (new Vector2(offset.X, offset.Z).Length() > Radius || Mathf.Abs(offset.Y) > 2) return false;
         Sleep = SleepSeconds; Hits++; _shake = .5f;
@@ -72,16 +76,21 @@ public partial class CoalTrap : Node3D
     public float Age;
     public override void _Ready()
     {
+        // Carbó de l'alumnat (peça "carbo"): substitueix la pila feta per codi.
+        bool student = Alumnat.Models.Place("carbo", this, Vector3.Zero);
         var coal = new Color("1d1d24");
-        for (int i = 0; i < 7; i++)
+        for (int i = 0; !student && i < 7; i++)
         {
             float a = i * Mathf.Tau / 7;
             var lump = Art.Ball(this, new(Mathf.Cos(a) * .55f * (i % 2 + .5f), .25f, Mathf.Sin(a) * .55f * (i % 2 + .5f)), .32f + i % 3 * .06f, coal);
             lump.Scale = new(1, .75f, 1.1f);
         }
-        var ember = Art.Ball(this, new(0, .35f, 0), .2f, new("ff6a2b"));
-        ember.MaterialOverride = Art.Material(new("ff6a2b"), true);
-        AddChild(new Label3D { Text = "CARBÓ", Position = new(0, 1.4f, 0), FontSize = 40, PixelSize = .008f, OutlineSize = 9,
+        if (!student)
+        {
+            var ember = Art.Ball(this, new(0, .35f, 0), .2f, new("ff6a2b"));
+            ember.MaterialOverride = Art.Material(new("ff6a2b"), true);
+        }
+        AddChild(new Label3D { Hint = true, Text = "CARBÓ", Position = new(0, 1.4f, 0), FontSize = 40, PixelSize = .008f, OutlineSize = 9,
             Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Modulate = new("ff9a6b") });
     }
     public bool Tick(float dt, Race race, bool collect = true)

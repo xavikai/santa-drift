@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using U=UnityEngine;
-namespace Godot {
+namespace SantaDrift.Engine {
 public class Node {
  public readonly U.GameObject Go;protected readonly List<Node> children=new();public Node Parent;bool ready;static readonly HashSet<Node> processors=new();static readonly List<Node> processBuffer=new();
  public Node(){Go=new U.GameObject(GetType().Name);}public string Name{get=>Go.name;set=>Go.name=value;}
@@ -33,7 +33,9 @@ public class Camera3D:Node3D {
 public class CanvasLayer:Node {}public class GeometryInstance3D:Node3D {public enum ShadowCastingSetting{Off,On}public ShadowCastingSetting CastShadow{set{var r=Go.GetComponentInChildren<U.Renderer>();if(r)r.shadowCastingMode=value==ShadowCastingSetting.Off?U.Rendering.ShadowCastingMode.Off:U.Rendering.ShadowCastingMode.On;}}}
 public class Label3D:Node3D {
  readonly U.TextMesh text;public Label3D(){var label=new U.GameObject("Text");label.transform.SetParent(Go.transform,false);label.transform.localRotation=U.Quaternion.Euler(0,180,0);text=label.AddComponent<U.TextMesh>();text.anchor=U.TextAnchor.MiddleCenter;text.alignment=U.TextAlignment.Center;text.font=U.Resources.GetBuiltinResource<U.Font>("LegacyRuntime.ttf");text.GetComponent<U.MeshRenderer>().sharedMaterial=text.font.material;}
- public string Text{get=>text.text;set=>text.text=value;}public int FontSize{set=>text.fontSize=value;}public float PixelSize{set=>text.characterSize=value*10;}public Color Modulate{set=>text.color=value;}public int OutlineSize{set{}}public bool NoDepthTest{set{}}BaseMaterial3D.BillboardModeEnum billboard;public BaseMaterial3D.BillboardModeEnum Billboard{get=>billboard;set{billboard=value;text.transform.localRotation=value==BaseMaterial3D.BillboardModeEnum.Enabled?U.Quaternion.identity:U.Quaternion.Euler(0,180,0);}}
+ public string Text{get=>text.text;set=>text.text=value;}public int FontSize{set=>text.fontSize=value;}public float PixelSize{set=>text.characterSize=value*10;}public Color Modulate{set=>text.color=value;}// Rètols flotants d'ajuda sobre els elements del circuit: amagats si ShowHints és fals.
+ public static bool ShowHints=false;public bool Hint{set{if(value&&!ShowHints)Go.SetActive(false);}}
+ public int OutlineSize{set{}}public bool NoDepthTest{set{}}BaseMaterial3D.BillboardModeEnum billboard;public BaseMaterial3D.BillboardModeEnum Billboard{get=>billboard;set{billboard=value;text.transform.localRotation=value==BaseMaterial3D.BillboardModeEnum.Enabled?U.Quaternion.identity:U.Quaternion.Euler(0,180,0);}}
  public override void _Process(double dt){if(Billboard==BaseMaterial3D.BillboardModeEnum.Enabled&&U.Camera.main)Go.transform.rotation=U.Camera.main.transform.rotation;}
 }
 public class BaseMaterial3D {public enum CullModeEnum{Back,Disabled}public enum TransparencyEnum{Disabled,Alpha}public enum ShadingModeEnum{PerPixel,Unshaded}public enum BillboardModeEnum{Disabled,Enabled}}

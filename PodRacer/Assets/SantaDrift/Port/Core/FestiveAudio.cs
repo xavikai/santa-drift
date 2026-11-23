@@ -1,5 +1,5 @@
 // Migrated from Scripts/FestiveAudio.cs; Unity bridge in Port/.
-using Godot;
+using SantaDrift.Engine;
 using System;
 using System.Collections.Generic;
 
@@ -12,7 +12,7 @@ public partial class FestiveAudio : Node
     public bool MusicEnabled {get;private set;}=true;
     public int PlayedCues {get;private set;}
     public int LastTierCue {get;private set;}
-    private AudioStreamPlayer _bells,_glide,_music;
+    private AudioStreamPlayer _bells,_glide;
     private readonly List<AudioStreamPlayer> _voices=new();
     private readonly Dictionary<string,double> _lastCue=new();
     private double _clock;
@@ -23,13 +23,14 @@ public partial class FestiveAudio : Node
         WinterSounds.Prepare();
         AudioStreamPlayer Loop(string key)
         {var p=new AudioStreamPlayer {Stream=WinterSounds.Clips[key],VolumeDb=-80};AddChild(p);p.Play();return p;}
-        _bells=Loop("bells");_glide=Loop("glide");_music=Loop("music");
+        _bells=Loop("bells");_glide=Loop("glide");InitializeMusic();
         for(int i=0;i<8;i++){var p=new AudioStreamPlayer();AddChild(p);_voices.Add(p);}
     }
     public override void _ExitTree()
     {
         foreach(var p in _voices){p.Stop();p.Stream=null;}
-        foreach(var p in new[]{_bells,_glide,_music})if(p!=null){p.Stop();p.Stream=null;}
+        foreach(var p in new[]{_bells,_glide})if(p!=null){p.Stop();p.Stream=null;}
+        StopMusic();
         foreach(var clip in WinterSounds.Clips.Values)clip.Dispose();WinterSounds.Clips.Clear();
     }
     public void Reset(Sleigh player)
@@ -55,14 +56,14 @@ public partial class FestiveAudio : Node
     {
         _clock+=dt;var s=race.Player;
         foreach(var voice in _voices){voice.StreamPaused=race.Paused;if(voice.Playing)voice.VolumeDb=Db(.6f);}
-        _bells.StreamPaused=_glide.StreamPaused=_music.StreamPaused=race.Paused;
+        TickMusic(dt,race);
+        _bells.StreamPaused=_glide.StreamPaused=race.Paused;
         if(race.Paused)return;
         bool active=race.Started&&race.Countdown<=0&&!race.PlayerFinished;
         float speed=active?Mathf.Clamp(s.Speed/28,0,1):0;
         _bells.PitchScale=.85f+speed*.5f;_bells.VolumeDb=Db(speed*.28f*(s.Airborne?.25f:1));
         _glide.PitchScale=.85f+s.DriftTier*.14f;
         _glide.VolumeDb=Db(active&&!s.Airborne?speed*(s.Drifting?.38f:.1f):0);
-        _music.VolumeDb=Db(MusicEnabled?(active?.18f:.12f):0);
         if(race.Started&&race.Countdown>0)
         {int count=Mathf.CeilToInt(race.Countdown);if(count!=_count&&count<=3)Cue("count");_count=count;}
         else if(race.Started&&_count>0){Cue("go");_count=0;}

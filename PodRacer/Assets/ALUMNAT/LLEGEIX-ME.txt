@@ -1,0 +1,13 @@
+CARPETA DE L'ALUMNAT · SANTA DRIFT
+
+Deixa aquí els teus fitxers. Unity els detecta sols i el joc els fa servir en prémer Play.
+
+  Models/    models 3D en .glb (Blender > Export > glTF Binary)
+             nom: curs-cognom-nom-peça.glb   (ex.: 3d-garcia-marta-animal-ren.glb)
+  UI/        imatges de la interfície en .png fetes amb Photoshop
+             nom exacte de la peça (ex.: boto-principal.png, boto-principal-hover.png)
+  Circuits/  circuits fets amb Santa Drift > Constructor de circuits
+
+Per comprovar-ho tot: menú Santa Drift > Alumnat > Comprova els assets.
+L'informe també es desa a INFORME.txt dins d'aquesta carpeta.
+Si una peça no té fitxer, el joc fa servir la peça original.

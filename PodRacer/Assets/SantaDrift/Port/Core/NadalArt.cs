@@ -1,5 +1,5 @@
 // Migrated from Scripts/NadalArt.cs; Unity bridge in Port/.
-using Godot;
+using SantaDrift.Engine;
 
 namespace SantaDrift {
 
@@ -25,7 +25,7 @@ public static partial class Art
     // Estrella de cinc puntes plana (la de l'avet i la del pessebre).
     public static MeshInstance3D Star(Node3D parent, Vector3 at, float size, Color color)
     {
-        var star = new SurfaceTool(); star.Begin(Godot.Mesh.PrimitiveType.Triangles);
+        var star = new SurfaceTool(); star.Begin(SantaDrift.Engine.Mesh.PrimitiveType.Triangles);
         for (int i = 0; i < 10; i++)
         {
             float a = i * Mathf.Tau / 10, b = (i + 1) * Mathf.Tau / 10;

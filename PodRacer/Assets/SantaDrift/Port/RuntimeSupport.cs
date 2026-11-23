@@ -1,4 +1,4 @@
-using Godot;
+using SantaDrift.Engine;
 using U=UnityEngine;
 namespace SantaDrift {
 // La interfície real és SantaDrift.UnityDemo.GameUI (UI Toolkit). Aquests nodes només mantenen l'API del codi migrat.
@@ -23,7 +23,7 @@ public partial class Race {
  void ReadTestArguments(){}void StartTestIfRequested(){}void RunChecks(float dt){}void PlaceNadalCamera(Camera3D c){}
  public static bool LowPower=>U.Application.isMobilePlatform;
  U.Material _sky;
- // Capvespre de Nadal com a Godot: cel amb degradat, boira lila, llum càlida i neu.
+ // Capvespre de Nadal: cel amb degradat, boira lila, llum càlida i neu.
  void BuildAtmosphere(){
   var fog=new U.Color(.70f,.74f,.85f);
   U.RenderSettings.fog=true;U.RenderSettings.fogMode=U.FogMode.Linear;U.RenderSettings.fogStartDistance=110;U.RenderSettings.fogEndDistance=LowPower?420:560;U.RenderSettings.fogColor=fog;
@@ -62,7 +62,7 @@ public partial class Race {
   // Inclinació als revolts segons la rapidesa del gir.
   var f=Player.Forward;float yaw=Mathf.Atan2(f.X,f.Z);
   float rate=_yawReady?Mathf.AngleDifference(_previousYaw,yaw)/Mathf.Max(dt,.0001f):0;_previousYaw=yaw;_yawReady=true;
-  float targetRoll=Mathf.Clamp(rate*9,-12,12)*Mathf.Clamp(speedK,0,1);
+  float targetRoll=Mathf.Clamp(rate*4,-5,5)*Mathf.Clamp(speedK,0,1);
   _cameraRoll=Mathf.Lerp(_cameraRoll,targetRoll,1-Mathf.Exp(-5*dt));
   // Vibració a tota velocitat: forta a terra, suau en vol.
   float rumble=speedK*speedK*(1-Player.Flight*.8f)*.045f*(Player.Boost>0?1.6f:1);float t=Elapsed;

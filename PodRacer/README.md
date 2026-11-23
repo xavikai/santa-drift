@@ -2,16 +2,33 @@
 
 Versió de Santa Drift amb la sensació de velocitat dels jocs de curses de naus, mantenint tot l'ambient nadalenc (trineus, regals, tions, caganer, pessebre i circuits nevats).
 
-## Què canvia respecte de `../Unity`
+## Vol i càmera de cursa
 
-- **Rens voladors.** A poca velocitat els rens galopen per la neu. Entre 50 i 90 km/h s'enlairen progressivament fins a uns dos metres: recullen les potes, ondulen suaument i deixen una estela d'espurnes daurades. Si freneu, xoqueu o us toquen, tornen a terra. El vol és visual: la física, les col·lisions, els regals i l'online funcionen igual. També volen els rivals i els altres jugadors online.
+- **Trineus voladors.** Quan agafes velocitat, prem **W** o **↑** per pujar i **S** o **↓** per baixar. Al mòbil, arrossega la barra d'alçada. Pots pujar fins a 4,6 m, i l'alçada determina quins regals, anelles de vent i obstacles tens a l'abast. Els rivals de la màquina volen automàticament.
 - **Càmera de curses.** Càmera baixa i propera darrere del trineu, que s'allunya una mica amb la velocitat, puja quan els rens volen, s'inclina als revolts i vibra a tota velocitat (més a terra, menys en vol). El camp de visió s'eixampla amb la velocitat i el turbo.
 - **Efectes de velocitat.** Línies de velocitat que passen a frec de la càmera a partir de mitja velocitat, més denses amb el turbo, i avís «ELS RENS S'ENLAIREN!».
 
-Els paràmetres del vol són a `Assets/SantaDrift/Port/Core/Sleigh.cs` (`FlightStart`, `FlightFull`, `FlightHeight`) i els de la càmera a `Race.cs` i `Port/RuntimeSupport.cs` (`RacerCameraEffects`).
+Amb teclat, accelera amb **Espai** o **K**, gira amb **A/D** o **←/→**, frena amb **Q** o **J** i derrapa amb **Maj** o **L**.
+
+Els paràmetres del vol són a `Assets/SantaDrift/Port/Core/Sleigh.cs` i els de la càmera a `Race.cs` i `Port/RuntimeSupport.cs` (`RacerCameraEffects`).
+
+## Música
+
+- **Wintry Quest**: menú, sala online, garatge, pausa i resultats.
+- **Christmas Sprint**: compte enrere i cursa.
+
+Les cançons són a `Assets/SantaDrift/Resources/Music/`, sonen en bucle i canvien amb una transició suau. Els controls de música, silenci i volum s'apliquen també a aquestes pistes. En tornar d'una pausa, la cançó de cursa continua des d'on era.
 
 ## Compilar
 
-Tanca Unity i executa `work/build-web.cmd`. La versió web surt a `../santa-racer-web`.
+Els corredors agrupen les peces rígides del mateix material, respectant les articulacions dels animals i els models de l'alumnat. La validació dels vuit models originals passa de 1.017 a 392 renderitzadors actius, sense reduir geometria ni resolució. **Santa Drift → Validate racer batching and altitude** comprova geometria, animacions, canvis de regals, còpies del garatge i l'alçada remota.
 
-La versió del desert (Dust Runners) està guardada a `../DustRunners_arxiu`.
+Els convidats online suavitzen posició i rotació a cada imatge, amb una extrapolació màxima de 100 ms entre snapshots. Les recol·locacions grans continuen sent immediates. La recepció i l'enviament de xarxa es processen a `Update`, i la càmera dels convidats a `LateUpdate`, sense dependre del pas fix de física. L'amfitrió continua decidint el moviment i les col·lisions: el retard real de la connexió encara pot afectar la resposta dels convidats.
+
+**Santa Drift → Validate online motion** comprova girs, passos per 360°, pauses en la recepció, recol·locacions, reinici de ronda i snapshots irregulars a 30/60/120 FPS. `SantaDrift.UnityDemo.EditorTools.OnlineMotionChecks.ValidateAndBuild` valida el moviment online i la música abans de compilar la versió web.
+
+Obre aquesta carpeta a Unity Hub amb Unity **6000.6.8f1** i el mòdul WebGL. Per compilar i empaquetar el joc, tanca Unity i executa [`compila-tot.cmd`](../compila-tot.cmd) des de l'arrel. La versió web surt a [`santa-racer-web/`](../santa-racer-web/).
+
+## Material per a l'alumnat
+
+Descomprimeix el [paquet de l'alumnat](../carpeta-alumnat-santa-drift.zip) i obre `COMENCA-AQUI.md`. Les referències d'interfície són a `plantilla-ui/guia-ui-menu.png` i `plantilla-ui/guia-ui-cursa.png`. Per provar models, interfícies o circuits a Unity, segueix les instruccions de [`Assets/ALUMNAT/LLEGEIX-ME.txt`](Assets/ALUMNAT/LLEGEIX-ME.txt).

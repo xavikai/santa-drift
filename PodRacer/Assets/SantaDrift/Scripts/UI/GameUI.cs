@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Game = SantaDrift;
-using Key = Godot.Key;
+using Key = SantaDrift.Engine.Key;
 
 namespace SantaDrift.UnityDemo
 {
@@ -23,11 +23,10 @@ namespace SantaDrift.UnityDemo
         public bool TouchMode { get; private set; }
         bool forcedTouch, forcedKeyboard;
 
-        VisualElement menu, room, garage, hud, pauseDim, onlineDim, resultsDim, touchLayer;
+        VisualElement menu, options, room, garage, hud, pauseDim, onlineDim, resultsDim, touchLayer;
 
         // Menú
-        int menuCircuit;
-        Label menuCircuitLabel;
+        bool optionsOpen;
         readonly List<(Button button, Func<string> text, Func<bool> on)> chips = new();
 
         // Sala
@@ -70,6 +69,9 @@ namespace SantaDrift.UnityDemo
         }
         readonly List<TouchButton> touchButtons = new();
         TouchButton brakeButton, driftButton, gasButton, leftButton, rightButton, giftButton, abilityButton, recoverButton;
+        // Barra d'alçada: on deixes el mànec és l'alçada a què vola el trineu (es queda on la deixes).
+        VisualElement altSlider, altFill, altThumb;
+        float altitudeLevel; const float AltThumb = 44;
         Label giftCount, driftLabel, driftSub;
         UiIcon touchAbility, touchGift;
         VisualElement abilityTouch, tiltMeter, tiltKnob;
@@ -111,9 +113,12 @@ namespace SantaDrift.UnityDemo
             BuildHud();
             BuildTouch();
             BuildMenu();
+            BuildOptions();
             BuildRoom();
             BuildGarage();
             BuildModals();
+            // Peces de la interfície dissenyades per l'alumnat (Assets/ALUMNAT/UI).
+            UiSkin.Apply(root, countdownLabel);
 
             forcedTouch = WebPlatform.UrlFlag("touch");
             forcedKeyboard = WebPlatform.UrlFlag("keyboard");
@@ -123,7 +128,6 @@ namespace SantaDrift.UnityDemo
             WebPlatform.InitMobile();
             SetTouch(WebPlatform.IsTouchDevice);
             ApplyTouchLayout();
-            menuCircuit = Game.SnowTrack.Circuit;
 
             string invited = WebPlatform.UrlValue("sala").Trim().ToUpperInvariant();
             if (invited.Length > 0 && R.ModeScreen)
@@ -135,8 +139,8 @@ namespace SantaDrift.UnityDemo
 
         void OnDestroy()
         {
-            Godot.Input.Virtual.Clear();
-            Godot.Input.VirtualSteer = 0;
+            SantaDrift.Engine.Input.Virtual.Clear();
+            SantaDrift.Engine.Input.VirtualSteer = 0;
             if (settings) Destroy(settings);
         }
 
@@ -190,40 +194,30 @@ namespace SantaDrift.UnityDemo
             var hero = Box(menu, "menu-hero");
             Txt(hero, "EDICIÓ RACER · ELS RENS VOLEN", "kicker center");
             Title(hero, "SANTA DRIFT", "title title--hero center");
-            Txt(hero, "Accelera a fons i els rens s'enlairaran. Derrapatges, regals i tot el Nadal català.", "lead center");
-            var cards = Box(menu, "menu-cards");
+            Txt(hero, "Agafa velocitat i puja amb W: els rens s'enlairen. Derrapatges, regals i tot el Nadal català.", "lead center");
+            var actions = Box(menu, "menu-actions");
+            Btn(actions, "Partida Local", () => { R.ChooseLocal(Game.SnowTrack.Circuit); boot.BatchWorld(); }, "btn btn--primary");
+            Btn(actions, "Partida online", () => { R.ModeScreen = false; R.RoomOpen = true; }, "btn btn--primary");
+            Btn(actions, "Opcions", () => optionsOpen = true, "btn");
+        }
 
-            var local = Box(cards, "card mode-card");
-            var localTop = Box(local, "col");
-            Title(localTop, "CURSA LOCAL", "mode-title");
-            Txt(localTop, "Tu contra set rivals de la màquina. Tria el circuit i personalitza l'equip.", "lead");
-            var localBottom = Box(local, "col");
-            Txt(localBottom, "CIRCUIT", "field-label");
-            var selector = Box(localBottom, "selector");
-            Btn(selector, "‹", () => menuCircuit = (menuCircuit + 2) % 3, "btn btn--arrow");
-            menuCircuitLabel = Txt(selector, "", "selector-value");
-            Btn(selector, "›", () => menuCircuit = (menuCircuit + 1) % 3, "btn btn--arrow");
-            Btn(localBottom, "PERSONALITZA I CORRE", () => { R.ChooseLocal(menuCircuit); boot.BatchWorld(); }, "btn btn--primary");
-
-            var online = Box(cards, "card mode-card");
-            var onlineTop = Box(online, "col");
-            Title(onlineTop, "SALA ONLINE", "mode-title");
-            Txt(onlineTop, "De 2 a 8 persones amb un codi de sala. El circuit es sorteja i les places lliures les ocupa la màquina.", "lead");
-            var onlineBottom = Box(online, "col");
-            Txt(onlineBottom, "Funciona des del mòbil i des de l'ordinador.", "muted small").style.marginBottom = 12;
-            Btn(onlineBottom, "ENTRA A LA SALA ONLINE", () => { R.ModeScreen = false; R.RoomOpen = true; }, "btn btn--primary");
-
-            var footer = Box(menu, "menu-footer");
+        void BuildOptions()
+        {
+            options = Box(root, "screen options-screen");
+            var panel = Box(options, "modal");
+            Title(panel, "OPCIONS", "title title--small");
+            var footer = Box(panel, "menu-footer");
             AddSoundChips(footer);
-            var controls = Box(menu, "menu-footer touch-only");
+            var controls = Box(panel, "menu-footer touch-only");
             controls.style.marginTop = 8;
             AddControlChips(controls, false);
             if (WebPlatform.CanToggleFullscreen) Chip(footer, () => "PANTALLA COMPLETA", () => false, WebPlatform.ToggleFullscreen);
             else if (WebPlatform.IsBrowser && !WebPlatform.IsStandalone)
             {
-                var tip = Txt(menu, "A l'iPhone, per jugar a pantalla completa: Comparteix › Afegeix a la pantalla d'inici.", "small muted center touch-only");
+                var tip = Txt(panel, "A l'iPhone, per jugar a pantalla completa: Comparteix › Afegeix a la pantalla d'inici.", "small muted center touch-only");
                 tip.style.marginTop = 8;
             }
+            Btn(panel, "TORNA AL MENÚ", () => optionsOpen = false, "btn btn--ghost");
         }
 
         void AddControlChips(VisualElement parent, bool racing)
@@ -394,7 +388,7 @@ namespace SantaDrift.UnityDemo
         void ChangeCircuit(int direction)
         {
             if (R.Online.Active) return;
-            R.ChooseLocal((Game.SnowTrack.Circuit + direction + 3) % 3);
+            R.ChooseLocal((Game.SnowTrack.Circuit + direction + Game.SnowTrack.CircuitCount) % Game.SnowTrack.CircuitCount);
             boot.BatchWorld();
             R.Sound.Cue("pickup");
         }
@@ -581,38 +575,57 @@ namespace SantaDrift.UnityDemo
 
         static void Hide(TouchButton b) => b.Element.style.display = DisplayStyle.None;
 
+        void PlaceSlider(float? left, float? right, float bottom, float width, float height)
+        {
+            var st = altSlider.style;
+            st.display = DisplayStyle.Flex; st.width = width; st.height = height; st.bottom = bottom;
+            st.left = left.HasValue ? new StyleLength(left.Value) : new StyleLength(StyleKeyword.Auto);
+            st.right = right.HasValue ? new StyleLength(right.Value) : new StyleLength(StyleKeyword.Auto);
+        }
+
         void BuildTouch()
         {
             touchLayer = Box(root, "touch-layer");
             leftButton = TouchControl(Key.A, null);
+            leftButton.Element.AddToClassList("tbtn--left");
             leftButton.Element.Add(new UiIcon(UiIcon.Kind.Left));
             rightButton = TouchControl(Key.D, null);
+            rightButton.Element.AddToClassList("tbtn--right");
             rightButton.Element.Add(new UiIcon(UiIcon.Kind.Right));
+            altSlider = Box(touchLayer, "alt-slider");
+            altFill = Box(altSlider, "alt-fill");
+            Txt(altSlider, "ALÇADA", "alt-label");
+            altThumb = Box(altSlider, "alt-thumb");
+            altThumb.Add(new UiIcon(UiIcon.Kind.Up));
 
             gasButton = TouchControl(null, null);
             gasButton.Element.AddToClassList("tbtn--gas");
             Txt(gasButton.Element, "GAS", "tbtn-label tbtn-label--big");
             Txt(gasButton.Element, "accelera", "tbtn-sub");
 
-            driftButton = TouchControl(Key.Space, null);
+            driftButton = TouchControl(Key.L, null);
             driftButton.Element.AddToClassList("tbtn--drift");
             driftLabel = Txt(driftButton.Element, "DERRAPA", "tbtn-label");
             driftSub = Txt(driftButton.Element, "mantén + gira", "tbtn-sub");
 
             brakeButton = TouchControl(null, null);
+            brakeButton.Element.AddToClassList("tbtn--brake");
             Txt(brakeButton.Element, "FRENA", "tbtn-label");
 
             giftButton = TouchControl(null, () => Press(Key.E));
+            giftButton.Element.AddToClassList("tbtn--gift");
             touchGift = new UiIcon(UiIcon.Kind.Gift);
             giftButton.Element.Add(touchGift);
             giftCount = Txt(giftButton.Element, "20", "tbtn-count");
 
             abilityButton = TouchControl(null, () => Press(Key.F));
+            abilityButton.Element.AddToClassList("tbtn--ability");
             abilityTouch = abilityButton.Element;
             touchAbility = new UiIcon(UiIcon.Kind.Ability);
             abilityButton.Element.Add(touchAbility);
 
             recoverButton = TouchControl(null, () => Press(Key.R));
+            recoverButton.Element.AddToClassList("tbtn--recover");
             var recoverIcon = new UiIcon(UiIcon.Kind.Recover);
             recoverIcon.style.width = 28; recoverIcon.style.height = 28;
             recoverButton.Element.Add(recoverIcon);
@@ -630,36 +643,41 @@ namespace SantaDrift.UnityDemo
             bool tilt = tiltControls && !tiltFailed;
             if (tilt)
             {
+                // Es gira inclinant el mòbil. Polze esquerre: alçada, regals i habilitat. Polze dret: gas, derrapar i frenar.
                 Hide(leftButton); Hide(rightButton);
-                Place(driftButton, 136, 24, null, 20);
-                Place(brakeButton, 90, 174, null, 24);
-                Place(recoverButton, 58, 36, null, 176);
+                PlaceSlider(28, null, 24, 76, 280);
+                Place(giftButton, 92, 124, null, 24);
+                Place(abilityButton, 80, 130, null, 138);
+                Place(recoverButton, 58, 141, null, 240);
                 Place(gasButton, 136, null, 24, 20);
-                Place(giftButton, 90, null, 174, 24);
-                Place(abilityButton, 84, null, 44, 176);
+                Place(driftButton, 112, null, 176, 20);
+                Place(brakeButton, 84, null, 44, 172);
             }
             else
             {
-                Place(leftButton, 112, 24, null, 20);
-                Place(rightButton, 112, 150, null, 20);
-                Place(recoverButton, 58, 36, null, 150);
+                // Sense inclinació: barra d'alçada, fletxes, regals i habilitat a l'esquerra; pedals a la dreta.
+                PlaceSlider(18, null, 20, 62, 220);
+                Place(leftButton, 112, 92, null, 20);
+                Place(rightButton, 112, 214, null, 20);
+                Place(giftButton, 84, 100, null, 150);
+                Place(abilityButton, 76, 200, null, 152);
+                Place(recoverButton, 58, 112, null, 250);
                 Place(gasButton, 128, null, 24, 20);
                 Place(driftButton, 112, null, 166, 20);
-                Place(brakeButton, 84, null, 136, 150);
-                Place(giftButton, 80, null, 30, 160);
-                Place(abilityButton, 76, null, 240, 142);
+                Place(brakeButton, 84, null, 180, 150);
             }
             Show(tiltMeter, tilt);
-            Godot.Input.VirtualSteer = 0;
+            SantaDrift.Engine.Input.VirtualSteer = 0;
         }
 
         // ---------- Mode d'entrada ----------
         void SetTouch(bool on)
         {
             TouchMode = on;
+            SantaDrift.Engine.Input.Touch = on;
             root.EnableInClassList("touch", on);
             settings.referenceResolution = on ? TouchReference : DesktopReference;
-            if (!on) Godot.Input.Virtual.Clear();
+            if (!on) SantaDrift.Engine.Input.Virtual.Clear();
         }
 
         void DetectInputMode()
@@ -667,15 +685,15 @@ namespace SantaDrift.UnityDemo
             if (!TouchMode && !forcedKeyboard && Input.touchCount > 0) SetTouch(true);
             else if (TouchMode && !forcedTouch && Input.touchCount == 0 && Input.anyKeyDown)
                 foreach (var k in KeyboardKeys)
-                    if (Input.GetKeyDown(Godot.Input.Code(k))) { SetTouch(false); break; }
+                    if (Input.GetKeyDown(SantaDrift.Engine.Input.Code(k))) { SetTouch(false); break; }
         }
 
         bool Racing => R.Started && !R.Paused && !R.OnlineMenuOpen && !R.PlayerFinished && !R.ModeScreen && !R.RoomOpen;
 
         void PollTouchControls()
         {
-            Godot.Input.Virtual.Clear();
-            Godot.Input.VirtualSteer = 0;
+            SantaDrift.Engine.Input.Virtual.Clear();
+            SantaDrift.Engine.Input.VirtualSteer = 0;
             bool active = TouchMode && Racing && root.panel != null;
             foreach (var b in touchButtons) { b.WasDown = b.Down; b.Down = false; }
             if (active)
@@ -691,23 +709,39 @@ namespace SantaDrift.UnityDemo
                         if (new Rect(r.x - grow, r.y - grow, r.width + grow * 2, r.height + grow * 2).Contains(at)) b.Down = true;
                     }
                 }
+                bool sliding = false;
+                void Slide(Vector2 screen)
+                {
+                    var at = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(screen.x, Screen.height - screen.y));
+                    var r = altSlider.worldBound;
+                    if (altSlider.resolvedStyle.display == DisplayStyle.None || at.x < r.x - 24 || at.x > r.xMax + 24 || at.y < r.y - 30 || at.y > r.yMax + 30) return;
+                    altitudeLevel = Mathf.Clamp01((r.yMax - at.y - AltThumb * .5f) / Mathf.Max(1, r.height - AltThumb));
+                    sliding = true;
+                }
                 for (int i = 0; i < Input.touchCount; i++)
                 {
                     var t = Input.GetTouch(i);
-                    if (t.phase != TouchPhase.Ended && t.phase != TouchPhase.Canceled) Hit(t.position);
+                    if (t.phase != TouchPhase.Ended && t.phase != TouchPhase.Canceled) { Hit(t.position); Slide(t.position); }
                 }
-                if (forcedTouch && Input.touchCount == 0 && Input.GetMouseButton(0)) Hit(Input.mousePosition);
+                if (forcedTouch && Input.touchCount == 0 && Input.GetMouseButton(0)) { Hit(Input.mousePosition); Slide(Input.mousePosition); }
+                if (R.Countdown > 0) altitudeLevel = 0;
+                SantaDrift.Engine.Input.VirtualAltitude = altitudeLevel;
+                altThumb.EnableInClassList("tbtn--down", sliding);
+                float travel = Mathf.Max(0, altSlider.resolvedStyle.height - AltThumb);
+                altThumb.style.bottom = altitudeLevel * travel;
+                altFill.style.height = altitudeLevel * travel + AltThumb * .5f;
+                altSlider.EnableInClassList("alt-slider--off", R.Player.FlightReady < .5f);
                 foreach (var b in touchButtons)
                 {
-                    if (b.Down && b.Hold.HasValue) Godot.Input.Virtual.Add(b.Hold.Value);
+                    if (b.Down && b.Hold.HasValue) SantaDrift.Engine.Input.Virtual.Add(b.Hold.Value);
                     if (b.Down && !b.WasDown) b.Press?.Invoke();
                 }
                 // Mentre derrapes no cal prémer també el gas.
-                if (brakeButton.Down) Godot.Input.Virtual.Add(Key.S);
-                else if (gasButton.Down || driftButton.Down) Godot.Input.Virtual.Add(Key.W);
-                if (tiltControls && !tiltFailed) Godot.Input.VirtualSteer = TiltSteer();
+                if (brakeButton.Down) SantaDrift.Engine.Input.Virtual.Add(Key.J);
+                else if (gasButton.Down || driftButton.Down) SantaDrift.Engine.Input.Virtual.Add(Key.K);
+                if (tiltControls && !tiltFailed) SantaDrift.Engine.Input.VirtualSteer = TiltSteer();
             }
-            else tiltWait = 0;
+            else { tiltWait = 0; SantaDrift.Engine.Input.VirtualAltitude = -1; }
             foreach (var b in touchButtons) b.Element.EnableInClassList("tbtn--down", b.Down);
         }
 
@@ -735,20 +769,22 @@ namespace SantaDrift.UnityDemo
         // ---------- Actualització ----------
         void Update()
         {
+            UiSkin.Tick();
             if (boot == null || R == null || root == null) return;
             DetectInputMode();
             PollTouchControls();
 
             bool menuOn = R.ModeScreen, roomOn = R.RoomOpen && !R.OnlineMenuOpen, garageOn = R.GarageOpen && !menuOn && !roomOn;
             bool raceOn = !menuOn && !R.RoomOpen && !R.GarageOpen;
-            Show(menu, menuOn); Show(room, roomOn); Show(garage, garageOn); Show(hud, raceOn);
+            if (!menuOn) optionsOpen = false;
+            Show(menu, menuOn && !optionsOpen); Show(options, menuOn && optionsOpen);
+            Show(room, roomOn); Show(garage, garageOn); Show(hud, raceOn);
             Show(touchLayer, raceOn && TouchMode && Racing);
             Show(resultsDim, raceOn && R.PlayerFinished && !R.Paused && !R.OnlineMenuOpen);
             Show(pauseDim, raceOn && R.Paused);
             Show(onlineDim, R.OnlineMenuOpen);
             foreach (var c in chips) { Set(c.button, c.text()); c.button.EnableInClassList("chip--on", c.on()); }
 
-            if (menuOn) Set(menuCircuitLabel, Game.SnowTrack.CircuitNames[menuCircuit]);
             if (roomOn) UpdateRoom();
             if (garageOn) UpdateGarage();
             if (raceOn) UpdateHud();
@@ -831,14 +867,15 @@ namespace SantaDrift.UnityDemo
 
             Set(speedValue, Mathf.RoundToInt(p.Speed * 3.6f).ToString());
             int tier = p.DriftTier;
-            string action = TouchMode ? "DERRAPA" : "ESPAI";
+            string action = TouchMode ? "DERRAPA" : "SHIFT";
             bool tilting = TouchMode && tiltControls && !tiltFailed;
-            string drift = p.Boost > 0 ? $"IMPULS {Math.Max(1, p.BoostTier)}!" : p.Drifting ? tier > 0 ? $"NIVELL {tier} · DEIXA ANAR {action}" : "CARREGANT DERRAPATGE" : tilting ? "MANTÉN DERRAPA I INCLINA" : TouchMode ? "MANTÉN DERRAPA I GIRA" : "ESPAI + GIR · DERRAPA";
+            string drift = p.Boost > 0 ? $"IMPULS {Math.Max(1, p.BoostTier)}!" : p.Drifting ? tier > 0 ? $"NIVELL {tier} · DEIXA ANAR {action}" : "CARREGANT DERRAPATGE" : tilting ? "MANTÉN DERRAPA I INCLINA" : TouchMode ? "MANTÉN DERRAPA I GIRA" : "SHIFT + GIR · DERRAPA";
             Set(driftText, drift);
             Tint(driftText, p.Drifting || p.Boost > 0 ? UiColors.Of(Game.Sleigh.TierColor(tier > 0 ? tier : Math.Max(1, p.BoostTier))) : UiColors.Muted);
             driftBar.Set(p.DriftCharge);
 
-            string surface = p.Airborne ? p.AirTrick ? "TRUC! · PREPARA L'ATERRATGE" : $"EN L'AIRE · {action} PER FER UN TRUC" : p.SurfaceName;
+            string surface = p.Airborne ? p.AirTrick ? "TRUC! · PREPARA L'ATERRATGE" : $"EN L'AIRE · {action} PER FER UN TRUC" : p.SurfaceName.Length > 0 ? p.SurfaceName
+                : p.FlightReady > .5f ? p.Lift > .4f ? (TouchMode ? $"VOLANT A {p.Lift:0.0} m" : $"VOLANT A {p.Lift:0.0} m · W PUJA · S BAIXA") : TouchMode ? "PUJA LA BARRA D'ALÇADA PER ENLAIRAR-TE" : "PREM W PER ENLAIRAR-TE" : "";
             Set(surfaceLabel, surface);
             Show(surfaceLabel, surface.Length > 0 && !r.PlayerFinished);
 
@@ -854,7 +891,7 @@ namespace SantaDrift.UnityDemo
             Set(mapTitle, Game.SnowTrack.CircuitName.ToUpperInvariant());
             minimap.Race = r;
             minimap.Tick(Time.unscaledDeltaTime);
-            Set(hintLabel, $"WASD condueix · ESPAI derrapa/truc · E regal · F habilitat · R recupera · ESC pausa · M so {(r.Sound.Muted ? "no" : $"{Mathf.RoundToInt(r.Sound.Volume * 100)}%")} · N música");
+            Set(hintLabel, $"A/D gira · W/S puja i baixa · ESPAI o K gas · Q o J frena · SHIFT o L derrapa/truc · E regal · F habilitat · R recupera · ESC pausa · M so {(r.Sound.Muted ? "no" : $"{Mathf.RoundToInt(r.Sound.Volume * 100)}%")} · N música");
 
             bool toastOn = r.MessageTime > 0 && r.Started && !r.Finished;
             Show(toast, toastOn);
@@ -873,7 +910,7 @@ namespace SantaDrift.UnityDemo
                 Set(driftSub, p.Airborne ? "a l'aire" : p.Drifting && tier > 0 ? $"nivell {tier}" : tilting ? "mantén + inclina" : "mantén + gira");
                 if (tilting)
                 {
-                    steerShown = Mathf.Lerp(steerShown, Godot.Input.VirtualSteer, 1 - Mathf.Exp(-14 * Time.unscaledDeltaTime));
+                    steerShown = Mathf.Lerp(steerShown, SantaDrift.Engine.Input.VirtualSteer, 1 - Mathf.Exp(-14 * Time.unscaledDeltaTime));
                     tiltKnob.style.left = Length.Percent(50 + steerShown * 50);
                 }
                 var ring = p.Drifting && tier > 0 ? UiColors.Of(Game.Sleigh.TierColor(tier)) : (Color?)null;

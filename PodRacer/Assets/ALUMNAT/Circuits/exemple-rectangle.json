@@ -1,0 +1,6 @@
+{
+  "nom": "Rectangle de la classe",
+  "autor": "Exemple",
+  "peces": ["sortida", "recta-llarga", "salt", "corba-esquerra-90", "bifurcacio", "corba-esquerra-90",
+            "pujada", "salt", "baixada", "corba-esquerra-90", "bifurcacio-gorja", "corba-esquerra-90"]
+}

@@ -1,5 +1,5 @@
 // Migrated from Scripts/GarageConfig.cs; Unity bridge in Port/.
-using Godot;
+using SantaDrift.Engine;
 
 namespace SantaDrift {
 

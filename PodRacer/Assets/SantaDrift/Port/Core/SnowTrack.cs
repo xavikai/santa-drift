@@ -1,5 +1,5 @@
 // Migrated from Scripts/SnowTrack.cs; Unity bridge in Port/.
-using Godot;
+using SantaDrift.Engine;
 using System;
 
 namespace SantaDrift {
@@ -12,13 +12,20 @@ public partial class SnowTrack : Node3D
     public const float RouteScale = 2.0f;
     // Els carrils dels elements de la pista es van dissenyar per a una mitja amplada de 12 m.
     public const float LaneScale = HalfWidth / 12f;
-    public static readonly string[] CircuitNames={"Viaducte Polar","Bosc dels Rens","Poble de Nadal"};
+    public static readonly string[] BuiltInNames={"Viaducte Polar","Bosc dels Rens","Poble de Nadal"};
+    public const int BuiltInCount=3;
+    // Circuits fets amb el constructor de peces (Assets/ALUMNAT/Circuits) després dels tres originals.
+    public static int CircuitCount=>BuiltInCount+Circuits.CircuitPlan.Loaded.Count;
+    public static string[] CircuitNames{get{var names=new string[CircuitCount];for(int i=0;i<names.Length;i++)names[i]=i<BuiltInCount?BuiltInNames[i]:Circuits.CircuitPlan.Loaded[i-BuiltInCount].Name;return names;}}
+    public static Circuits.CircuitPlan Plan=>Circuit>=BuiltInCount&&Circuit-BuiltInCount<Circuits.CircuitPlan.Loaded.Count?Circuits.CircuitPlan.Loaded[Circuit-BuiltInCount]:null;
+    // Els circuits del constructor es fan com el Poble de Nadal (cases a la vora de la pista).
+    static bool Village=>Circuit==2||Plan!=null;
     public static int Circuit {get;private set;}
     public static string CircuitName=>CircuitNames[Circuit];
     private static Vector3[] _sampleCenters;
     public static void Select(int circuit)
     {
-        Circuit=Mathf.Clamp(circuit,0,CircuitNames.Length-1);
+        Circuit=Mathf.Clamp(circuit,0,CircuitCount-1);
         _sampleCenters=new Vector3[Samples];
         for(int i=0;i<Samples;i++)_sampleCenters[i]=Point(i*Mathf.Tau/Samples);
         SelectForks();
@@ -95,7 +102,7 @@ public partial class SnowTrack : Node3D
     public static Fork[] Forks {get;private set;}=ForkSets[0];
     private static void SelectForks()
     {
-        var set=ForkSets[Circuit];var chosen=new Fork[set.Length];
+        var set=Plan!=null?Plan.Forks:ForkSets[Circuit];var chosen=new Fork[set.Length];
         for(int i=0;i<set.Length;i++)
         {
             var f=set[i];float mid=f.At(.5f);
@@ -185,7 +192,10 @@ public partial class SnowTrack : Node3D
             group.Position=new(group.Position.X,Mathf.Abs(Mathf.Sin(time*1.8f+i*1.1f))*.12f,group.Position.Z);
         }
     }
-    private static Vector3[] Waypoints=>Routes[Circuit];
+    // Rampes de salt: els elements de la pista no s'hi posen a sobre (circuits del constructor).
+    public static bool InJump(float t,float margin){t=Mathf.PosMod(t,Mathf.Tau);foreach(var j in Jumps)if(t>=j.Start-margin&&t<=j.Lip+margin*2)return true;return false;}
+    public static float Place(float t){if(Plan==null)return t;for(int k=0;k<40&&InJump(t,.03f);k++)t+=.02f;return Mathf.PosMod(t,Mathf.Tau);}
+    private static Vector3[] Waypoints=>Plan!=null?Plan.Waypoints:Routes[Circuit];
     private static readonly Vector3[][] Routes = { new Vector3[] {
         new(0,0,72), new(36,2,70), new(63,12,52), new(70,20,24),
         new(65,24,0), new(70,18,-27), new(54,9,-56), new(29,4,-73),
@@ -199,7 +209,7 @@ public partial class SnowTrack : Node3D
         new(0,0,-72),new(-33,1,-77),new(-66,3,-62),new(-86,5,-32),new(-85,7,0),new(-73,5,28),new(-58,2,55),new(-32,0,77)
     }};
     public readonly struct JumpSection { public readonly float Start,Lip,Rise,Impulse;public JumpSection(float start,float lip,float rise,float impulse){Start=start;Lip=lip;Rise=rise;Impulse=impulse;} }
-    public static JumpSection[] Jumps=>JumpSets[Circuit];
+    public static JumpSection[] Jumps=>Plan!=null?Plan.Jumps:JumpSets[Circuit];
     private static readonly JumpSection[][] JumpSets = { new JumpSection[] {
         new(.53f, .69f, 2.8f, 8.5f),
         new(2.48f, 2.62f, 3.4f, 10),
@@ -316,6 +326,7 @@ public partial class SnowTrack : Node3D
         BuildForks();
         BuildJumpSigns();
         BuildChristmasLandmark();
+        BuildPieceModels();
 
         // Trackside chevrons announce the S bends before they enter the camera view.
         foreach (float t in new[] { 1.2f, 1.5f, 1.85f, 3.02f, 3.25f, 4.4f, 4.7f, 5.05f })
@@ -323,7 +334,7 @@ public partial class SnowTrack : Node3D
             var marker = new Node3D { Position = PostPoint(t, 1) + Side(t) * 1.2f, Rotation = new(0, Heading(t), 0) }; AddChild(marker);
             Art.Box(marker, new(0, 1.2f, 0), new(.15f, 2.4f, .15f), new("34566a"));
             Art.Box(marker, new(0, 2.1f, 0), new(2.2f, 1, .16f), new("1d3d52"));
-            marker.AddChild(new Label3D { Text = "> > >", FontSize = 72, PixelSize = .008f, Position = new(0, 2.1f, .12f), Modulate = Art.Gold, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled });
+            marker.AddChild(new Label3D { Hint = true, Text = "> > >", FontSize = 72, PixelSize = .008f, Position = new(0, 2.1f, .12f), Modulate = Art.Gold, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled });
         }
 
         BuildBerms();
@@ -336,8 +347,7 @@ public partial class SnowTrack : Node3D
                 var edge = PostPoint(t, s);
                 if (i % 3 == 0)
                 {
-                    Art.Box(this, edge + Vector3.Up * .7f, new(.14f, 1.4f, .14f), i % 2 == 0 ? Art.Red : Colors.White);
-                    Art.Bulb(this, edge + Vector3.Up * 1.48f, i / 3, .18f);
+                    Art.LightPost(this, edge, i);
                     // Garlanda de llums penjada fins al pal següent.
                     float tn = (i + 3) * Mathf.Tau / 120;
                     var next = PostPoint(tn, s);
@@ -353,6 +363,10 @@ public partial class SnowTrack : Node3D
         var arch = new Node3D { Position = Point(0), Rotation = new(0, Heading(0), 0) };
         AddChild(arch);
         float archHalf = PostLane(0);
+        // Arc de l'alumnat (peça "arc-sortida"): substitueix els pals, el travesser, les llums i el rètol.
+        bool studentArch = Alumnat.Models.Place("arc-sortida", arch, Vector3.Zero);
+        if (!studentArch)
+        {
         foreach (float x in new[] { -archHalf, archHalf })
         {
             Art.Box(arch, new(x, 3, 0), new(.5f, 6, .5f), Art.Red);
@@ -362,9 +376,10 @@ public partial class SnowTrack : Node3D
         for (int b = 0; b < 21; b++) Art.Bulb(arch, new(-archHalf + b * archHalf / 10, 4.92f - Mathf.Sin(b / 20f * Mathf.Pi * 4) * .12f, .3f), b, .14f);
         foreach (float x in new[] { -archHalf, archHalf })
             for (int b = 0; b < 6; b++) Art.Bulb(arch, new(x + (x > 0 ? -.32f : .32f), .8f + b * .85f, .3f), b + 2, .12f);
+        }
         BuildPessebre();
         var sign = new Label3D { Text = "SANTA DRIFT", FontSize = 110, PixelSize = .008f, Position = new(0, 5.74f, .28f), Modulate = Art.Gold, OutlineSize = 8, NoDepthTest = false, Billboard = BaseMaterial3D.BillboardModeEnum.Disabled };
-        arch.AddChild(sign);
+        if (!studentArch) arch.AddChild(sign);
         for (int x = 0; x < (int)(HalfWidth*2); x++)
             for (int z = 0; z < 2; z++) Art.Box(arch, new(-HalfWidth+.5f+x, .05f, z - .5f), new(1, .035f, 1), (x + z) % 2 == 0 ? new("294457") : Colors.White);
 
@@ -378,34 +393,18 @@ public partial class SnowTrack : Node3D
             if (offset.Length() < HalfWidthAt(t) + (ForkIndex(t) >= 0 ? 13 : 5)) continue;
             if (new Vector2(pos.X - PessebreCenter.X, pos.Z - PessebreCenter.Z).Length() < 20) continue;
             float scale = rng.RandfRange(.8f, 1.8f);
-            Art.Box(this, pos + Vector3.Up * scale, new(.45f, 2 * scale, .45f), new("594552"));
             // Els arbres propers a la pista porten llums de colors.
-            if (offset.Length() < HalfWidth + 22 && i % 2 == 0)
-                for (int b = 0; b < 7; b++)
-                {
-                    float a = b * 2.4f + i;
-                    float h = (1.6f + b * .55f) * scale;
-                    float r = (1.55f - b * .17f) * scale;
-                    Art.Bulb(this, pos + new Vector3(Mathf.Cos(a) * r, h, Mathf.Sin(a) * r), b + i, .13f * scale);
-                }
-            for (int tier = 0; tier < 3; tier++)
-            {
-                var top = pos + Vector3.Up * (1.7f + tier * 1.05f) * scale;
-                Art.Cone(this, top, (1.7f - tier * .35f) * scale, 2.7f * scale, new("24636b"));
-                Art.Cone(this, top + Vector3.Up * .42f * scale, (1.35f - tier * .3f) * scale, 2.0f * scale, new("e1eef7"));
-            }
+            Art.Pine(this, pos, scale, offset.Length() < HalfWidth + 22 && i % 2 == 0, i);
         }
-        for (int i = 0; i < (Circuit==2?28:9); i++)
+        for (int i = 0; i < (Village?28:9); i++)
         {
             float angle=i*Mathf.Tau/28;
-            if(Circuit==2&&Mathf.Abs(Mathf.AngleDifference(angle,PessebreAngle))<.4f)continue;
-            if(Circuit==2&&(ForkIndex(angle-.06f)>=0||ForkIndex(angle+.06f)>=0))continue;
-            var pos = Circuit==2?Surface(angle,(i%2==0?1:-1)*(HalfWidth+9)):new Vector3(-25 + i * 7, 0, -8 - (i % 3) * 9);
-            var house = new Node3D { Position = pos }; AddChild(house);
-            if(Circuit==2)house.Rotation=new(0,Heading(angle),0);
-            Art.Box(house, new(0, 1.7f, 0), new(4.6f, 3.4f, 4), i % 2 == 0 ? new("a45362") : new("3c7b85"));
-            var roof = Art.Cone(house, new(0, 4, 0), 3.8f, 2.4f, new("ecf4ff")); roof.Mesh = new CylinderMesh { TopRadius = 0, BottomRadius = 3.8f, Height = 2.4f, RadialSegments = 4 }; roof.RotationDegrees = new(0, 45, 0);
-            foreach (float x in new[] { -1.2f, 1.2f }) Art.Box(house, new(x, 1.9f, 2.02f), new(.8f, 1.05f, .08f), Art.Gold, true);
+            if(Village&&Mathf.Abs(Mathf.AngleDifference(angle,PessebreAngle))<.4f)continue;
+            if(Village&&(ForkIndex(angle-.06f)>=0||ForkIndex(angle+.06f)>=0))continue;
+            if(Village&&InJump(angle,.06f))continue;
+            var pos = Village?Surface(angle,(i%2==0?1:-1)*(HalfWidth+9)):new Vector3(-25 + i * 7, 0, -8 - (i % 3) * 9);
+            if(Village&&Point(angle).Y>2)continue;
+            Art.House(this, pos, Village ? Heading(angle) : 0, i);
         }
         // Distant low-poly mountains.
         for (int i = 0; i < 22; i++)
@@ -423,10 +422,10 @@ public partial class SnowTrack : Node3D
         nativity.Position = PessebreCenter;
         var road = Point(PessebreAngle); road.Y = 0;
         nativity.LookAt(road + Tangent(PessebreAngle) * 6, Vector3.Up);
-        AddChild(new Label3D { Text = "PESSEBRE", Position = PessebreCenter + Vector3.Up * 10.5f, FontSize = 70, PixelSize = .014f,
+        AddChild(new Label3D { Hint = true, Text = "PESSEBRE", Position = PessebreCenter + Vector3.Up * 10.5f, FontSize = 70, PixelSize = .014f,
             Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Modulate = Art.Gold, OutlineSize = 12 });
         // El caganer: petit, ajupit al costat de la pista i mirant cap a la calçada.
-        var caganer = Art.CaganerFigure(this, CaganerSpot, 1.15f);
+        var caganer = Alumnat.Models.Spawn("caganer-amagat", this, CaganerSpot, 1.15f) ?? Art.CaganerFigure(this, CaganerSpot, 1.15f);
         caganer.Rotation = new(0, Heading(PessebreAngle + CaganerOffset) + (PessebreSide > 0 ? Mathf.Pi / 2 : -Mathf.Pi / 2), 0);
     }
     // Marge de neu continu a cada costat: es fon cap a zero en entrar als viaductes.
@@ -582,7 +581,7 @@ public partial class SnowTrack : Node3D
             {
                 bool up = s == fork.UpSide;
                 var at = Surface(nose, s * 9) + Vector3.Up * 6.2f;
-                AddChild(new Label3D { Text = up ? "CAMÍ ALT\nPONT · TURBO · SALT" : fork.Gorge ? "CAMÍ BAIX\nGORJA · REGALS" : "CAMÍ BAIX\nVALL · REGALS",
+                AddChild(new Label3D { Hint = true, Text = up ? "CAMÍ ALT\nPONT · TURBO · SALT" : fork.Gorge ? "CAMÍ BAIX\nGORJA · REGALS" : "CAMÍ BAIX\nVALL · REGALS",
                     Position = at, FontSize = 62, PixelSize = .012f, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Modulate = up ? Art.Ice : Art.Gold, OutlineSize = 12 });
             }
             var sign = new Node3D { Position = Surface(fork.At(.12f), 0) + Vector3.Up * .1f, Rotation = new(0, Heading(fork.At(.12f)), 0) }; AddChild(sign);
@@ -611,28 +610,29 @@ public partial class SnowTrack : Node3D
             {
                 var post = PostPoint(j.Start, s);
                 Art.Box(this, post + Vector3.Up * 1.5f, new(.25f, 3, .25f), Art.Red);
-                AddChild(new Label3D { Text = $"SALT {i + 1}\nESPAI: TRUC", Position = post + Vector3.Up * 3.4f, FontSize = 45, PixelSize = .009f, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Modulate = Art.Gold, OutlineSize = 9 });
+                AddChild(new Label3D { Hint = true, Text = $"SALT {i + 1}\nSHIFT: TRUC", Position = post + Vector3.Up * 3.4f, FontSize = 45, PixelSize = .009f, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Modulate = Art.Gold, OutlineSize = 9 });
             }
         }
-        foreach (var (t,text) in new[] { (.95f,CircuitName.ToUpper()), (3.65f,Circuit==0?"CORBES DEL CEL":Circuit==1?"CLARIANA DELS RENS":"PLAÇA DEL NADAL"), (5.78f,"BAIXADA DELS REGALS") })
-            AddChild(new Label3D { Text = text, Position = Surface(t, -10) + Vector3.Up * 5, FontSize = 65, PixelSize = .012f, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Modulate = Art.Ice, OutlineSize = 12 });
+        foreach (var (t,text) in new[] { (.95f,CircuitName.ToUpper()), (3.65f,Plan!=null?(Plan.Author.Length>0?Plan.Author.ToUpper():"CIRCUIT DE LA CLASSE"):Circuit==0?"CORBES DEL CEL":Circuit==1?"CLARIANA DELS RENS":"PLAÇA DEL NADAL"), (5.78f,"BAIXADA DELS REGALS") })
+            AddChild(new Label3D { Hint = true, Text = text, Position = Surface(t, -10) + Vector3.Up * 5, FontSize = 65, PixelSize = .012f, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Modulate = Art.Ice, OutlineSize = 12 });
+    }
+    // Panells de les peces del circuit fets per l'alumnat (pista-recta.glb, pista-corba-90.glb...).
+    private void BuildPieceModels()
+    {
+        if (Plan == null) return;
+        foreach (var piece in Plan.Pieces)
+        {
+            var node = new Node3D { Name = "Peça " + piece.Index + " · " + piece.Type.Key, Position = piece.Start, Rotation = new(0, piece.Heading, 0) };
+            if (piece.Type.Mirror) node.Scale = new(-1, 1, 1);
+            AddChild(node);
+            if (!Alumnat.Models.Place(piece.Type.Slot, node, Vector3.Zero)) { RemoveChild(node); node.QueueFree(); }
+        }
     }
     private void BuildChristmasLandmark()
     {
-        var origin = new Vector3(-2, 0, 10);
-        Art.Box(this, origin + Vector3.Up * 4, new(2.5f, 8, 2.5f), new("725768"));
-        for (int tier = 0; tier < 5; tier++)
-        {
-            float y = 7 + tier * 5, radius = 12 - tier * 2;
-            Art.Cone(this, origin + Vector3.Up * y, radius, 13, new("286c61"));
-            Art.Cone(this, origin + Vector3.Up * (y + 3.5f), radius * .46f, 6, new("e3f3ff"));
-            for (int ornament = 0; ornament < 12; ornament++)
-            {
-                float angle = ornament * Mathf.Tau / 12 + tier * .35f;
-                var p = origin + new Vector3(Mathf.Cos(angle) * radius * .76f, y - 3.5f, Mathf.Sin(angle) * radius * .76f);
-                Art.Ball(this, p, .48f, ornament % 2 == 0 ? Art.Red : Art.Gold);
-            }
-        }
+        var origin = Plan != null ? Plan.LandmarkOrigin : new Vector3(-2, 0, 10);
+        Art.GiantTree(this, origin);
+        if (Alumnat.Models.Has("arbre-gegant")) return;
         // A gold star made from triangular faces, matching the procedural art style.
         var star = new SurfaceTool(); star.Begin(Mesh.PrimitiveType.Triangles);
         for (int i = 0; i < 10; i++)

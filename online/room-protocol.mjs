@@ -1,4 +1,4 @@
-const styleSizes=[7,6,3,3,4,2];
+const styleSizes=[7,6,3,3,4,3];
 export const validStyle=a=>Array.isArray(a)&&a.length===6&&a.every((v,i)=>Number.isInteger(v)&&v>=0&&v<styleSizes[i]);
 export class RoomProtocol {
  constructor(io,meta={racing:false,preparing:false,round:0,circuit:0,seq:-1}){this.io=io;this.meta=meta;}
@@ -24,7 +24,7 @@ export class RoomProtocol {
  if(!this.meta.racing||this.meta.preparing)return;
  const gaps={input:22,frame:30,action:100,notice:150};let last=p.Rates[m.op]||0;if(now-last<(gaps[m.op]||100))return;p.Rates[m.op]=now;this.io.save(ws,p);
  const host=this.peers().find(([,s])=>s.Peer===1)?.[0];
- if(m.op==='input'&&p.Peer!==1&&Number.isFinite(m.steer)){this.send(host,{op:'input',peer:p.Peer,steer:Math.max(-1,Math.min(1,m.steer)),throttle:m.throttle===true,brake:m.brake===true,drift:m.drift===true});return;}
+ if(m.op==='input'&&p.Peer!==1&&Number.isFinite(m.steer)){this.send(host,{op:'input',peer:p.Peer,steer:Math.max(-1,Math.min(1,m.steer)),throttle:m.throttle===true,brake:m.brake===true,drift:m.drift===true,climb:Number.isFinite(m.climb)?Math.max(-1,Math.min(1,m.climb)):0,manual:m.manual===true,level:Number.isFinite(m.level)&&m.level>=0?Math.min(1,m.level):-1});return;}
  if(m.op==='action'&&p.Peer!==1&&[1,2,3].includes(m.action)){this.send(host,{op:'action',peer:p.Peer,action:m.action});return;}
  if(m.op==='frame'&&p.Peer===1&&m.round===this.meta.round&&Number.isSafeInteger(m.seq)&&m.seq>this.meta.seq&&typeof m.data==='string'&&m.data.length<120000){this.meta.seq=m.seq;this.broadcast({op:'frame',round:m.round,seq:m.seq,data:m.data},ws);return;}
  if(m.op==='notice'&&p.Peer===1&&typeof m.message==='string'){const target=this.peers().find(([,s])=>s.Slot===m.slot)?.[0];if(target)this.send(target,{op:'notice',message:m.message.slice(0,140)});}

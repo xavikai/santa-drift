@@ -1,5 +1,5 @@
 // Migrated from Scripts/Race.cs; Unity bridge in Port/.
-using Godot;
+using SantaDrift.Engine;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -103,7 +103,7 @@ public partial class Race : Node3D
         BuildFeatures();
         BuildMysteryBoxes();
         BuildTions();
-        _camera = new Camera3D { Fov = 74, Far = 650, Current = true }; AddChild(_camera); AddFallingSnow(_camera);
+        _camera = new Camera3D { Fov = 74, Far = LowPower ? 430 : 650, Current = true }; AddChild(_camera); AddFallingSnow(_camera);
         var canvas = new CanvasLayer(); AddChild(canvas); canvas.AddChild(new Hud { Race = this });
         Garage=new GarageMenu {Race=this};canvas.AddChild(Garage);
         canvas.AddChild(new SessionMenu {Race=this});
@@ -112,9 +112,10 @@ public partial class Race : Node3D
     }
     private void BuildMysteryBoxes()
     {
-        foreach(float angle in new[]{.35f,1.45f,2.85f,4.35f,5.75f})
+        foreach(float raw in new[]{.35f,1.45f,2.85f,4.35f,5.75f})
             foreach(float lane in new[]{-5f*SnowTrack.LaneScale,0f,5f*SnowTrack.LaneScale})
             {
+                float angle=SnowTrack.Place(raw);
                 var box=new MysteryBox {Angle=angle,Lane=SnowTrack.FitLane(angle,lane)};AddChild(box);MysteryBoxes.Add(box);
             }
     }
@@ -127,6 +128,7 @@ public partial class Race : Node3D
         }
         void Feature(TrackFeature.Kind kind, float angle, float lane, float width, float length)
         {
+            angle = SnowTrack.Place(angle);
             bool area = kind != TrackFeature.Kind.Snowman && kind != TrackFeature.Kind.Snowball;
             lane *= SnowTrack.LaneScale; if (area) width *= SnowTrack.LaneScale;
             int fork = Math.Max(SnowTrack.ForkIndex(angle - .04f), SnowTrack.ForkIndex(angle + .04f));
@@ -138,11 +140,20 @@ public partial class Race : Node3D
             }
             Add(kind, angle, lane, width, length);
         }
-        Feature(TrackFeature.Kind.Boost, .24f, -3.7f, 3.6f, 6);
-        Feature(TrackFeature.Kind.Boost, 1.27f, 3.8f, 3.6f, 6);
-        Feature(TrackFeature.Kind.Boost, 2.65f, -3.8f, 3.6f, 6);
-        Feature(TrackFeature.Kind.Boost, 4.12f, 3.8f, 3.6f, 6);
-        Feature(TrackFeature.Kind.Boost, 5.62f, -3.7f, 3.6f, 6);
+        // Anelles de vent: passar-hi per dins dona turbo. Les baixes es poden agafar per terra;
+        // les altes només volant (els rens s'enlairen a partir de mitja velocitat).
+        Ring(.24f, -3.7f, false);
+        Ring(1.27f, 3.8f, true);
+        Ring(2.65f, -3.8f, false);
+        Ring(4.12f, 3.8f, true);
+        Ring(5.62f, -3.7f, false);
+        void Ring(float angle, float lane, bool high)
+        {
+            angle = SnowTrack.Place(angle);
+            lane *= SnowTrack.LaneScale; lane = SnowTrack.FitLane(angle, lane);
+            var f = new TrackFeature { Type = TrackFeature.Kind.Ring, Angle = angle, Lane = lane, High = high };
+            f.Width = f.Length = f.Radius * 2; AddChild(f); Features.Add(f);
+        }
         Feature(TrackFeature.Kind.DeepSnow, .82f, 2.8f, 6.2f, 13);
         Feature(TrackFeature.Kind.DeepSnow, 2.34f, -2.8f, 6.2f, 13);
         Feature(TrackFeature.Kind.DeepSnow, 4.8f, 2.8f, 6.2f, 13);
@@ -153,12 +164,15 @@ public partial class Race : Node3D
         Feature(TrackFeature.Kind.Snowman, 3.18f, -3, 3, 3);
         Feature(TrackFeature.Kind.Snowman, 3.32f, 3, 3, 3);
         Feature(TrackFeature.Kind.Snowman, 3.46f, -3, 3, 3);
-        // Camí alt: dos turbos al pont. Camí baix: neu fonda (i regals, vegeu Reset).
+        // Camí alt: dues anelles sobre el pont (una baixa i una alta). Camí baix: neu fonda (i regals, vegeu Reset).
         foreach (var fork in SnowTrack.Forks)
         {
             float up = SnowTrack.BranchCenter(fork.UpSide), low = SnowTrack.BranchCenter(fork.LowSide);
-            Add(TrackFeature.Kind.Boost, fork.At(.47f), up - fork.UpSide * 3.5f, 3.6f * SnowTrack.LaneScale, 6);
-            Add(TrackFeature.Kind.Boost, fork.At(.61f), up + fork.UpSide * 3.5f, 3.6f * SnowTrack.LaneScale, 6);
+            foreach (var (u, offset, high) in new[] { (.47f, -3.5f, false), (.61f, 3.5f, true) })
+            {
+                var ring = new TrackFeature { Type = TrackFeature.Kind.Ring, Angle = fork.At(u), Lane = up + fork.UpSide * offset, High = high };
+                ring.Width = ring.Length = ring.Radius * 2; AddChild(ring); Features.Add(ring);
+            }
             Add(TrackFeature.Kind.DeepSnow, fork.At(.58f), low + fork.LowSide * 4.5f, 6.5f, 11);
         }
     }
@@ -175,27 +189,32 @@ public partial class Race : Node3D
         // Finite, shared supply: no passive refill or farming one respawn point.
         for (int i = 0; i < 30; i++)
         {
-            float t = .48f + i * (Mathf.Tau - .65f) / 30;
+            float t = SnowTrack.Place(.48f + i * (Mathf.Tau - .65f) / 30);
             float lane = (i % 3 == 0 ? -5.3f : i % 3 == 1 ? 5.3f : 0) * SnowTrack.LaneScale;
-            SpawnPickup(SnowTrack.Surface(t, SnowTrack.FitLane(t, lane)), false, i % 3 == 2 ? 1 : 2);
+            // Els regals suren: uns a l'abast anant per terra i, un de cada tres, alts (només volant).
+            var surface = SnowTrack.Surface(t, SnowTrack.FitLane(t, lane));
+            SpawnPickup(LooseGift.Hover(surface, i % 3 == 0 ? LooseGift.HighHover : LooseGift.LowHover), false, i % 3 == 2 ? 1 : 2);
         }
         // El camí baix té més regals per recollir: compensa que el pont és més ràpid.
         foreach (var fork in SnowTrack.Forks)
             for (int i = 0; i < 6; i++)
             {
                 float t = fork.At(.4f + i / 2 * .1f), lane = SnowTrack.BranchCenter(fork.LowSide) + (i % 2 == 0 ? -4f : 4f) + (i / 2 == 1 ? fork.LowSide * 3 : 0);
-                SpawnPickup(SnowTrack.Surface(t, lane), false, 2);
+                SpawnPickup(LooseGift.Hover(SnowTrack.Surface(t, lane), LooseGift.LowHover), false, 2);
             }
         foreach (var jump in SnowTrack.Jumps)
             for (int i = 0; i < 3; i++)
-                SpawnPickup(SnowTrack.Surface(jump.Lip + .035f + i * .035f) + Vector3.Up * (3.1f + Mathf.Sin((i+1) * Mathf.Pi/4) * 1.1f), false, 2);
+                SpawnPickup(SnowTrack.Surface(jump.Lip + .035f + i * .035f) + Vector3.Up * (3.8f + Mathf.Sin((i+1) * Mathf.Pi/4) * 1.1f), false, 2);
         Started = Finished = Paused = false; Elapsed = 0; Hits = 0;
         Countdown = 3.5f; MessageTime = 0;
         BodyContacts = 0; _contactToastCooldown = 0;
         Sound.Reset(Player);Snow.Reset();
-        _camera.Position = Player.Position - Player.Forward * 6.4f + Vector3.Up * 2.4f;
-        _camera.LookAt(Player.Position + Player.Forward * 7 + Vector3.Up);
+        _camera.Position = Player.Position - Player.Forward * CameraBack + Vector3.Up * CameraHeight;
+        _camera.LookAt(Player.Position + Player.Forward * CameraAim + Vector3.Up * .6f);
+        _camera.Fov = 64;
     }
+    // Càmera de seguiment (m): distància darrere el trineu, alçada i punt on mira per davant.
+    public const float CameraBack = 6.6f, CameraHeight = 3.7f, CameraAim = 9f;
     public void Start() { Started = true; Paused = false; }
     public void Toast(string text, float seconds) { Message = text; MessageTime = seconds; }
     public override void _UnhandledInput(InputEvent input)
@@ -250,7 +269,7 @@ public partial class Race : Node3D
         for (int i = 0; i < lost; i++)
         {
             var spot = target.Position + SnowTrack.Tangent(target.TrackAngle) * (3.6f + i * .6f) + SnowTrack.Side(target.TrackAngle) * (i - 1) * 2.1f;
-            SpawnPickup(SnowTrack.OnRoad(spot, target.LaneSide), true, 1, target.Position + Vector3.Up);
+            SpawnPickup(LooseGift.Hover(SnowTrack.OnRoad(spot, target.LaneSide), LooseGift.DroppedHover), true, 1, target.Position + Vector3.Up);
         }
         Burst(target.Position + Vector3.Up, attacker.Paint);
         if (attacker.HumanControlled) { Hits++; NotifyDriver(attacker,$"IMPACTE! {target.DriverName.ToUpper()} PERD {lost} REGALS", 1.6f); }
@@ -333,7 +352,7 @@ public partial class Race : Node3D
         {
             float ahead = Mathf.PosMod(f.Angle - sled.TrackAngle, Mathf.Tau);
             if (ahead > .32f) continue;
-            if (f.Type == TrackFeature.Kind.Boost && best >= .24f) desired = f.Lane;
+            if (f.Type == TrackFeature.Kind.Ring && best >= .24f && (!f.High || sled.Flight > .5f)) desired = f.Lane;
             if ((f.Type == TrackFeature.Kind.DeepSnow || f.Type == TrackFeature.Kind.Snowman || f.Type == TrackFeature.Kind.Snowball) && Mathf.Abs(desired - f.CurrentLane) < f.Width * .5f + 1)
                 desired = (f.CurrentLane >= 0 ? -4.8f : 4.8f) * SnowTrack.LaneScale;
         }
@@ -382,7 +401,6 @@ public partial class Race : Node3D
     {
         float dt = (float)delta;
         if (AnyTest) RunChecks(dt);
-        Online.Tick(dt);
         if (Paused) {Sound.Tick(dt,this);return;}
         MessageTime = Mathf.Max(0, MessageTime - dt);
         if(Online.IsClient&&Online.InMatch)TickReplicaWorld(dt);
@@ -407,6 +425,11 @@ public partial class Race : Node3D
             if (b.life <= 0) { b.node.QueueFree(); _bursts.RemoveAt(i); } else _bursts[i] = b;
         }
         Snow.Tick(dt,this);Sound.Tick(dt,this);
+        if(!Online.IsClient||!Online.InMatch)UpdateRaceView(dt);
+    }
+
+    private void UpdateRaceView(float dt)
+    {
         if(_visualTest && _teamPreview)
         {
             _camera.Position=Player.Position-Player.Forward*3+SnowTrack.Side(Player.TrackAngle)*8+Vector3.Up*3.6f;
@@ -418,10 +441,11 @@ public partial class Race : Node3D
             _camera.Position = new Vector3(110,90,135)*SnowTrack.RouteScale; _camera.LookAt(new(0,8,0)); _camera.Fov = 58;
             return;
         }
-        // Càmera de curses: baixa i propera, s'allunya una mica amb la velocitat i segueix els rens quan volen.
+        // Càmera de curses estil kart: alta i picada (mira cap avall uns 16°), el trineu queda al terç de baix
+        // i es veu bé la pista que ve. S'allunya una mica amb la velocitat i segueix els rens quan volen.
         float speedK = Mathf.Clamp(Player.Speed / 28, 0, 1.3f), flightLift = Player.VisualLift;
-        var cameraTarget = Player.Position - Player.Forward * (4.6f + speedK * .8f) + Vector3.Up * (1.9f + flightLift * .9f);
-        if (Player.Airborne) cameraTarget.Y = Mathf.Lerp(SnowTrack.SurfaceAt(Player.Position).Y, Player.Position.Y, .65f) + 2.3f + flightLift * .9f;
+        var cameraTarget = Player.Position - Player.Forward * (CameraBack + speedK * .9f) + Vector3.Up * (CameraHeight + speedK * .3f + flightLift * .9f);
+        if (Player.Airborne) cameraTarget.Y = Mathf.Lerp(SnowTrack.SurfaceAt(Player.Position).Y, Player.Position.Y, .65f) + CameraHeight + .4f + flightLift * .9f;
         // Es corregeix amb força perquè a 100 km/h la càmera no quedi enrere.
         _camera.Position = _camera.Position.Lerp(cameraTarget, 1 - Mathf.Exp(-16 * dt));
         // Keep the banked road from hiding the sleigh during a long drift.
@@ -436,12 +460,12 @@ public partial class Race : Node3D
         }
         if(lift>0)_camera.Position+=Vector3.Up*Mathf.Min(lift,10);
         var lookAhead = SnowTrack.Surface(Player.TrackAngle + .11f);
-        var aim = Player.Position + Player.Forward * 14 + Vector3.Up * (1.0f + flightLift);
-        aim.Y = Mathf.Lerp(aim.Y, lookAhead.Y + 1.2f + flightLift, Player.Airborne ? .15f : .45f);
+        var aim = Player.Position + Player.Forward * CameraAim + Vector3.Up * (.6f + flightLift);
+        aim.Y = Mathf.Lerp(aim.Y, lookAhead.Y + .8f + flightLift, Player.Airborne ? .15f : .45f);
         _camera.LookAt(aim);
         RacerCameraEffects(_camera, dt, speedK);
         ShakeCamera(_camera, dt);
-        _camera.Fov = Mathf.Lerp(_camera.Fov, 74 + Mathf.Min(speedK, 1.15f) * 16 + (Player.Boost > 0 ? 8 : 0) + (Player.Airborne ? 4 : 0), dt * 4);
+        _camera.Fov = Mathf.Lerp(_camera.Fov, 64 + Mathf.Min(speedK, 1.15f) * 10 + (Player.Boost > 0 ? 7 : 0) + (Player.Airborne ? 3 : 0), dt * 4);
         AnnounceFlight();
     }
 

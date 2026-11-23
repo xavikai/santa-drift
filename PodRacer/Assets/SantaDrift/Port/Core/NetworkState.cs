@@ -1,5 +1,5 @@
 // Migrated from Scripts/NetworkState.cs; Unity bridge in Port/.
-using Godot;
+using SantaDrift.Engine;
 using System;
 using System.Linq;
 using JsonUtility = UnityEngine.JsonUtility;
@@ -20,7 +20,7 @@ namespace SantaDrift {
 [Serializable] public sealed class RacerFrame
 {
     public float[] P=Array.Empty<float>(),R=Array.Empty<float>(),Motion=Array.Empty<float>();
-    public float Speed,Angle,Lane,Progress,Finish,Stun,Boost,Charge,Shield,Cookies,Immune,Vertical,AirTime;
+    public float Speed,Angle,Lane,Progress,Finish,Stun,Boost,Charge,Shield,Cookies,Immune,Vertical,AirTime,Lift;
     public int Cargo,Delivered,Laps,Gate,Tier,Jumps,Landings,Ability;
     public bool Drift,Air,Trick,Caganer;public string Surface="";
 }
@@ -52,31 +52,51 @@ public static class Wire {
 public partial class Sleigh
 {
     private Vector3 _replicaTarget;
+    private Vector3 _replicaRotation, _replicaVelocity;
+    private float _replicaAge, _replicaTime, _replicaTurn;
     private bool _receivedReplica;
     public RacerFrame Capture()=>new() {
         P=Wire.Pack(Position),R=Wire.Pack(Rotation),Motion=Wire.Pack(_motion),Speed=Speed,Angle=TrackAngle,Lane=Lane,Progress=Progress,
         Finish=FinishTime,Stun=Stun,Boost=Boost,Charge=DriftCharge,Shield=ShieldTime,Cookies=CookieTime,Immune=Invulnerability,
         Vertical=VerticalVelocity,AirTime=_airTime,Cargo=Cargo,Delivered=DeliveredGifts,Laps=CompletedLaps,Gate=NextGate,Tier=BoostTier,
-        Jumps=JumpCount,Landings=LandingCount,Ability=(int)Ability,Drift=Drifting,Air=Airborne,Trick=AirTrick,Caganer=FoundCaganer,Surface=SurfaceName };
-    public void RestoreReplica(RacerFrame frame)
+        Jumps=JumpCount,Landings=LandingCount,Ability=(int)Ability,Drift=Drifting,Air=Airborne,Trick=AirTrick,Caganer=FoundCaganer,Surface=SurfaceName,Lift=Lift };
+    public void RestoreReplica(RacerFrame frame, float snapshotTime = 0)
     {
-        _replicaTarget=Wire.Unpack(frame.P);
-        if(!_receivedReplica||Position.DistanceTo(_replicaTarget)>12)Position=_replicaTarget;
-        _receivedReplica=true;Rotation=Wire.Unpack(frame.R);_heading=Rotation.Y;_motion=Wire.Unpack(frame.Motion);
+        var target=Wire.Unpack(frame.P);var rotation=Wire.Unpack(frame.R);
+        bool snap=!_receivedReplica||Position.DistanceTo(target)>12;
+        float interval=snapshotTime-_replicaTime;
+        _replicaVelocity=Vector3.Zero;_replicaTurn=0;
+        if(!snap&&interval>.001f&&interval<=.25f)
+        {
+            _replicaVelocity=(target-_replicaTarget)/interval;
+            _replicaTurn=Mathf.Clamp(Mathf.AngleDifference(_replicaRotation.Y,rotation.Y)/interval,-6,6);
+        }
+        _replicaTarget=target;_replicaRotation=rotation;_replicaTime=snapshotTime;_replicaAge=0;
+        if(snap){Position=target;Rotation=rotation;_heading=rotation.Y;}
+        _receivedReplica=true;_motion=Wire.Unpack(frame.Motion);
         Speed=frame.Speed;TrackAngle=frame.Angle;Lane=frame.Lane;Progress=frame.Progress;FinishTime=frame.Finish;
         Stun=frame.Stun;Boost=frame.Boost;DriftCharge=frame.Charge;ShieldTime=frame.Shield;CookieTime=frame.Cookies;
         Invulnerability=frame.Immune;VerticalVelocity=frame.Vertical;_airTime=frame.AirTime;Cargo=frame.Cargo;DeliveredGifts=frame.Delivered;
         CompletedLaps=frame.Laps;NextGate=frame.Gate;BoostTier=frame.Tier;JumpCount=frame.Jumps;LandingCount=frame.Landings;
-        Ability=(HolidayAbility)frame.Ability;Drifting=frame.Drift;Airborne=frame.Air;AirTrick=frame.Trick;FoundCaganer=frame.Caganer;SurfaceName=frame.Surface;
+        Ability=(HolidayAbility)frame.Ability;Drifting=frame.Drift;Airborne=frame.Air;AirTrick=frame.Trick;FoundCaganer=frame.Caganer;SurfaceName=frame.Surface;Lift=frame.Lift;_replicaLift=true;
         UpdateCargo();
     }
     public void TickReplica(float dt,float elapsed)
     {
         if(!_receivedReplica)return;
-        Position=Position.Lerp(_replicaTarget,1-Mathf.Exp(-22*dt));
+        _replicaAge+=Mathf.Max(0,dt);
+        // Avança entre paquets, però deixa d'extrapolar si la connexió s'atura.
+        float ahead=Mathf.Min(_replicaAge,.1f),blend=1-Mathf.Exp(-22*Mathf.Max(0,dt));
+        Position=Position.Lerp(_replicaTarget+_replicaVelocity*ahead,blend);
+        var rotation=Rotation;
+        var renderedRotation=new Vector3(Mathf.LerpAngle(rotation.X,_replicaRotation.X,blend),
+            Mathf.LerpAngle(rotation.Y,_replicaRotation.Y+_replicaTurn*ahead,blend),
+            Mathf.LerpAngle(rotation.Z,_replicaRotation.Z,blend));
+        _heading=renderedRotation.Y;
         AnimateModel(dt,elapsed);
+        Rotation=renderedRotation;
     }
-    public void ResetReplica()=>_receivedReplica=false;
+    public void ResetReplica(){_receivedReplica=false;_replicaLift=false;_replicaAge=_replicaTime=_replicaTurn=0;_replicaVelocity=Vector3.Zero;}
 }
 
 public partial class Race
@@ -93,7 +113,7 @@ public partial class Race
     {
         if(frame.Racers.Length!=Racers.Count||frame.Boxes.Length!=MysteryBoxes.Count)return;
         Elapsed=frame.Elapsed;Countdown=frame.Countdown;Started=frame.Started;Finished=frame.Finished;Hits=frame.Hits;
-        for(int i=0;i<Racers.Count;i++)Racers[i].RestoreReplica(frame.Racers[i]);
+        for(int i=0;i<Racers.Count;i++)Racers[i].RestoreReplica(frame.Racers[i],frame.Elapsed);
         var shots=frame.Shots.ToDictionary(s=>s.Id);
         for(int i=_gifts.Count-1;i>=0;i--)if(!shots.ContainsKey(_gifts[i].NetworkId)){_gifts[i].QueueFree();_gifts.RemoveAt(i);}
         foreach(var state in frame.Shots)
@@ -134,13 +154,20 @@ public partial class Race
     }
     private void TickReplicaWorld(float dt)
     {
-        foreach(var racer in Racers)racer.TickReplica(dt,Elapsed);
         foreach(var shot in _gifts)shot.TickReplica(dt);
         foreach(var pickup in Pickups)pickup.Tick(dt,this,false);
         foreach(var box in MysteryBoxes)box.Tick(dt,this,false);
         foreach(var tio in Tions)tio.Tick(dt,this,false);
         foreach(var trap in _coal)trap.Tick(dt,this,false);
         foreach(var feature in Features)feature.Animate(Elapsed);
+    }
+
+    // Moviment i càmera dels convidats al ritme de cada imatge, independent de la física.
+    public void RenderReplicas(float dt)
+    {
+        if(!Online.IsClient||!Online.InMatch||Paused)return;
+        foreach(var racer in Racers)racer.TickReplica(dt,Elapsed);
+        UpdateRaceView(dt);
     }
 }
 

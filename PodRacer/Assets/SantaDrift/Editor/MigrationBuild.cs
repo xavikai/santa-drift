@@ -5,7 +5,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using SantaDrift.UnityDemo;
-using G=Godot;
+using G=SantaDrift.Engine;
 namespace SantaDrift.UnityDemo.EditorTools {
 public static class MigrationBuild {
  const string Scene="Assets/SantaDrift/Scenes/PolarSprint.unity";
@@ -34,11 +34,11 @@ public static class MigrationBuild {
  // Interfície UI Toolkit, fonts, cel i controls tàctils.
  Check(Resources.Load<UnityEngine.UIElements.StyleSheet>("UI/SantaDrift")!=null,"UI Toolkit style sheet");Check(Resources.Load<UnityEngine.UIElements.ThemeStyleSheet>("UI/SantaDriftTheme")!=null,"UI Toolkit runtime theme");
  Check(Resources.Load<Font>("UI/Fonts/LilitaOne-Regular")!=null&&Resources.Load<Font>("UI/Fonts/AtkinsonHyperlegible-Bold")!=null,"interface fonts");Check(Resources.Load<Shader>("Sky/WinterSky")!=null,"winter sky shader");
- G.Input.Virtual.Clear();G.Input.Virtual.Add(G.Key.D);G.Input.Virtual.Add(G.Key.W);var touch=DriveInput.Keyboard();Check(touch.Steer>0&&touch.Throttle&&!touch.Drift,"touch steering and throttle");
- G.Input.Virtual.Clear();G.Input.Virtual.Add(G.Key.A);G.Input.Virtual.Add(G.Key.S);G.Input.Virtual.Add(G.Key.Space);touch=DriveInput.Keyboard();Check(touch.Steer<0&&touch.Brake&&touch.Drift,"touch brake and drift");G.Input.Virtual.Clear();G.Input.VirtualSteer=.5f;touch=DriveInput.Keyboard();Check(Mathf.Abs(touch.Steer-.5f)<.001f,"tilt steering");G.Input.Virtual.Add(G.Key.A);touch=DriveInput.Keyboard();Check(touch.Steer<0,"keys override tilt");G.Input.Virtual.Clear();G.Input.VirtualSteer=0;
+ G.Input.Virtual.Clear();G.Input.Virtual.Add(G.Key.D);G.Input.Virtual.Add(G.Key.K);var touch=DriveInput.Keyboard();Check(touch.Steer>0&&touch.Throttle&&!touch.Drift,"touch steering and throttle");
+ G.Input.Virtual.Clear();G.Input.Virtual.Add(G.Key.A);G.Input.Virtual.Add(G.Key.J);G.Input.Virtual.Add(G.Key.L);touch=DriveInput.Keyboard();Check(touch.Steer<0&&touch.Brake&&touch.Drift,"touch brake and drift");G.Input.Virtual.Clear();G.Input.Virtual.Add(G.Key.W);touch=DriveInput.Keyboard();Check(touch.Climb>0&&!touch.Throttle,"W climbs without throttle");G.Input.Virtual.Clear();G.Input.Virtual.Add(G.Key.S);touch=DriveInput.Keyboard();Check(touch.Climb<0&&!touch.Brake,"S descends without braking");G.Input.Virtual.Clear();G.Input.VirtualSteer=.5f;touch=DriveInput.Keyboard();Check(Mathf.Abs(touch.Steer-.5f)<.001f,"tilt steering");G.Input.Virtual.Add(G.Key.A);touch=DriveInput.Keyboard();Check(touch.Steer<0,"keys override tilt");G.Input.Virtual.Clear();G.Input.VirtualSteer=0;
  File.WriteAllText("work/migration-validation.txt","PASS: UI Toolkit resources; touch controls; eight racers; three full circuits; forks with high and low paths; jumps and landings; gifts; five independent abilities; coal; shield; Tio; caganer; rankings; network snapshot round trip.");UnityEngine.Object.DestroyImmediate(boot.gameObject);EditorSceneManager.OpenScene(Scene);Debug.Log("SANTA_DRIFT_MIGRATION_VALIDATED");}
  static void Check(bool ok,string label){if(!ok)throw new Exception("Migration validation failed: "+label);Debug.Log("PASS: "+label);}
  public static void PrepareAndValidate(){Prepare();Validate();}
- public static void ValidateAndBuild(){Prepare();Validate();PrototypeBuild.BuildWeb();}
+ public static void ValidateAndBuild(){Prepare();AlumnatChecks.Run();Validate();PrototypeBuild.BuildWeb();}
 }
 }

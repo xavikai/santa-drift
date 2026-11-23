@@ -306,6 +306,23 @@
 }
 
 /* ---------- Menú principal ---------- */
+.menu-actions {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-actions > .btn {
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 14px;
+}
+
+.options-screen {
+    align-items: center;
+    justify-content: center;
+}
+
 .menu-hero {
     align-items: center;
     margin-top: 4px;
@@ -1060,4 +1077,55 @@
 .garage-start-top {
     margin-left: 10px;
     min-width: 210px;
+}
+
+/* Barra d'alçada del vol (controls tàctils) */
+.alt-slider {
+    position: absolute;
+    display: none;
+    border-radius: 38px;
+    background-color: rgba(16, 36, 52, 0.45);
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.35);
+    overflow: hidden;
+}
+.alt-slider--off {
+    opacity: 0.45;
+}
+.alt-fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(139, 233, 237, 0.28);
+}
+.alt-label {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    -unity-text-align: middle-center;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: rgba(239, 246, 255, 0.75);
+}
+.alt-thumb {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    height: 44px;
+    border-radius: 22px;
+    background-color: rgba(255, 215, 130, 0.9);
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.8);
+    align-items: center;
+    justify-content: center;
+}
+.alt-thumb.tbtn--down {
+    background-color: rgba(92, 214, 128, 0.95);
+    border-color: #b8ffcb;
+}
+.alt-thumb .icon {
+    width: 22px;
+    height: 22px;
 }

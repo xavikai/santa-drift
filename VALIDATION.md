@@ -1,22 +1,25 @@
-# Validació de la migració Unity — 24/10/2026
+# Santa Drift Racer v0.2.0 · 23/11/2026
 
-- Unity 6000.4.9f1 / URP 17.4: compilació WebGL correcta.
-- `MigrationBuild.Validate`: vuit corredors; tres curses completes de tres voltes; salts i aterratges de tots els corredors; classificació per temps menys regals; càrrega inicial, cost del tret i tres regals caiguts; cinc habilitats independents, carbó i escut; tions i caganer; serialització de vuit corredors i quinze caixes. PASS.
-- `node online/protocol.test.mjs`: límit de places, preparació i càrrega de tots, circuit aleatori, identitats, límits d'entrada, snapshots només de l'amfitrió i desconnexions. PASS.
-- `node online/live-check.mjs`: vuit clients WebSocket reals a Cloudflare, novè rebutjat, inici compartit, snapshots als set convidats i tancament. PASS. Aquesta prova no executa vuit jocs Unity.
-- Dos jocs Unity oberts al navegador des del domini públic de Netlify: sala compartida, preparació, circuit aleatori Poble de Nadal, compte enrere i sincronització. El convidat rep centenars de snapshots, accelera fins a 27,5 m/s, recull regals i dispara gastant-ne un. Sense errors de consola. En tancar el convidat, l'amfitrió continua amb una persona i vuit corredors.
-- Garatge al navegador: selecció de personatge i canvi de rens a huskies; canvi de circuit. Correcció de l'orientació del rètol i dels símbols dels botons.
-- `dotnet build --no-restore`: projecte Godot correcte, zero errors; advertiment preexistent CS0108 de `CoalTrap.Owner`.
-- Empaquetat gzip amb comprovació de descompressió byte a byte. Els fitxers publicats es comproven contra l'exportació local, inclosos tipus MIME i Content-Encoding.
+- Unity 6000.6.8f1: tres curses completes amb vuit corredors, salts i aterratges, habilitats i controls tàctils. La validació dels recursos de l'alumnat ha acabat amb zero errors i zero avisos.
+- Prova del control remot d'alçada: el trineu puja amb la barra al màxim i torna a terra amb la barra al mínim. La prova d'agrupació conserva la geometria, els materials i les articulacions.
+- El protocol de sales passa les proves locals. El WebGL s'ha compilat i empaquetat amb verificació de gzip, i s'ha comprovat en un navegador que mostra el menú i inicia una cursa amb vuit corredors.
 
-Correcció posterior dels controls: comprovació de gir esquerra/dreta respecte del vector dret de la càmera Unity, tant amb conducció normal com amb derrapatge i amb les entrades remotes que usa l'online. El teclat i els convidats comparteixen el mateix mapatge. El garatge disposa d'una càmera de presentació independent del circuit, amb vista giratòria de personatge, trineu i animals a la dreta dels controls.
+# Agrupació de peces dels corredors i slider d'alçada — 10/11/2026
 
-Limitacions: validació multijugador de joc amb dues instàncies al mateix ordinador, encara pendent una sessió llarga amb persones en xarxes diferents. La simulació depèn de l'amfitrió; no hi ha migració d'amfitrió ni reconnexió. El navegador pot suspendre una pestanya oculta. No s'ha fet una prova de càrrega sostinguda ni una auditoria contra trampes.
+- `RacerPerformanceChecks`: els vuit corredors passen de 1.017 a 392 MeshRenderers actius (61,5% menys). Es comparen triangles per material i límits calculats amb els vèrtexs transformats abans/després; les articulacions dels animals continuen funcionant. Aquesta xifra no és una mesura d'FPS ni de crides de dibuix visibles.
+- Les peces rígides es combinen per material i articulació. No es redueixen triangles, resolució ni materials. Els models articulats de l'alumnat es conserven. Verificats els canvis repetits de càrrega i que destruir una còpia del garatge no destrueix les malles originals.
+- Evitades actualitzacions repetides del text dels noms i del color de les espurnes quan no han canviat.
+- Corregit el servidor de sales: ara reenvia `climb`, `manual` i `level`. El slider dels convidats abans perdia aquests valors. Proves de protocol: nivells 0 i 1, valors fora de rang, valors invàlids i clients antics.
+- Publicat el Worker `e0047944-b1ba-452a-a6e0-b043f9273bc7`. `node online/live-check.mjs` passa amb vuit connexions reals i comprova també els tres camps d'alçada rebuts per l'amfitrió.
+- Partida de dos Unity WebGL al servidor públic, sala temporal `CA2A5E`, circuit Bosc dels Rens. Convidat amb controls mòbils simulats: gas, arrossegar el slider amunt i avall. Observada la pujada del trineu i la tornada a terra. Evidències `.local/online-slider-up.png`, `.local/online-slider-down.png` i `.local/online-slider-test.json`. Sala tancada en acabar; pendent prova en telèfon físic.
+- Unity: validacions de corredors/alçada, interpolació online i música correctes; exportació WebGL correcta.
 
-# Interfície UI Toolkit i mòbil — 24/10/2026
+# Prova online de dos clients reals — 10/11/2026
 
-- La interfície IMGUI (`OnGUI`) s'ha substituït per UI Toolkit: menú, sala online, garatge amb vista 3D giratòria, HUD, pausa, opcions online i resultats.
-- Recuperat de la versió Godot: cel de capvespre, més neu, minimapa amb acceleradors, salts, caixes, tions, carbó i pessebre, comptador del caganer, icones d'habilitat, taula de resultats per columnes, missatges i compte enrere, i tria de circuit al menú.
-- `MigrationBuild.Validate`: totes les comprovacions anteriors, més full d'estils, tema, fonts, cel i entrada tàctil (gir, accelerador automàtic, fre i derrapatge). PASS. Compilació WebGL correcta.
-- Proves al navegador amb Chromium (emulació de mòbil 844×390 en horitzontal amb tacte real i d'ordinador 1280×720): menú, garatge, cursa amb tacte multitoc (gir + derrapatge simultanis, impuls, tret de regal), pausa i sala online. Dos mòbils en una mateixa sala amb el protocol de sales real executat localment: creació, entrada amb codi pel teclat del mòbil, preparats, inici, snapshots al convidat i controls tàctils del convidat.
-- Pendent: prova en telèfons reals (iOS Safari i Android Chrome) i amb persones en xarxes diferents.
+- Versió pública `https://santa-drift-racer.pages.dev/`, amb dos jocs Unity WebGL independents al navegador i servidor real de sales Cloudflare. Sala temporal `C716F7`, circuit Poble de Nadal; dos humans i sis rivals de màquina.
+- Creació, entrada, preparats i inici compartit correctes. Acceleració i girs esquerra/dreta provats en amfitrió i convidat. El convidat ha activat derrapatge de nivell 1 i impuls en deixar-lo anar.
+- Sessió d'uns 129 segons de cursa; 2.104 snapshots rebuts pel convidat, sense desconnexions. Mostra puntual: 64 snapshots en 4,325 segons (14,8/s; això mesura recepció de xarxa, no FPS de renderitzat).
+- Captures successives durant girs del convidat: no s'han reproduït salts bruscos de rotació en les seqüències observades. No s'ha mesurat quantitativament el temps de cada imatge ni el retard d'entrada a pantalla; les captures no constitueixen un benchmark de fluïdesa.
+- Sense errors de WebSocket observats als registres recollits. Hi ha avisos d'arrencada del navegador sobre shaders de diagnòstic, metadades d'àudio encara no carregades i sincronització de dades persistents.
+- Evidència local: `.local/online-two-player-test.json`, `.local/online-two-player-host.png` i `.local/online-two-player-guest.png`. Sala tancada en acabar.
+- Límit: dues instàncies al mateix ordinador a través del servidor públic. Pendent reproduir la prova entre mòbils i connexions diferents, amb latència i càrrega reals dels jugadors.
