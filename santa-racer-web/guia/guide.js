@@ -325,10 +325,12 @@ function setupMission() {
   title.textContent = mission.title;
   get('mission-goal').textContent = mission.goal;
   document.title = `Carta ${cardNumber} · ${mission.title} · Santa Drift Racer`;
-  get('models-title').textContent = assignedModel.group === 'Animals' ? 'El teu animal' : 'El teu personatge';
+  const isAnimal = assignedModel.group === 'Animals';
+  get('models-title').textContent = isAnimal ? 'El teu animal' : 'El teu personatge';
   get('mission-model').textContent = mission.model;
   get('ui-title').textContent = 'Les teves peces de la UI';
-  get('character-step').hidden = get('mission-delivery-txt').hidden = assignedModel.group === 'Animals';
+  get('mission-model-folder').textContent = `Assets/ALUMNAT/Models/${isAnimal ? 'Animals' : 'Personatges'}`;
+  get('character-step').hidden = get('mission-delivery-txt').hidden = isAnimal;
   setupModels([assignedModel], mission.model);
   setupInterface(uiRows, true);
   document.documentElement.classList.add('mission-ready');

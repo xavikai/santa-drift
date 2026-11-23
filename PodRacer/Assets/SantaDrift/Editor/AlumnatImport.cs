@@ -110,7 +110,7 @@ public sealed class AlumnatImport : AssetPostprocessor
         catalog.uiStyle = AssetDatabase.LoadAssetAtPath<StyleSheet>(UiFolder + "/SantaDrift.uss");
         catalog.titleFont = Files(UiFolder, ".ttf", ".otf")
             .Where(p => Path.GetFileNameWithoutExtension(p) != "font-text")
-            .OrderBy(p => Path.GetFileNameWithoutExtension(p) == "font-titols")
+            .OrderByDescending(p => Path.GetFileNameWithoutExtension(p) == "font-titols")
             .Select(AssetDatabase.LoadAssetAtPath<Font>).FirstOrDefault(f => f);
         catalog.bodyFont = Files(UiFolder, ".ttf", ".otf")
             .Where(p => Path.GetFileNameWithoutExtension(p) == "font-text")
@@ -145,7 +145,6 @@ public sealed class AlumnatImport : AssetPostprocessor
             var image = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
             if (image) catalog.images.Add(new AlumnatCatalog.ImageEntry { key = Path.GetFileNameWithoutExtension(path).ToLowerInvariant(), file = path, image = image });
         }
-        catalog.font = Files(UiFolder, ".ttf", ".otf").Select(AssetDatabase.LoadAssetAtPath<Font>).FirstOrDefault(f => f);
         catalog.uiLayout = AssetDatabase.LoadAssetAtPath<TextAsset>($"{UiFolder}/{UiLayout.FileName}");
         foreach (var path in Files(CircuitsFolder, ".json"))
         {

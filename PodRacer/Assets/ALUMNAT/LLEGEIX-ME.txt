@@ -4,8 +4,14 @@ Obre el projecte PodRacer amb Unity 6000.6.10f1. Treballa dins d'Assets/ALUMNAT.
 Unity actualitza el catàleg quan importes, canvies o esborres un fitxer.
 Després de fer un canvi, surt de Play i torna-hi a entrar.
 
+Models · 8 personatges i 3 animals
+  Obre el QR de la teva carta per veure el model i els PNG assignats.
+  Desa el GLB amb el patró curs-cognom-nom-peça.glb a Models/Personatges o Models/Animals.
+  Mantén el sufix de la referència, l'esquelet i les mides. Fes servir la paleta oficial.
+  Per a un personatge, desa-hi també el TXT amb el mateix nom base que el GLB i el nom del garatge en una línia.
+
 UI · Interfície
-  Substitueix els PNG mantenint el nom del fitxer i les dimensions de partida.
+  A UI, substitueix els PNG assignats mantenint el nom i les dimensions de partida.
   Pots editar SantaDrift.uss per adaptar els colors, mides, marges i distribució.
   El mateix full d'estil conté els colors del minimapa i la barra de derrapatge.
   Substitueix font-titols.ttf i font-text.ttf per canviar les dues tipografies.

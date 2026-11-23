@@ -2,7 +2,7 @@
 
 Prepareu **vuit personatges i tres animals**, redissenyeu peces de la **interfície** i proveu el resultat a Unity. Repartiu les onze places entre els onze alumnes. Podeu inventar l'aspecte i el nom dels personatges.
 
-Traieu una [carta de missió](https://santa-drift-racer.pages.dev/guia/missions.html) per alumne. Cada carta assigna la plaça 3D, els PNG de la interfície i la prova que haureu de fer dins del joc. A la mateixa pàgina hi ha el pla de les sis sessions.
+Traieu una [carta de missió](https://santa-drift-racer.pages.dev/guia/missions.html) per alumne. El QR obre la plaça 3D, els PNG de la interfície i la prova assignada. A la pàgina de les cartes hi ha el pla de les sis sessions.
 
 ## Què hi ha al paquet
 
@@ -40,7 +40,7 @@ Per provar un trineu propi, exporta la carrosseria, els patins i els ornaments e
 
 Obre el projecte `PodRacer` amb Unity **6000.6.10f1**.
 
-1. Desa els GLB i TXT a `Assets/ALUMNAT/Models` i els PNG a `Assets/ALUMNAT/UI`.
+1. Desa el GLB a `Assets/ALUMNAT/Models/Personatges` o `Assets/ALUMNAT/Models/Animals`, al costat del model de partida. Si fas un personatge, desa el TXT al costat del GLB. Substitueix els PNG assignats a `Assets/ALUMNAT/UI`, amb el mateix nom i les mateixes dimensions.
 2. Executa **Santa Drift › Alumnat › Comprova els assets**. Revisa els avisos i corregeix els errors. Busca els personatges i els animals al garatge.
 3. Obre **Santa Drift › Alumnat › Proves de la interfície** i prem **Play**. Tria la pantalla i mira-la a la pestanya **Game**. Pots activar els controls tàctils. Quan canviïs un PNG, surt de Play i torna-hi a entrar.
 4. Per canviar la posició dels botons, activa **Redistribueix els botons** i arrossega'ls a **Game**. Desactiva l'edició per provar-los i prem **Desa la distribució**. Pots ajustar escriptori i mòbil per separat.

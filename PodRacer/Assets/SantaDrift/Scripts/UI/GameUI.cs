@@ -123,7 +123,6 @@ namespace SantaDrift.UnityDemo
             BuildModals();
             // Peces de la interfície dissenyades per l'alumnat (Assets/ALUMNAT/UI).
             UiSkin.Apply(root, countdownLabel);
-            var catalog = Game.Alumnat.Models.Catalog;
             layout = new UiLayout(root, catalog ? catalog.uiLayout : null);
             layout.Register("menu", menu);
             layout.Register("options", options);

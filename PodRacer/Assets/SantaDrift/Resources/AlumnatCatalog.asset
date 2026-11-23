@@ -29,6 +29,11 @@ MonoBehaviour:
     displayName: 
     model: {fileID: -7482303032103807994, guid: f2bc69a4723814fc9af061ceff838f76, type: 3}
     useRaceColors: 0
+  - key: conductor-08
+    file: Assets/ALUMNAT/Models/Personatges/conductor-08.glb
+    displayName:
+    model: {fileID: 844899315482466166, guid: 02ef8c4d04774053ad45e502782c8d0f, type: 3}
+    useRaceColors: 0
   - key: conductor-caganer
     file: Assets/ALUMNAT/Models/Personatges/conductor-caganer.glb
     displayName: 
@@ -638,3 +643,4 @@ MonoBehaviour:
   uiStyle: {fileID: 7433441132597879392, guid: fdc793754b1a2425c98075b49da40bde, type: 3}
   titleFont: {fileID: 12800000, guid: d4c43132cdfa2441eb6eb2864056912e, type: 3}
   bodyFont: {fileID: 12800000, guid: 52661dbc8c16e45d79f757b839fda798, type: 3}
+  uiLayout: {fileID: 0}
