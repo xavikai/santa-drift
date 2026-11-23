@@ -51,11 +51,10 @@ namespace SantaDrift.UnityDemo
         Texture previewTexture;
 
         // HUD
-        Label circuitLabel, cargoValue, cargoSub, lapValue, timeValue, caganerText, caganerSub, placeValue, placeTotal, placeState;
-        Label speedValue, driftText, surfaceLabel, abilityKicker, abilityName, abilityEffects, hintLabel, toastLabel, countdownLabel, countdownSub, mapTitle;
-        VisualElement toast, countdown, flightFill;
-        Label flightLabel;
-        UiIcon caganerIcon, abilityIcon, giftIcon;
+        Label circuitLabel, cargoValue, lapValue, timeValue, placeValue, placeTotal, placeState;
+        Label speedValue, driftText, countdownLabel, mapTitle;
+        VisualElement countdown, flightFill;
+        UiIcon abilityIcon, giftIcon;
         MiniMap minimap;
         DriftBar driftBar;
 
@@ -76,7 +75,7 @@ namespace SantaDrift.UnityDemo
         // Barra d'alçada: on deixes el mànec és l'alçada a què vola el trineu (es queda on la deixes).
         VisualElement altSlider, altFill, altThumb;
         float altitudeLevel; const float AltThumb = 44;
-        Label giftCount, driftLabel, driftSub;
+        Label giftCount, driftLabel;
         UiIcon touchAbility, touchGift;
         VisualElement abilityTouch, tiltMeter, tiltKnob;
 
@@ -210,7 +209,7 @@ namespace SantaDrift.UnityDemo
             var hero = Box(menu, "menu-hero");
             Txt(hero, "EDICIÓ RACER · ELS RENS VOLEN", "kicker center");
             Title(hero, "SANTA DRIFT", "title title--hero center");
-            Txt(hero, "Agafa velocitat i puja amb W: els rens s'enlairen. Derrapatges, regals i tot el Nadal català.", "lead center");
+            Txt(hero, "Derrapatges, regals i trineus voladors. Arriba a meta amb el millor temps ajustat.", "lead center");
             var actions = Box(menu, "menu-actions");
             OptionRow(actions, "CIRCUIT LOCAL", () => ChangeLocalCircuit(-1), () => ChangeLocalCircuit(1), out localCircuitValue)
                 .AddToClassList("local-circuit");
@@ -224,7 +223,7 @@ namespace SantaDrift.UnityDemo
         void BuildOptions()
         {
             options = Box(root, "screen options-screen");
-            var panel = Box(options, "modal");
+            var panel = Box(options, "modal options-panel");
             Title(panel, "OPCIONS", "title title--small");
             var footer = Box(panel, "menu-footer");
             AddSoundChips(footer);
@@ -237,7 +236,61 @@ namespace SantaDrift.UnityDemo
                 var tip = Txt(panel, "A l'iPhone, per jugar a pantalla completa: Comparteix › Afegeix a la pantalla d'inici.", "small muted center touch-only");
                 tip.style.marginTop = 8;
             }
+            BuildRaceGuide(panel);
             Btn(panel, "TORNA AL MENÚ", () => optionsOpen = false, "btn btn--ghost");
+        }
+
+        void BuildRaceGuide(VisualElement panel)
+        {
+            var tabs = Box(panel, "options-tabs");
+            var scroll = Add(panel, new ScrollView(ScrollViewMode.Vertical)
+            {
+                horizontalScrollerVisibility = ScrollerVisibility.Hidden
+            }, "options-guide");
+            scroll.pickingMode = PickingMode.Position;
+            var controls = Box(scroll.contentContainer, "options-guide-page");
+            var scoring = Box(scroll.contentContainer, "options-guide-page");
+            bool showScoring = false;
+            Chip(tabs, "guia-controls", () => "CONTROLS", () => !showScoring, () => SelectPage(false));
+            Chip(tabs, "guia-puntuacio", () => "PUNTUACIÓ", () => showScoring, () => SelectPage(true));
+
+            GuideSection(controls, "Teclat",
+                "A / D o ← / → · Gira",
+                "Espai o K · Accelera     Q o J · Frena",
+                "W o ↑ · Puja     S o ↓ · Baixa",
+                "Maj o L · Derrapa o fes un truc en un salt",
+                "E · Llança un regal     F · Activa l’habilitat",
+                "R · Recol·loca el trineu     Esc · Obre la pausa",
+                "M · Silencia     N · Canvia la música     + / − · Volum");
+            GuideSection(controls, "Mòbil",
+                "Inclina el mòbil o prem les fletxes per girar. Fes servir GAS i FRENA per ajustar la velocitat.",
+                "Arrossega ALÇADA per pujar o baixar. La reserva permet uns 6 s de vol i es recarrega en 5 s a terra.",
+                "Amb DERRAPA pots carregar l’impuls si gires. Durant un salt, el mateix botó fa un truc.");
+
+            Txt(scoring, "Cada regal que lliures a meta resta 1 segon al teu temps. Guanya el temps ajustat més baix.", "rules-summary");
+            GuideSection(scoring, "Regals",
+                "Comences amb 20 regals. Recollir un paquet de la pista afegeix 1 o 2 regals. Cada paquet caigut n’afegeix 1.",
+                "El tió deixa 3 regals a la pista. El caganer en dona 2, un cop per cursa.",
+                "Llançar un regal en gasta 1. Si encertes un rival, perd fins a 3 regals, que es poden recollir.");
+            GuideSection(scoring, "Caixes sorpresa",
+                "El Regal dels Reis hi afegeix 3 regals. El carbó en fa perdre 1 al rival que el trepitja.",
+                "La bola de neu atura un rival sense fer-li perdre regals. L’escut bloqueja un impacte durant 6 s.",
+                "Les galetes donen turbo durant 2,5 s. Les anelles de vent donen impuls.");
+            SelectPage(false);
+
+            void SelectPage(bool showScores)
+            {
+                showScoring = showScores;
+                Show(controls, !showScoring);
+                Show(scoring, showScoring);
+                scroll.scrollOffset = Vector2.zero;
+            }
+        }
+
+        static void GuideSection(VisualElement page, string heading, params string[] lines)
+        {
+            Txt(page, heading, "options-guide-title");
+            foreach (string line in lines) Txt(page, line, "options-guide-line");
         }
 
         void AddControlChips(VisualElement parent, bool racing)
@@ -425,10 +478,7 @@ namespace SantaDrift.UnityDemo
 
             var cargo = Box(top, "hud-card");
             Txt(cargo, "REGALS A BORD", "hud-k");
-            var cargoRow = Box(cargo, "row");
-            cargoValue = Title(cargoRow, "20", "hud-v gold");
-            cargoSub = Txt(cargoRow, "", "small ice");
-            cargoSub.style.marginLeft = 10;
+            cargoValue = Title(cargo, "20", "hud-v gold");
 
             var lap = Box(top, "hud-card");
             var lapRow = Box(lap, "row");
@@ -440,18 +490,6 @@ namespace SantaDrift.UnityDemo
             Txt(timeCol, "TEMPS", "hud-k");
             timeValue = Title(timeCol, "00:00.00", "hud-v");
             timeValue.style.minWidth = 118;
-
-            var caganer = Box(top, "hud-card");
-            var caganerRow = Box(caganer, "row");
-            caganerIcon = new UiIcon(UiIcon.Kind.Caganer);
-            caganerRow.Add(caganerIcon);
-            caganerIcon.style.marginRight = 10;
-            var caganerCol = Box(caganerRow, "col");
-            Txt(caganerCol, "PESSEBRE", "hud-k");
-            caganerText = Txt(caganerCol, "", "");
-            caganerText.style.fontSize = 16;
-            caganerSub = Txt(caganerCol, "", "small muted desktop-only");
-            caganerSub.style.fontSize = 12;
 
             Box(top, "spacer");
             var place = Box(top, "hud-card");
@@ -480,37 +518,26 @@ namespace SantaDrift.UnityDemo
             speedValue = Title(speedRow, "0", "speed");
             var kmh = Txt(speedRow, "km/h", "muted");
             kmh.style.marginLeft = 8; kmh.style.marginBottom = 8;
-            driftText = Txt(speedCard, "", "small");
+            driftText = Txt(speedCard, "DERRAPATGE", "small");
             driftText.style.fontSize = 12;
             driftBar = new DriftBar();
             speedCard.Add(driftBar);
-            flightLabel = Txt(speedCard, "RESISTÈNCIA DE VOL", "hud-k flight-label");
+            Txt(speedCard, "RESISTÈNCIA DE VOL", "hud-k flight-label");
             flightFill = Box(Box(speedCard, "flight-bar"), "flight-fill");
 
             var ability = Box(bottom, "hud-card ability-card");
             abilityIcon = new UiIcon(UiIcon.Kind.Ability);
             ability.Add(abilityIcon);
-            var abilityCol = Box(ability, "col");
-            abilityKicker = Txt(abilityCol, "", "hud-k ice");
-            abilityName = Title(abilityCol, "", "");
-            abilityName.style.fontSize = 22;
-            abilityEffects = Txt(abilityCol, "", "small muted");
-            abilityEffects.style.fontSize = 12;
+            Txt(ability, "HABILITAT", "hud-k ice");
             Box(ability, "ability-divider");
             var giftCol = Box(ability, "col");
             giftCol.style.alignItems = Align.Center;
             giftIcon = new UiIcon(UiIcon.Kind.Gift);
             giftIcon.style.width = 34; giftIcon.style.height = 34;
             giftCol.Add(giftIcon);
-            Txt(giftCol, "E · DISPARA", "hud-k");
-
-            surfaceLabel = Txt(hud, "", "surface");
-            hintLabel = Txt(hud, "", "hint desktop-only");
-            toast = Box(hud, "toast");
-            toastLabel = Txt(toast, "", "");
+            Txt(giftCol, "REGAL", "hud-k");
             countdown = Box(hud, "countdown");
             countdownLabel = Title(countdown, "3", "countdown-number");
-            countdownSub = Txt(countdown, "PREPARA ELS REGALS", "lead");
         }
 
         void BuildModals()
@@ -631,7 +658,6 @@ namespace SantaDrift.UnityDemo
             driftButton = TouchControl("drift", Key.L, null);
             driftButton.Element.AddToClassList("tbtn--drift");
             driftLabel = Txt(driftButton.Element, "DERRAPA", "tbtn-label");
-            driftSub = Txt(driftButton.Element, "mantén + gira", "tbtn-sub");
 
             brakeButton = TouchControl("brake", null, null);
             brakeButton.Element.AddToClassList("tbtn--brake");
@@ -708,6 +734,11 @@ namespace SantaDrift.UnityDemo
 
 #if UNITY_EDITOR
         public UiLayout PreviewLayout => layout;
+        (float energy, bool exhausted)? previewFlight;
+        public void PreviewFlight(float? energy, bool exhausted = false)
+        {
+            previewFlight = energy.HasValue ? (energy.Value, exhausted) : null;
+        }
 
         public void PreviewInputMode(bool touch)
         {
@@ -902,53 +933,26 @@ namespace SantaDrift.UnityDemo
             var r = R; var p = r.Player;
             Set(circuitLabel, $"{Game.SnowTrack.CircuitName.ToUpperInvariant()} · {(r.Online.Active ? "ONLINE" : "LOCAL")}");
             Set(cargoValue, p.Cargo.ToString());
-            Set(cargoSub, $"−{p.Cargo} s a meta");
             Set(lapValue, $"{Mathf.Min(p.CompletedLaps + 1, Game.Race.Laps)} / {Game.Race.Laps}");
             Set(timeValue, Clock(r.Elapsed));
-            caganerIcon.Set(p.FoundCaganer);
-            Set(caganerText, p.FoundCaganer ? $"CAGANER TROBAT! +{Game.Race.CaganerReward}" : "ON ÉS EL CAGANER?");
-            Tint(caganerText, p.FoundCaganer ? UiColors.Gold : UiColors.White);
-            Set(caganerSub, p.FoundCaganer ? "Un cop per cursa" : "Busca'l a la vora, prop del pessebre");
             Set(placeValue, r.Place.ToString());
             Set(placeTotal, $"/ {r.Racers.Count}");
             Set(placeState, r.PlayerFinished ? "RESULTAT" : "EN PISTA");
 
             Set(speedValue, Mathf.RoundToInt(p.Speed * 3.6f).ToString());
             int tier = p.DriftTier;
-            string action = TouchMode ? "DERRAPA" : "SHIFT";
             bool tilting = TouchMode && tiltControls && !tiltFailed;
-            string drift = p.Boost > 0 ? $"IMPULS {Math.Max(1, p.BoostTier)}!" : p.Drifting ? tier > 0 ? $"NIVELL {tier} · DEIXA ANAR {action}" : "CARREGANT DERRAPATGE" : tilting ? "MANTÉN DERRAPA I INCLINA" : TouchMode ? "MANTÉN DERRAPA I GIRA" : "SHIFT + GIR · DERRAPA";
-            Set(driftText, drift);
             Tint(driftText, p.Drifting || p.Boost > 0 ? UiColors.Of(Game.Sleigh.TierColor(tier > 0 ? tier : Math.Max(1, p.BoostTier))) : UiColors.Muted);
             driftBar.Set(p.DriftCharge);
-            Set(flightLabel, p.FlightExhausted
-                ? p.Lift > 0 ? "VOL ESGOTAT · BAIXANT" : "VOL ESGOTAT · CARREGANT"
-                : "RESISTÈNCIA DE VOL");
-            flightFill.style.width = Length.Percent(p.FlightEnergy * 100);
-            flightFill.EnableInClassList("flight-fill--exhausted", p.FlightExhausted);
-
-            string surface = p.Airborne ? p.AirTrick ? "TRUC! · PREPARA L'ATERRATGE" : $"EN L'AIRE · {action} PER FER UN TRUC" : p.SurfaceName.Length > 0 ? p.SurfaceName
-                : p.FlightReady > .5f && !p.FlightExhausted ? p.Lift > .4f ? (TouchMode ? $"VOLANT A {p.Lift:0.0} m" : $"VOLANT A {p.Lift:0.0} m · W PUJA · S BAIXA") : TouchMode ? "PUJA LA BARRA D'ALÇADA PER ENLAIRAR-TE" : "PREM W PER ENLAIRAR-TE" : "";
-            Set(surfaceLabel, surface);
-            Show(surfaceLabel, surface.Length > 0 && !r.PlayerFinished);
+            UpdateFlightHud(p);
 
             bool none = p.Ability == Game.HolidayAbility.None;
             abilityIcon.Set(p.Ability);
-            Set(abilityKicker, none ? "CAIXA SORPRESA" : "F · ACTIVA");
-            Set(abilityName, Game.Sleigh.AbilityName(p.Ability));
-            Tint(abilityName, none ? UiColors.Muted : UiColors.Gold);
-            string effects = string.Join(" · ", new[] { p.ShieldTime > 0 ? $"Escut {p.ShieldTime:0.0} s" : "", p.CookieTime > 0 ? $"Galetes {p.CookieTime:0.0} s" : "" }.Where(s => s.Length > 0));
-            Set(abilityEffects, effects.Length > 0 ? effects : none ? "Recull una caixa lila" : "Prem F per fer-la servir");
             giftIcon.Set(p.Cargo > 0);
 
             Set(mapTitle, Game.SnowTrack.CircuitName.ToUpperInvariant());
             minimap.Race = r;
             minimap.Tick(Time.unscaledDeltaTime);
-            Set(hintLabel, $"A/D gira · W/S puja i baixa · ESPAI o K gas · Q o J frena · SHIFT o L derrapa/truc · E regal · F habilitat · R recupera · ESC pausa · M so {(r.Sound.Muted ? "no" : $"{Mathf.RoundToInt(r.Sound.Volume * 100)}%")} · N música");
-
-            bool toastOn = r.MessageTime > 0 && r.Started && !r.Finished;
-            Show(toast, toastOn);
-            if (toastOn) Set(toastLabel, r.Message);
             bool countOn = r.Started && r.Countdown > -.7f && !r.PlayerFinished && !r.Paused;
             Show(countdown, countOn);
             if (countOn) Set(countdownLabel, r.Countdown <= 0 ? "SOM-HI!" : Mathf.CeilToInt(r.Countdown).ToString());
@@ -960,7 +964,6 @@ namespace SantaDrift.UnityDemo
                 touchAbility.Set(p.Ability);
                 abilityTouch.EnableInClassList("tbtn--off", none);
                 Set(driftLabel, p.Airborne ? "TRUC" : "DERRAPA");
-                Set(driftSub, p.Airborne ? "a l'aire" : p.Drifting && tier > 0 ? $"nivell {tier}" : tilting ? "mantén + inclina" : "mantén + gira");
                 if (tilting)
                 {
                     steerShown = Mathf.Lerp(steerShown, SantaDrift.Engine.Input.VirtualSteer, 1 - Mathf.Exp(-14 * Time.unscaledDeltaTime));
@@ -971,6 +974,18 @@ namespace SantaDrift.UnityDemo
                 if (ring.HasValue) { style.borderTopColor = ring.Value; style.borderBottomColor = ring.Value; style.borderLeftColor = ring.Value; style.borderRightColor = ring.Value; }
                 else { style.borderTopColor = StyleKeyword.Null; style.borderBottomColor = StyleKeyword.Null; style.borderLeftColor = StyleKeyword.Null; style.borderRightColor = StyleKeyword.Null; }
             }
+        }
+
+        void UpdateFlightHud(Game.Sleigh player)
+        {
+            float energy = player.FlightEnergy;
+            bool exhausted = player.FlightExhausted;
+#if UNITY_EDITOR
+            if (previewFlight is { } sample)
+                (energy, exhausted) = sample;
+#endif
+            flightFill.style.width = Length.Percent(energy * 100);
+            flightFill.EnableInClassList("flight-fill--exhausted", exhausted);
         }
 
         void UpdateResults()

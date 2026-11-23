@@ -10,6 +10,8 @@ Versió de Santa Drift amb la sensació de velocitat dels jocs de curses de naus
 
 Amb teclat, accelera amb **Espai** o **K**, gira amb **A/D** o **←/→**, frena amb **Q** o **J** i derrapa amb **Maj** o **L**.
 
+Dins del joc, obre **Opcions › Controls** per consultar totes les tecles i **Opcions › Puntuació** per veure com els regals i les habilitats afecten el resultat.
+
 Els paràmetres del vol són a `Assets/SantaDrift/Port/Core/Sleigh.cs` i els de la càmera a `Race.cs` i `Port/RuntimeSupport.cs` (`RacerCameraEffects`).
 
 ## Música
@@ -49,6 +51,8 @@ Exporta el trineu complet, amb la carrosseria, els patins i els ornaments, en un
 Per triar el nom d'un personatge, desa un `.txt` amb el mateix nom base que el seu `.glb` a `Assets/ALUMNAT/Models/Personatges`. Escriu el nom en una sola línia, fins a 32 caràcters. El sufix del GLB determina quin lloc ocupa el model al garatge. La [guia de l'alumnat](https://santa-drift-racer.pages.dev/guia/) pot generar el TXT.
 
 Per provar la interfície, executa **Santa Drift › Alumnat › Proves de la interfície**. Unity obre l'escena `ProvesUI`. Prem **Play**, selecciona una pantalla a la finestra de proves i comprova el resultat a **Game**. Si modifiques un PNG, surt de Play i torna-hi a entrar.
+
+A **Cursa · HUD**, usa el selector **Resistència de vol** per revisar els estats **Plena**, **Mitja**, **Esgotada** i **Recarregant**. Els PNG de la barra són `resistencia-vol-fons.png`, `resistencia-vol-carrega.png` i `resistencia-vol-carrega-recarregant.png`, tots de 448 × 12 px. Tria **En joc** per tornar als valors de la cursa.
 
 Activa **Redistribueix els botons** i arrossega'ls directament a **Game**. Desactiva l'edició per comprovar que continuen funcionant al lloc nou. Amb **Mostra els controls tàctils** pots editar la distribució mòbil per separat. **Desa la distribució** crea `Assets/ALUMNAT/UI/distribucio-ui.json`, que el joc aplica quan torna a carregar la interfície. Lliura'l amb els PNG.
 

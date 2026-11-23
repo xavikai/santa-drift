@@ -19,6 +19,7 @@ UI · Interfície
   DERRAPA/TRUC, el recompte de regals i l'habilitat canvien durant la partida.
   Els sufixos -hover, -premut i -desactivat corresponen als estats dels botons.
   Obre Santa Drift > Alumnat > Proves de la interfície per veure totes les pantalles.
+  A Cursa · HUD, el selector Resistència de vol mostra la barra plena, mitja, esgotada o recarregant.
 
 Per comprovar-ho tot: menú Santa Drift > Alumnat > Comprova els assets.
 L'informe també es desa a INFORME.txt dins d'aquesta carpeta.

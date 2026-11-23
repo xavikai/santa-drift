@@ -10,9 +10,11 @@ namespace SantaDrift.UnityDemo.EditorTools
     {
         internal const string ScenePath = "Assets/SantaDrift/Scenes/ProvesUI.unity";
         internal enum Screen { Menu, Options, Room, Garage, Countdown, Race, Pause, Results }
+        static readonly string[] FlightSamples = { "En joc", "Plena", "Mitja", "Esgotada", "Recarregant" };
 
         [SerializeField] bool touchPreview;
         [SerializeField] Vector2 scroll;
+        int flightSample;
         string saveStatus;
 
         [MenuItem("Santa Drift/Alumnat/Proves de la interfície")]
@@ -35,7 +37,10 @@ namespace SantaDrift.UnityDemo.EditorTools
             EditorApplication.playModeStateChanged -= OnPlayModeChanged;
             var bootstrap = FullRaceBootstrap.Current;
             if (bootstrap && bootstrap.gameObject.scene.path == ScenePath && bootstrap.TryGetComponent<GameUI>(out var ui))
+            {
                 ui.PreviewLayout?.Edit(false);
+                ui.PreviewFlight(null);
+            }
         }
 
         void OnPlayModeChanged(PlayModeStateChange change)
@@ -43,6 +48,7 @@ namespace SantaDrift.UnityDemo.EditorTools
             if (change == PlayModeStateChange.ExitingPlayMode)
             {
                 touchPreview = false;
+                flightSample = 0;
                 saveStatus = null;
             }
             Repaint();
@@ -101,6 +107,24 @@ namespace SantaDrift.UnityDemo.EditorTools
             PreviewButton("Resultats", Screen.Results);
 
             EditorGUILayout.Space();
+            var race = bootstrap.Race;
+            if (race.Started && !race.Finished && !race.Paused && race.Countdown < 0)
+            {
+                int sample = EditorGUILayout.Popup("Resistència de vol", flightSample, FlightSamples);
+                if (sample != flightSample)
+                {
+                    flightSample = sample;
+                    var (energy, exhausted) = sample switch
+                    {
+                        1 => (1f, false),
+                        2 => (.5f, false),
+                        3 => (0f, true),
+                        4 => (.5f, true),
+                        _ => ((float?)null, false)
+                    };
+                    ui.PreviewFlight(energy, exhausted);
+                }
+            }
             layout.Edit(EditorGUILayout.ToggleLeft("Redistribueix els botons", layout.Editing));
             if (layout.Editing)
                 EditorGUILayout.HelpBox("Arrossega els botons a Game. Desactiva l'edició per provar-los al lloc nou.", MessageType.Info);
@@ -114,6 +138,8 @@ namespace SantaDrift.UnityDemo.EditorTools
                 if (!GUILayout.Button(label)) return;
                 bool editing = layout.Editing;
                 layout.Edit(false);
+                flightSample = 0;
+                ui.PreviewFlight(null);
                 ShowScreen(bootstrap.Race, ui, screen);
                 layout.Edit(editing);
             }

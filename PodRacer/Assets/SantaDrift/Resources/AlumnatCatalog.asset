@@ -567,6 +567,15 @@ MonoBehaviour:
   - key: placa
     file: Assets/ALUMNAT/UI/placa.png
     image: {fileID: 2800000, guid: cbbbb1ce2105c41d3b982ba2fe1d8337, type: 3}
+  - key: resistencia-vol-carrega-recarregant
+    file: Assets/ALUMNAT/UI/resistencia-vol-carrega-recarregant.png
+    image: {fileID: 2800000, guid: 6b2a281cfa3ec08459dca5306249fd20, type: 3}
+  - key: resistencia-vol-carrega
+    file: Assets/ALUMNAT/UI/resistencia-vol-carrega.png
+    image: {fileID: 2800000, guid: c992c306cceee0741b4c7ba450cfa937, type: 3}
+  - key: resistencia-vol-fons
+    file: Assets/ALUMNAT/UI/resistencia-vol-fons.png
+    image: {fileID: 2800000, guid: 1ac9b08c05b206041935098607c13fc1, type: 3}
   - key: tactil-alcada-boto-premut
     file: Assets/ALUMNAT/UI/tactil-alcada-boto-premut.png
     image: {fileID: 2800000, guid: 9d05409cbc74948478013562dba214bc, type: 3}

@@ -329,6 +329,57 @@
     justify-content: center;
 }
 
+.options-screen .options-panel {
+    width: 740px;
+    max-height: 96%;
+}
+
+.options-tabs {
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 12px;
+    flex-shrink: 0;
+}
+
+.options-guide {
+    height: 330px;
+    min-height: 0;
+    flex-shrink: 1;
+    margin-top: 8px;
+}
+
+.touch .options-guide {
+    height: 218px;
+}
+
+.touch .options-screen .options-panel {
+    padding: 14px 20px;
+}
+
+.options-guide-page {
+    padding: 0 9px 10px;
+}
+
+.options-guide-title {
+    font-size: 19px;
+    color: var(--ice);
+    -unity-font-style: bold;
+    margin: 10px 0 4px;
+}
+
+.options-guide-line, .rules-summary {
+    font-size: 16px;
+    white-space: normal;
+    margin-bottom: 4px;
+}
+
+.rules-summary {
+    background-color: rgba(16, 36, 52, 0.84);
+    padding: 8px 12px;
+    color: var(--gold);
+    -unity-font-style: bold;
+}
+
 .menu-hero {
     align-items: center;
     margin-top: 4px;
@@ -799,55 +850,6 @@
     margin-right: 12px;
 }
 
-.surface {
-    position: absolute;
-    left: 20px;
-    bottom: 172px;
-    background-color: rgba(16, 36, 52, 0.86);
-    border-radius: 12px;
-    padding: 6px 14px;
-    color: var(--gold);
-    font-size: 15px;
-    -unity-font-style: bold;
-}
-
-.touch .surface {
-    left: 50%;
-    translate: -50% 0;
-    bottom: 124px;
-}
-
-.hint {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 6px;
-    font-size: 13px;
-    color: var(--muted);
-    -unity-text-align: middle-center;
-}
-
-.toast {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 118px;
-    align-items: center;
-}
-
-.touch .toast {
-    top: 82px;
-}
-
-.toast > .unity-label {
-    background-color: rgba(16, 36, 52, 0.84);
-    border-radius: 14px;
-    padding: 9px 26px;
-    color: var(--gold);
-    font-size: 22px;
-    -unity-font-style: bold;
-}
-
 .countdown {
     position: absolute;
     left: 0;
@@ -998,12 +1000,6 @@
     -unity-text-align: middle-center;
 }
 
-.tbtn-sub {
-    font-size: 11px;
-    color: var(--muted);
-    -unity-text-align: middle-center;
-}
-
 .tbtn .icon {
     width: 46px;
     height: 46px;
@@ -1074,22 +1070,6 @@
 
 .menu-hero .lead {
     max-width: 780px;
-}
-
-.hint {
-    left: 24%;
-    right: 24%;
-    background-color: rgba(16, 36, 52, 0.72);
-    border-radius: 10px;
-    padding: 3px 10px;
-    color: var(--text);
-}
-
-.countdown .lead {
-    color: var(--text);
-    background-color: rgba(16, 36, 52, 0.6);
-    border-radius: 10px;
-    padding: 2px 14px;
 }
 
 /* ---------- Controls del mòbil: gas, derrapatge i volant per inclinació ---------- */

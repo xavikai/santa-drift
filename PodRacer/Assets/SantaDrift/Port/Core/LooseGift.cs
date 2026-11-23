@@ -24,7 +24,6 @@ public partial class LooseGift : Node3D
         _visual = Alumnat.Models.Spawn("regal", this, Vector3.Down * (Dropped ? .3f : .42f), Dropped ? .7f : 1)
                ?? Art.Present(this, Vector3.Zero, Dropped ? Art.Gold : Art.Ice, Dropped ? .6f : .85f);
         Position = SpawnOrigin;
-        if (Amount > 1) AddChild(new Label3D { Text = $"+{Amount}", Position = new(0, .9f, 0), FontSize = 40, PixelSize = .008f, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Modulate = Art.Gold });
     }
     public bool TryCollect(Sleigh sled, Race race)
     {

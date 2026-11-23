@@ -47,8 +47,10 @@ namespace SantaDrift.UnityDemo
             new() { File = "opcio", Group = "Garatge", Where = "Files d'opcions del garatge", Width = 640, Height = 112, Slice = 32, States = new[] { "seleccionada" }, Match = e => Has(e, "option"), Variant = e => Has(e, "option--selected") ? "seleccionada" : null },
             new() { File = "placa", Group = "Sala online", Where = "Places dels jugadors a la sala online", Width = 600, Height = 112, Slice = 32, States = new[] { "jo" }, Match = e => Has(e, "slot"), Variant = e => Has(e, "slot--me") ? "jo" : null },
             new() { File = "panell-hud", Group = "HUD", Where = "Requadres del HUD durant la cursa", Width = 320, Height = 152, Slice = 34, Match = e => Has(e, "hud-card") },
+            new() { File = "resistencia-vol-fons", Group = "HUD", Where = "Fons de la barra de resistència de vol", Width = 448, Height = 12, Fit = Fit.Stretch, Match = e => Has(e, "flight-bar"), Note = "Dissenya un carril que es distingeixi de la càrrega i del fons del marcador." },
+            new() { File = "resistencia-vol-carrega", Group = "HUD", Where = "Càrrega de la barra de resistència de vol", Width = 448, Height = 12, Fit = Fit.Stretch, States = new[] { "recarregant" }, Match = e => Has(e, "flight-fill"), Variant = e => Has(e, "flight-fill--exhausted") ? "recarregant" : null, Note = "El joc n’ajusta l’amplada segons la càrrega. Fes-la llegible a 5 px d’alçada i sense text. El sufix -recarregant és l’estat després d’esgotar-la." },
             new() { File = "logo-hud", Group = "HUD", Where = "Nom del joc a dalt a l'esquerra del HUD", Width = 360, Height = 80, Fit = Fit.Contain, HideContent = true, Match = e => Has(e, "hud-brand") },
-            new() { File = "avis", Group = "HUD", Where = "Fons dels avisos (TURBO!, +2 REGALS...)", Width = 400, Height = 88, Slice = 30, Match = e => e is Label && e.parent != null && Has(e.parent, "toast") },
+            new() { File = "avis", Group = "HUD", Where = "Fons del resum de puntuació al menú d’opcions", Width = 400, Height = 88, Slice = 30, Match = e => Has(e, "rules-summary") },
             new() { File = "tactil-gas", Group = "Controls tàctils", Where = "Botó GAS", Width = 256, Height = 256, Fit = Fit.Stretch, States = new[] { "premut" }, Match = e => Has(e, "tbtn--gas"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
             new() { File = "tactil-fre", Group = "Controls tàctils", Where = "Botó FRENA", Width = 256, Height = 256, Fit = Fit.Stretch, States = new[] { "premut" }, Match = e => Has(e, "tbtn--brake"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
             new() { File = "tactil-derrapa", Group = "Controls tàctils", Where = "Botó DERRAPA", Width = 256, Height = 256, Fit = Fit.Stretch, States = new[] { "premut" }, Match = e => Has(e, "tbtn--drift"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
@@ -63,7 +65,7 @@ namespace SantaDrift.UnityDemo
 
         // Icones (substitueixen les icones dibuixades pel joc). 96x96 px.
         public static readonly (string file, string where)[] Icons = {
-            ("icona-regal", "Regals (HUD i botó de llançar)"), ("icona-caganer", "Caganer del pessebre (HUD)"), ("icona-estrella", "Estrella dels resultats"),
+            ("icona-regal", "Regals (HUD i botó de llançar)"), ("icona-caganer", "Caganer trobat (resultats)"), ("icona-estrella", "Estrella dels resultats"),
             ("icona-pausa", "Botó de pausa"), ("icona-recupera", "Tornar a la pista"), ("icona-esquerra", "Fletxa de gir esquerra"), ("icona-dreta", "Fletxa de gir dreta"), ("icona-amunt", "Fletxa del mànec de la barra d'alçada"), ("icona-avall", "Fletxa avall"),
             ("icona-floc", "Floc de neu"), ("icona-habilitat-buida", "Sense habilitat"), ("icona-habilitat-bola", "Habilitat: bola de neu"),
             ("icona-habilitat-escut", "Habilitat: escut"), ("icona-habilitat-galetes", "Habilitat: galetes (turbo)"), ("icona-habilitat-carbo", "Habilitat: carbó"),
