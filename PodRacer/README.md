@@ -41,4 +41,4 @@ Per provar la interfície, executa **Santa Drift › Alumnat › Proves de la in
 
 Activa **Redistribueix els botons** i arrossega'ls directament a **Game**. Desactiva l'edició per comprovar que continuen funcionant al lloc nou. Amb **Mostra els controls tàctils** pots editar la distribució mòbil per separat. **Desa la distribució** crea `Assets/ALUMNAT/UI/distribucio-ui.json`, que el joc aplica quan torna a carregar la interfície. Lliura'l amb els PNG.
 
-Descomprimeix el [paquet de l'aula](../carpeta-alumnat-santa-drift.zip) i obre `COMENCA-AQUI.md`. La plantilla de Blender proporciona cinc referències de personatge i tres d'animal. Les referències d'interfície són a `plantilla-ui/guia-ui-menu.png` i `plantilla-ui/guia-ui-cursa.png`.
+Descomprimeix el [paquet de l'aula](../carpeta-alumnat-santa-drift.zip) i obre `COMENCA-AQUI.md`. La plantilla de Blender proporciona vuit referències de personatge i tres d'animal. Les referències d'interfície són a `plantilla-ui/guia-ui-menu.png` i `plantilla-ui/guia-ui-cursa.png`.

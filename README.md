@@ -9,6 +9,8 @@ Joc de curses de trineus voladors amb set rivals, partides en línia de fins a v
 | [`online/`](online/) | Servidor de sales per a Cloudflare Workers. |
 | [`tools/`](tools/) | Eines d'empaquetat web i de preparació de material de l'alumnat. |
 
-La [guia interactiva de l'alumnat](https://santa-drift-racer.pages.dev/guia/) és pública. El [paquet de l'aula](carpeta-alumnat-santa-drift.zip) conté la plantilla de Blender per a cinc personatges i tres animals, la plantilla de Photoshop i les instruccions de prova i lliurament.
+La [guia interactiva de l'alumnat](https://santa-drift-racer.pages.dev/guia/) és pública. El [paquet de l'aula](carpeta-alumnat-santa-drift.zip) conté la plantilla de Blender per a vuit personatges i tres animals, la plantilla de Photoshop i les instruccions de prova i lliurament.
+
+Les [cartes de missió](https://santa-drift-racer.pages.dev/guia/missions.html) reparteixen els encàrrecs 3D i d'interfície entre onze alumnes i inclouen el pla de les sis sessions.
 
 Consulta les [instruccions de desplegament](DEPLOYMENT.md) i el [registre de validació](VALIDATION.md).

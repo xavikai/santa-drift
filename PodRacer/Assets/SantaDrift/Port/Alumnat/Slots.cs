@@ -29,6 +29,7 @@ public sealed class Slot
         new("conductor-caganer", "Caganer", "Conductors", 1.77f, 1500, 400, Rig.Conductor),
         new("conductor-tio", "Tió", "Conductors", 1.2f, 1500, 400, Rig.Conductor, notes: "El tió conductor: tronc dret amb cara"),
         new("conductor-rei-melcior", "Rei Melcior", "Conductors", 1.68f, 1500, 400, Rig.Conductor),
+        new("conductor-08", "Personatge 8", "Conductors", 1.84f, 1500, 400, Rig.Conductor),
         // Animals de tir: dos per trineu, mirant endavant.
         new("animal-ren", "Ren", "Animals", 2.32f, 1200, 350, Rig.Animal, true, "Banyes incloses. Arnès amb COLOR TRINEU"),
         new("animal-husky", "Husky", "Animals", 1.49f, 1200, 350, Rig.Animal, true, "Arnès amb COLOR TRINEU"),

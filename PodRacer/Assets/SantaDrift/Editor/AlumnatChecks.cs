@@ -35,7 +35,7 @@ public static class AlumnatChecks
         Check(ren, "reference GLB imported with glTFast");
         var test = ScriptableObject.CreateInstance<AlumnatCatalog>();
         test.palette = catalog.palette;
-        foreach (var key in new[] { "animal-ren", "conductor-pare-noel", "trineu-classic", "regal", "anella-vent", "avet" })
+        foreach (var key in new[] { "animal-ren", "conductor-pare-noel", "conductor-08", "trineu-classic", "regal", "anella-vent", "avet" })
             test.models.Add(new AlumnatCatalog.ModelEntry { key = key, model = Ref(key), file = key });
         Check(test.models.All(m => m.model), "reference models load as prefabs");
         Models.UseCatalog(test);
@@ -62,6 +62,9 @@ public static class AlumnatChecks
             var sleigh = SantaDrift.Art.Sleigh(world, SantaDrift.Art.Red, 0, 0, 0);
             var rig = Rigs.Get(sleigh);
             Check(rig != null && rig.Has("cap") && rig.Has("bras.R"), "student driver rig attached to the sleigh");
+            var eighth = Art.Sleigh(world, Art.Red, GarageConfig.ClassCharacter);
+            Check(eighth.Go.GetComponentsInChildren<Transform>(true).Any(t => t.name == "conductor-08") &&
+                  Rigs.Get(eighth)?.Has("cap") == true, "eighth student driver loads with its rig");
             var studentSleigh = sleigh.Go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "trineu-classic");
             Check(studentSleigh, "student sleigh replaces the coded one");
             Check(studentSleigh.GetComponentInChildren<Renderer>().sharedMaterial.mainTexture == catalog.palette, "student sleigh keeps its palette colours");

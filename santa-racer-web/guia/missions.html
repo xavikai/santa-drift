@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Onze cartes amb feines de modelatge i interfície per al taller de Santa Drift Racer.">
+  <title>Cartes de missió · Santa Drift Racer</title>
+  <link rel="icon" href="assets/icona.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="missions.css">
+  <script defer src="assets/cataleg.js"></script>
+  <script defer src="missions.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="index.html"><img src="assets/icona.png" alt="" width="37" height="37"> Santa Drift Racer</a>
+      <nav aria-label="Seccions de les cartes"><a href="#cartes">Cartes</a><a href="#sessions">Sis sessions</a></nav>
+      <a class="top-download" href="index.html">Guia de l’alumnat</a>
+    </div>
+  </header>
+  <main>
+    <div class="mission-hero">
+      <div class="wrap mission-intro">
+        <p class="eyebrow">Santa Drift Racer</p>
+        <h1>Cartes de<br> <em>missió.</em></h1>
+        <p class="intro">Onze alumnes, onze cartes. Cada carta assigna un model 3D i un encàrrec d’interfície que provareu dins del joc.</p>
+        <p class="mission-time">3 setmanes <span></span> 6 sessions <span></span> 20 hores</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <section id="cartes" class="module" aria-labelledby="cards-title">
+        <header class="module-heading"><h2 id="cards-title">Repartiu les missions</h2><p>Traieu una carta per alumne o imprimiu-les totes per fer el sorteig a classe. El sorteig digital evita repeticions i es desa en aquest navegador.</p></header>
+        <div class="draw-panel">
+          <div class="draw-actions"><button class="button primary" id="draw" type="button">Treu una carta</button><button class="button secondary" id="print" type="button">Imprimeix les cartes</button><button class="text-button" id="undo" type="button">Torna l’última carta</button></div>
+          <p id="deck-progress" class="deck-progress" aria-live="polite">11 cartes per treure</p>
+          <div id="drawn-card" class="drawn-card" hidden></div>
+          <p class="data-error" id="deck-error" role="alert" hidden></p>
+        </div>
+        <div class="shared-rules">
+          <h3>Les tres fites de cada carta</h3>
+          <ol>
+            <li><strong>Prototip.</strong> Ensenya el model encarat a la seva referència i un esbós de la UI.</li>
+            <li><strong>Fitxers preparats.</strong> El GLB conserva el rig i les mides. Els PNG tenen el nom exacte i la mida del llenç de la guia. <strong>Al model 3D, fes servir un sol material i la paleta oficial amb interpolació Closest.</strong> Les UV han de quedar dins les caselles dels colors de la paleta.</li>
+            <li><strong>Missió validada.</strong> Mostra el model i la peça de la UI al joc. Guarda captures i marca les tres caselles amb el professorat.</li>
+          </ol>
+        </div>
+        <div id="deck" class="mission-grid"></div>
+        <noscript>Activa el JavaScript per consultar, sortejar o imprimir les cartes.</noscript>
+      </section>
+      <section id="sessions" class="module class-schedule" aria-labelledby="sessions-title">
+        <header class="module-heading"><h2 id="sessions-title">Pla de les sis sessions</h2><p>Proposta de calendari amb les sessions de 5 hores al començament i durant la integració.</p></header>
+        <ol class="sessions">
+          <li><div>Setmana 1 · 5 h</div><div><h3>Sorteig, referències i prototip</h3><p>0,5 h de repartiment i briefing. 1 h per obrir el projecte i localitzar els slots. 2 h d’esbós i bloqueig del model i 1,5 h de primer disseny de la UI.</p></div></li>
+          <li><div>Setmana 1 · 2,5 h</div><div><h3>Model, UV i paleta</h3><p>Acaba la silueta, comprova les mides i col·loca les UV a la paleta. Fes una revisió breu del prototip amb un company.</p></div></li>
+          <li><div>Setmana 2 · 2,5 h</div><div><h3>Rig i exportació 3D</h3><p>Ajusta els pesos, comprova la deformació i exporta el GLB. Si és un personatge, prepara el TXT amb el nom que es veurà al joc.</p></div></li>
+          <li><div>Setmana 2 · 2,5 h</div><div><h3>Producció de la interfície</h3><p>Acaba els PNG i els estats de la carta. Respecta el llenç, la transparència i el 9-slice quan pertoqui.</p></div></li>
+          <li><div>Setmana 3 · 5 h</div><div><h3>Integració i prova a Unity</h3><p>1 h per ordenar i importar els fitxers. 2 h per provar els models i els PNG, i per ajustar els botons a l’escena de proves. 2 h per corregir i tornar a provar. Acordeu les posicions en el projecte compartit i deseu una única distribució de grup.</p></div></li>
+          <li><div>Setmana 3 · 2,5 h</div><div><h3>Prova entre companys i lliurament</h3><p>1 h de prova creuada, 1 h de correccions i captures, i 0,5 h per mostrar els canvis i lliurar la fitxa, el GLB, el TXT si escau i els PNG.</p></div></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap footer-inner"><strong>Santa Drift Racer</strong><a href="index.html">Guia de l’alumnat</a><a href="assets/carpeta-alumnat-santa-drift.zip" download>Paquet de treball</a></div></footer>
+</body>
+</html>

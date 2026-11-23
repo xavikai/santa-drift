@@ -16,7 +16,7 @@
     <div class="wrap top-inner">
       <a class="brand" href="#contingut"><img src="assets/icona.png" alt="" width="37" height="37"> Santa Drift Racer</a>
       <nav aria-label="Seccions de la guia">
-        <a href="#models">Models 3D</a><a href="#interficie">Interfície 2D</a><a href="#lliurament">Lliurament</a>
+        <a href="#models">Models 3D</a><a href="#interficie">Interfície 2D</a><a href="#lliurament">Lliurament</a><a href="missions.html">Cartes de missió</a>
       </nav>
       <a class="top-download" href="assets/carpeta-alumnat-santa-drift.zip" download>Paquet de l’alumnat</a>
     </div>
@@ -27,8 +27,8 @@
         <div class="hero-copy">
           <p class="eyebrow">Guia de l’alumnat</p>
           <h1>Redissenya<br>el <em>Racer.</em></h1>
-          <p class="intro">Prepareu cinc personatges i tres animals per a Santa Drift Racer. Redissenyeu la interfície i proveu els canvis dins del joc.</p>
-          <div class="actions"><a class="button primary" href="#models">Comença pel 3D</a><a class="button dark-outline" href="#interficie">Ves a la interfície</a></div>
+          <p class="intro">Prepareu vuit personatges i tres animals per a Santa Drift Racer. Redissenyeu la interfície i proveu els canvis dins del joc.</p>
+          <div class="actions"><a class="button primary" href="missions.html">Treu una carta de missió</a><a class="button dark-outline" href="#models">Explora els models 3D</a></div>
         </div>
         <figure class="hero-image">
           <div class="shot"><img src="assets/racer.png" alt="Un trineu vola al Viaducte Polar, amb els indicadors de la cursa visibles."></div>
@@ -39,7 +39,7 @@
 
     <div class="wrap">
       <section class="start" aria-labelledby="start-title">
-        <div><h2 id="start-title">Abans de començar</h2><p>Descomprimeix el paquet i obre el projecte <code>PodRacer</code> amb Unity <strong>6000.6.10f1</strong>. La plantilla té cinc places de personatge i tres places d’animal. El nom i l’aspecte de cada personatge són de creació lliure.</p><p>Per a la UI, pots començar pel botó principal del menú i els seus estats.</p></div>
+        <div><h2 id="start-title">Abans de començar</h2><p>Descomprimeix el paquet i obre el projecte <code>PodRacer</code> amb Unity <strong>6000.6.10f1</strong>. Repartiu les onze places entre els onze alumnes. El nom i l’aspecte de cada personatge són de creació lliure.</p><p>Per a la UI, pots començar pel botó principal del menú i els seus estats.</p></div>
         <div class="materials">
           <a href="assets/carpeta-alumnat-santa-drift.zip" download>Paquet complet <small>ZIP</small></a>
           <a href="assets/carpeta-alumnat-santa-drift/santa-drift-inici.blend" download>Escena de Blender <small>BLEND</small></a>
@@ -49,7 +49,7 @@
       </section>
 
       <section id="models" class="module" aria-labelledby="models-title">
-        <header class="module-heading"><p class="eyebrow">Blender</p><h2 id="models-title">Cinc personatges i tres animals</h2><p>Crea els models a partir de les vuit places de la plantilla. Fes servir les referències per conservar les mides, l’esquelet i els punts d’encaix que necessita el joc.</p></header>
+        <header class="module-heading"><p class="eyebrow">Blender</p><h2 id="models-title">Vuit personatges i tres animals</h2><p>Crea el model de la teva plaça. Fes servir la referència per conservar les mides, l’esquelet i els punts d’encaix que necessita el joc.</p></header>
         <div id="model-gallery" class="asset-gallery" hidden>
           <h3>Personatges</h3>
           <div class="asset-grid" id="driver-images"></div>
@@ -59,7 +59,7 @@
         <div class="work-grid">
           <div class="steps">
             <ol>
-              <li><h3>Tria una de les vuit places</h3><p>Obre <code>santa-drift-inici.blend</code>. A <strong>REFERÈNCIES</strong> tens cinc personatges i tres animals amb esquelet. Tria la col·lecció corresponent a <strong>EL MEU MODEL</strong> per preparar la teva versió. Una unitat és un metre i el davant mira cap a <strong>−Y</strong>.</p></li>
+              <li><h3>Tria una de les onze places</h3><p>Obre <code>santa-drift-inici.blend</code>. A <strong>REFERÈNCIES</strong> tens vuit personatges i tres animals amb esquelet. Tria la col·lecció corresponent a <strong>EL MEU MODEL</strong> per preparar la teva versió. Una unitat és un metre i el davant mira cap a <strong>−Y</strong>.</p></li>
               <li><h3>Modela i pinta amb la paleta</h3><p>Fes servir un sol material amb la paleta oficial a <strong>Base Color</strong> i interpolació <strong>Closest</strong>. Col·loca els UV dins de les caselles. Si la peça admet personalització, reserva <strong>COLOR TRINEU</strong> i <strong>ADORNS</strong> a les parts que han de canviar de color al garatge.</p><details><summary>Mostra la paleta amb els noms</summary><img class="palette" src="assets/carpeta-alumnat-santa-drift/paleta-guia.png" loading="lazy" alt="Paleta oficial de Santa Drift amb les files i les franges de colors identificades."></details></li>
               <li><h3>Conserva el rig i exporta</h3><p>Duplica l’esquelet de la referència i conserva els noms dels ossos. Assigna pesos i comprova la deformació. Abans d’exportar, posa l’arrel del model a l’origen de l’escena amb la base a <strong>Z = 0</strong>. Selecciona la malla i l’esquelet, i exporta només la selecció en <strong>glTF Binary (.glb)</strong> amb <strong>+Y Up</strong>.</p></li>
               <li><h3>Posa nom al teu personatge</h3><p>El sufix del GLB indica quin lloc ocupa al garatge. El nom que hi veuràs el tries tu. Si fas un conductor, crea un <strong>TXT amb el mateix nom base que el GLB</strong>. Escriu-hi el nom del personatge en una sola línia, amb un màxim de 32 caràcters. Desa els dos fitxers junts a <code>Assets/ALUMNAT/Models</code>.</p></li>
@@ -131,7 +131,7 @@
             <h3>Mou els botons i prova la distribució</h3>
             <p>Activa <strong>Redistribueix els botons</strong> i arrossega’ls directament a <strong>Game</strong>. Desactiva l’edició per provar que responen a la posició nova. Pots ajustar escriptori i mòbil per separat. Prem <strong>Desa la distribució</strong> i lliura el fitxer <code>Assets/ALUMNAT/UI/distribucio-ui.json</code> junt amb els PNG.</p>
             <h3>Prepara el lliurament</h3>
-            <p>Adjunta els cinc GLB de personatge, els tres GLB d’animal i els cinc TXT amb els noms dels personatges. Inclou els PNG de la interfície, la fitxa emplenada i captures del joc on es vegin els canvis.</p>
+            <p>El lliurament del grup inclou vuit GLB de personatge, tres GLB d’animal i vuit TXT amb els noms dels personatges. Afegiu-hi els PNG de la interfície, la fitxa emplenada i captures del joc on es vegin els canvis.</p>
             <a class="button secondary" href="assets/carpeta-alumnat-santa-drift/FITXA-ENTREGA.txt" download>Descarrega la fitxa de lliurament</a>
           </div>
           <div class="tool progress-card">

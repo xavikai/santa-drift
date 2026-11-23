@@ -1,13 +1,15 @@
 # Santa Drift Racer · Comença aquí
 
-Prepareu **cinc personatges i tres animals**, redissenyeu peces de la **interfície** i proveu el resultat a Unity. Podeu inventar l'aspecte i el nom dels personatges.
+Prepareu **vuit personatges i tres animals**, redissenyeu peces de la **interfície** i proveu el resultat a Unity. Repartiu les onze places entre els onze alumnes. Podeu inventar l'aspecte i el nom dels personatges.
+
+Traieu una [carta de missió](https://santa-drift-racer.pages.dev/guia/missions.html) per alumne. Cada carta assigna la plaça 3D, els PNG de la interfície i la prova que haureu de fer dins del joc. A la mateixa pàgina hi ha el pla de les sis sessions.
 
 ## Què hi ha al paquet
 
 | Fitxer | Per a què serveix |
 | --- | --- |
-| `santa-drift-inici.blend` | Vuit referències amb malla i esquelet, vuit col·leccions de treball i el material de la paleta. |
-| `models-referencia/` | Un GLB per cadascuna de les vuit places. |
+| `santa-drift-inici.blend` | Onze referències amb malla i esquelet, onze col·leccions de treball i el material de la paleta. |
+| `models-referencia/` | Un GLB per cadascuna de les onze places. |
 | `mides-i-limits.csv` | Mides, triangles, pes, ossos i sufix de cada plaça. |
 | `paleta-santa-drift.png` i `paleta-guia.png` | Textura oficial i llegenda de colors. |
 | `plantilla-ui/` | PSD, PNG de referència, mides i esquemes de la interfície. |

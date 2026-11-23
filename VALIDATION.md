@@ -1,3 +1,9 @@
+# Plantilla i cartes per a onze alumnes
+
+- El paquet conté vuit GLB de personatge i tres GLB d'animal. La plantilla s'ha reobert a Blender i conté onze referències amb malla i esquelet i onze col·leccions de treball.
+- Unity ha carregat el vuitè model amb el seu esquelet i l'ha seleccionat des del garatge. Una sala temporal del servidor públic ha acceptat i retransmès el vuitè personatge.
+- Les cartes reparteixen les onze places 3D i encàrrecs de UI amb fitxers diferents. El calendari suma 20 hores en sis sessions.
+
 # Edició de la distribució a Unity
 
 - A l'escena `ProvesUI`, una prova en Play ha arrossegat el botó **Partida Local**, ha desat el JSON i ha comprovat que la posició es recupera en tornar a entrar a Play.

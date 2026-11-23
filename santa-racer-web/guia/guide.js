@@ -1,5 +1,6 @@
 const get = id => document.getElementById(id);
 const kit = 'assets/carpeta-alumnat-santa-drift';
+const parameters = new URLSearchParams(location.search);
 const model = { select: get('model-select'), file: get('model-file'), feedback: get('model-feedback') };
 const ui = { select: get('ui-select'), state: get('ui-state'), file: get('ui-file'), feedback: get('ui-feedback') };
 
@@ -73,7 +74,8 @@ function setupModels(rows) {
   const modelPicture = get('model-reference');
   const cards = new Map();
   let revision = 0;
-  fillSelect(model.select, rows, row => row.slug, row => row.name, 'animal-ren');
+  const first = parameters.get('model');
+  fillSelect(model.select, rows, row => row.slug, row => row.name, entries.has(first) ? first : 'animal-ren');
   for (const row of rows) {
     const container = get(row.group === 'Conductors' ? 'driver-images' : 'animal-images');
     cards.set(row.slug, previewCard(container, {
@@ -179,7 +181,8 @@ function setupInterface(rows) {
   let cards = new Map();
   let revision = 0;
   let currentPreview;
-  fillSelect(ui.select, rows, row => row.file, row => row.file, 'boto-principal.png');
+  const first = parameters.get('ui');
+  fillSelect(ui.select, rows, row => row.file, row => row.file, entries.has(first) ? first : 'boto-principal.png');
   const groups = [...new Set(rows.map(row => row.group))];
   galleryGroup.replaceChildren(new Option('Totes les peces', ''), ...groups.map(group => new Option(group, group)));
   galleryGroup.value = 'Botons';

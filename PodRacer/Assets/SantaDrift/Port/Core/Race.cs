@@ -13,7 +13,7 @@ public partial class Race : Node3D
     public const int MaxRacers = 8;
     public static readonly string[] RacerNames = { "Tu", "Neus", "Nicolau", "Espurna", "Gebre", "Estel", "Pastoret", "Llum" };
     private static readonly Color[] RacerColors = { Art.Red, new("59d8c0"), new("bd91ef"), new("f6b85b"), new("53aee6"), new("f08fba"), new("7ccf5a"), new("e8d9c4") };
-    private static readonly int[] RacerCharacters = { 0, 6, 5, 4, 1, 2, 3, 6 };
+    private static readonly int[] RacerCharacters = { 0, 6, 5, 4, 1, 2, 3, GarageConfig.ClassCharacter };
     // Graella de dues columnes: el jugador local surt a la segona fila, com abans.
     private static readonly int[] GridSlot = { 2, 1, 0, 3, 4, 5, 6, 7 };
     public readonly List<Sleigh> Racers = new();
