@@ -1,3 +1,8 @@
+# Unity 6000.6.10f1 i mostrari de la guia · 23/11/2026
+
+- El projecte s'ha obert i desat amb Unity 6000.6.10f1 (40e81493c67d). Les validacions de Unity i l'exportació WebGL han passat.
+- La guia mostra cinc referències de personatge, tres d'animal, tres de trineu i les 46 peces de la UI. La selecció d'imatges, l'estat dels botons i la visualització en escriptori i mòbil s'han comprovat al navegador.
+
 # Garatge de tres selectors · 23/11/2026
 
 - El teclat recorre Personatge, Trineu i Animal. Canviar de personatge conserva l'animal triat.

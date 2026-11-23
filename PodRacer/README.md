@@ -27,7 +27,7 @@ Els convidats online suavitzen posició i rotació a cada imatge, amb una extrap
 
 **Santa Drift → Validate online motion** comprova girs, passos per 360°, pauses en la recepció, recol·locacions, reinici de ronda i snapshots irregulars a 30/60/120 FPS. `SantaDrift.UnityDemo.EditorTools.OnlineMotionChecks.ValidateAndBuild` valida el moviment online i la música abans de compilar la versió web.
 
-Obre aquesta carpeta a Unity Hub amb Unity **6000.6.8f1** i el mòdul WebGL. Per compilar i empaquetar el joc, tanca Unity i executa [`compila-tot.cmd`](../compila-tot.cmd) des de l'arrel. La versió web surt a [`santa-racer-web/`](../santa-racer-web/).
+Obre aquesta carpeta a Unity Hub amb Unity **6000.6.10f1** i el mòdul WebGL. Per compilar i empaquetar el joc, tanca Unity i executa [`compila-tot.cmd`](../compila-tot.cmd) des de l'arrel. La versió web surt a [`santa-racer-web/`](../santa-racer-web/).
 
 ## Material per a l'alumnat
 

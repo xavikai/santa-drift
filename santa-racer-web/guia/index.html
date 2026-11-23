@@ -39,7 +39,7 @@
 
     <div class="wrap">
       <section class="start" aria-labelledby="start-title">
-        <div><h2 id="start-title">Abans de començar</h2><p>Descomprimeix el paquet i obre el projecte <code>PodRacer</code> a Unity. La plantilla té cinc places de personatge i tres places d’animal. El nom i l’aspecte de cada personatge són de creació lliure.</p><p>Per a la UI, pots començar pel botó principal del menú i els seus estats.</p></div>
+        <div><h2 id="start-title">Abans de començar</h2><p>Descomprimeix el paquet i obre el projecte <code>PodRacer</code> amb Unity <strong>6000.6.10f1</strong>. La plantilla té cinc places de personatge i tres places d’animal. El nom i l’aspecte de cada personatge són de creació lliure.</p><p>Per a la UI, pots començar pel botó principal del menú i els seus estats.</p></div>
         <div class="materials">
           <a href="assets/carpeta-alumnat-santa-drift.zip" download>Paquet complet <small>ZIP</small></a>
           <a href="assets/carpeta-alumnat-santa-drift/santa-drift-inici.blend" download>Escena de Blender <small>BLEND</small></a>
@@ -50,6 +50,12 @@
 
       <section id="models" class="module" aria-labelledby="models-title">
         <header class="module-heading"><p class="eyebrow">Blender</p><h2 id="models-title">Cinc personatges i tres animals</h2><p>Crea els models a partir de les vuit places de la plantilla. Fes servir les referències per conservar les mides, l’esquelet i els punts d’encaix que necessita el joc.</p></header>
+        <div id="model-gallery" class="asset-gallery" hidden>
+          <h3>Personatges</h3>
+          <div class="asset-grid" id="driver-images"></div>
+          <h3>Animals</h3>
+          <div class="asset-grid" id="animal-images"></div>
+        </div>
         <div class="work-grid">
           <div class="steps">
             <ol>
@@ -58,11 +64,18 @@
               <li><h3>Conserva el rig i exporta</h3><p>Duplica l’esquelet de la referència i conserva els noms dels ossos. Assigna pesos i comprova la deformació. Abans d’exportar, posa l’arrel del model a l’origen de l’escena amb la base a <strong>Z = 0</strong>. Selecciona la malla i l’esquelet, i exporta només la selecció en <strong>glTF Binary (.glb)</strong> amb <strong>+Y Up</strong>.</p></li>
               <li><h3>Posa nom al teu personatge</h3><p>El sufix del GLB indica quin lloc ocupa al garatge. El nom que hi veuràs el tries tu. Si fas un conductor, crea un <strong>TXT amb el mateix nom base que el GLB</strong>. Escriu-hi el nom del personatge en una sola línia, amb un màxim de 32 caràcters. Desa els dos fitxers junts a <code>Assets/ALUMNAT/Models</code>.</p></li>
             </ol>
-            <details><summary>Com exportar un trineu amb ornaments</summary><p>Exporta la carrosseria, els patins i tots els ornaments en <strong>un sol GLB</strong>. Acaba el nom del fitxer amb <code>trineu-classic</code>, <code>trineu-esportiu</code> o <code>trineu-caramel</code> i desa’l a <code>Assets/ALUMNAT/Models</code>. Al garatge, el selector <strong>Trineu</strong> mostra el model complet amb els colors del teu disseny.</p></details>
+            <details><summary>Com exportar un trineu amb ornaments</summary><p>Exporta la carrosseria, els patins i tots els ornaments en <strong>un sol GLB</strong>. Acaba el nom del fitxer amb <code>trineu-classic</code>, <code>trineu-esportiu</code> o <code>trineu-caramel</code> i desa’l a <code>Assets/ALUMNAT/Models</code>. Al garatge, el selector <strong>Trineu</strong> mostra el model complet amb els colors del teu disseny.</p>
+              <div class="sleigh-grid">
+                <figure><img src="assets/models/trineu-classic.webp" alt="" width="440" height="320" loading="lazy"><figcaption>Clàssic</figcaption></figure>
+                <figure><img src="assets/models/trineu-esportiu.webp" alt="" width="440" height="320" loading="lazy"><figcaption>Esportiu</figcaption></figure>
+                <figure><img src="assets/models/trineu-caramel.webp" alt="" width="440" height="320" loading="lazy"><figcaption>Bastó de caramel</figcaption></figure>
+              </div>
+            </details>
           </div>
           <div class="tool" aria-labelledby="model-tool-title">
             <h3 id="model-tool-title">Fitxa de la peça</h3><p>Tria un model i consulta els límits de la seva referència.</p>
             <label for="model-select">Model 3D</label><select id="model-select" disabled></select>
+            <img class="model-preview" id="model-reference" alt="" width="440" height="320" loading="lazy" hidden>
             <dl class="specs" id="model-specs"></dl>
             <p id="model-note" class="small"></p>
             <p class="filename"><span>Nom d’exemple</span><code id="model-name"></code></p>
@@ -83,6 +96,10 @@
 
       <section id="interficie" class="module" aria-labelledby="ui-title">
         <header class="module-heading"><p class="eyebrow">Photoshop</p><h2 id="ui-title">Redissenya una peça de la UI</h2><p>Canvia l’aspecte d’un botó, d’una icona o d’un panell. Respecta el nom, la mida i el comportament de la peça al joc.</p></header>
+        <div id="ui-gallery" class="asset-gallery" hidden>
+          <div class="gallery-heading"><h3>Peces de la interfície</h3><div><label for="ui-gallery-group">Grup de peces</label><select id="ui-gallery-group"></select></div></div>
+          <div class="asset-grid" id="ui-images"></div>
+        </div>
         <div class="work-grid">
           <div class="steps">
             <ol>

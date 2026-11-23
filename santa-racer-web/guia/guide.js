@@ -35,6 +35,31 @@ function showFeedback(target, issues, success) {
   target.textContent = issues.length ? issues.join(' ') : success;
 }
 
+function previewCard(container, { source, label, isModel = false }, select) {
+  const card = document.createElement('button');
+  card.type = 'button';
+  card.className = 'asset-card';
+  const figure = document.createElement('span');
+  figure.className = isModel ? 'asset-card-image model-image' : 'asset-card-image';
+  const image = new Image();
+  image.src = source;
+  image.alt = '';
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  figure.append(image);
+  const name = document.createElement('span');
+  name.textContent = label;
+  card.append(figure, name);
+  card.addEventListener('click', select);
+  container.append(card);
+  return card;
+}
+
+function focusTool(select) {
+  select.scrollIntoView({ block: 'center' });
+  select.focus({ preventScroll: true });
+}
+
 function validModelFilename(name, slug) {
   const suffix = `-${slug}.glb`;
   return name.endsWith(suffix) && /^[^\s\\/:*?"<>|-]+-[^\s\\/:*?"<>|-]+-[^\s\\/:*?"<>|-]+$/.test(name.slice(0, -suffix.length));
@@ -45,8 +70,21 @@ function setupModels(rows) {
   const naming = get('character-naming');
   const filenameField = get('character-glb');
   const nameFeedback = get('character-feedback');
+  const modelPicture = get('model-reference');
+  const cards = new Map();
   let revision = 0;
   fillSelect(model.select, rows, row => row.slug, row => row.name, 'animal-ren');
+  for (const row of rows) {
+    const container = get(row.group === 'Conductors' ? 'driver-images' : 'animal-images');
+    cards.set(row.slug, previewCard(container, {
+      source: `assets/models/${row.slug}.webp`, label: row.name, isModel: true
+    }, () => {
+      model.select.value = row.slug;
+      render();
+      focusTool(model.select);
+    }));
+  }
+  get('model-gallery').hidden = false;
 
   model.select.addEventListener('change', render);
   model.file.addEventListener('change', checkFile);
@@ -55,6 +93,10 @@ function setupModels(rows) {
 
   function render() {
     const row = entries.get(model.select.value);
+    modelPicture.src = `assets/models/${row.slug}.webp`;
+    modelPicture.alt = `Model 3D de referència: ${row.name}`;
+    modelPicture.hidden = false;
+    for (const [slug, card] of cards) card.setAttribute('aria-pressed', String(slug === row.slug));
     setSpecs(get('model-specs'), [
       ['Alçada de referència (±15 %)', row.height + ' m'],
       ['Dimensions de referència', row.size + ' m'],
@@ -132,14 +174,40 @@ const stateLabels = {
 
 function setupInterface(rows) {
   const entries = new Map(rows.map(row => [row.file, row]));
+  const galleryGroup = get('ui-gallery-group');
+  const galleryItems = get('ui-images');
+  let cards = new Map();
   let revision = 0;
   let currentPreview;
   fillSelect(ui.select, rows, row => row.file, row => row.file, 'boto-principal.png');
+  const groups = [...new Set(rows.map(row => row.group))];
+  galleryGroup.replaceChildren(new Option('Totes les peces', ''), ...groups.map(group => new Option(group, group)));
+  galleryGroup.value = 'Botons';
+  galleryGroup.addEventListener('change', renderGallery);
+  get('ui-gallery').hidden = false;
   ui.state.disabled = false;
   ui.select.addEventListener('change', renderStates);
   ui.state.addEventListener('change', renderPiece);
   ui.file.addEventListener('change', checkFile);
+  renderGallery();
   renderStates();
+
+  function renderGallery() {
+    galleryItems.replaceChildren();
+    cards = new Map();
+    for (const row of rows) {
+      if (galleryGroup.value && row.group !== galleryGroup.value) continue;
+      const card = previewCard(galleryItems, {
+        source: `${kit}/plantilla-ui/peces/${row.file}`, label: row.file
+      }, () => {
+        ui.select.value = row.file;
+        renderStates();
+        focusTool(ui.select);
+      });
+      card.setAttribute('aria-pressed', String(row.file === ui.select.value));
+      cards.set(row.file, card);
+    }
+  }
 
   function renderStates() {
     const row = entries.get(ui.select.value);
@@ -151,6 +219,7 @@ function setupInterface(rows) {
     const row = entries.get(ui.select.value);
     const filename = row.files[ui.state.value];
     const path = `${kit}/plantilla-ui/peces/${filename}`;
+    for (const [file, card] of cards) card.setAttribute('aria-pressed', String(file === row.file));
     get('ui-reference').src = path;
     get('ui-reference').alt = `Referència de ${filename}`;
     get('ui-download').href = path;

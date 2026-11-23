@@ -2,7 +2,7 @@
 
 ## Exportació WebGL
 
-1. Instal·la Unity **6000.6.8f1** amb el mòdul WebGL Build Support i Node.js.
+1. Instal·la Unity **6000.6.10f1** amb el mòdul WebGL Build Support i Node.js.
 2. Amb l'editor tancat, executa `compila-tot.cmd` des de l'arrel. Si Unity és en una altra ruta, defineix `SANTA_DRIFT_UNITY` amb la ruta a l'executable.
 3. El procés prepara i valida el joc, compila a `PodRacer/Builds/Web` i empaqueta el resultat a `santa-racer-web/`. El registre és a `PodRacer/work/build-web.log`.
 

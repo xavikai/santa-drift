@@ -4,7 +4,7 @@ Joc de curses de trineus voladors amb set rivals, partides en línia de fins a v
 
 | Carpeta | Contingut |
 | --- | --- |
-| [`PodRacer/`](PodRacer/README.md) | Projecte del joc per a Unity 6000.6.8f1 amb URP 17.6. |
+| [`PodRacer/`](PodRacer/README.md) | Projecte del joc per a Unity 6000.6.10f1 amb URP 17.6. |
 | [`santa-racer-web/`](santa-racer-web/) | Exportació WebGL del joc. |
 | [`online/`](online/) | Servidor de sales per a Cloudflare Workers. |
 | [`tools/`](tools/) | Eines d'empaquetat web i de preparació de material de l'alumnat. |
