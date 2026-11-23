@@ -2,6 +2,7 @@ FITXA DE LLIURAMENT · SANTA DRIFT RACER
 
 Nom de l'equip o noms i cognoms:
 Curs:
+Número de carta o cartes:
 
 PERSONATGES
 Completa cada línia amb el nom al joc, el fitxer GLB, el TXT i els triangles.
@@ -10,6 +11,9 @@ Completa cada línia amb el nom al joc, el fitxer GLB, el TXT i els triangles.
 3 · conductor-elf:
 4 · conductor-ninot-de-neu:
 5 · conductor-caganer:
+6 · conductor-tio:
+7 · conductor-rei-melcior:
+8 · conductor-08:
 
 ANIMALS
 Completa cada línia amb el fitxer GLB i els triangles.
@@ -19,6 +23,7 @@ Completa cada línia amb el fitxer GLB i els triangles.
 
 INTERFÍCIE
 Fitxers PNG i estats:
+Fitxer de distribució dels botons (si n'heu canviat la posició):
 Pantalles provades a l'escena ProvesUI:
 
 COMPROVACIÓ I CAPTURES

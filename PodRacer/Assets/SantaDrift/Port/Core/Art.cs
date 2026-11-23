@@ -50,7 +50,7 @@ public static partial class Art
     }
 
     public static readonly string[] SleighSlots = { "trineu-classic", "trineu-esportiu", "trineu-caramel" };
-    public static readonly string[] ConductorSlots = { "conductor-pare-noel", "conductor-mare-noel", "conductor-elf", "conductor-ninot-de-neu", "conductor-caganer", "conductor-tio", "conductor-rei-melcior" };
+    public static readonly string[] ConductorSlots = { "conductor-pare-noel", "conductor-mare-noel", "conductor-elf", "conductor-ninot-de-neu", "conductor-caganer", "conductor-tio", "conductor-rei-melcior", "conductor-08" };
     // Seient del trineu: on es posa la base del conductor de l'alumnat.
     public static readonly Vector3 SeatPoint = new(0, .62f, -.15f);
 
@@ -99,8 +99,8 @@ public static partial class Art
         var student=Alumnat.Models.Spawn(ConductorSlots[Mathf.Clamp(character,0,ConductorSlots.Length-1)],root,SeatPoint,1,paint,trim);
         if(student!=null){Alumnat.Rigs.Attach(parent,new Alumnat.StudentRig(student));return;}
         // Personatges nadalencs catalans: vegeu NadalArt.cs.
-        if(character>=4){NadalDriver(root,character);return;}
-        Color outfit=character==1?new("b73365"):character==2?new("259767"):Red;
+        if(character>=4 && character<=GarageConfig.KingCharacter){NadalDriver(root,character);return;}
+        Color outfit = character switch { 1 => new("b73365"), 2 => new("259767"), GarageConfig.ClassCharacter => new("6859c7"), _ => Red };
         Color skin=new("ffd7bb"),dark=new("21233a");
         if(character==3)
         {
@@ -135,7 +135,7 @@ public static partial class Art
             }
             Ball(root,new(0,1.8f,.07f),.22f,new("dce0e9"));
         }
-        if(character==2)
+        if(character is 2 or GarageConfig.ClassCharacter)
             foreach(float x in new[]{-.31f,.31f})
             {
                 var ear=Cone(root,new(x,1.65f,-.2f),.1f,.25f,skin);ear.RotationDegrees=new(0,0,x>0?-65:65);

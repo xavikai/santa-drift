@@ -51,4 +51,6 @@ Per triar el nom d'un conductor sense tocar codi, desa un `.txt` amb el mateix n
 
 Per provar la interfície, executa **Santa Drift › Alumnat › Proves de la interfície**. Unity obre l'escena `ProvesUI`. Prem **Play**, selecciona una pantalla a la finestra de proves i comprova el resultat a **Game**. Si modifiques un PNG, surt de Play i torna-hi a entrar.
 
-Descomprimeix el [paquet de l'aula](../carpeta-alumnat-santa-drift.zip) i obre `COMENCA-AQUI.md`. La plantilla de Blender proporciona cinc referències de personatge i tres d'animal. Les guies visuals són a `plantilla-ui/guia-ui-menu.png` i `plantilla-ui/guia-ui-cursa.png`. Per editar els botons tàctils, parteix dels PNG del projecte perquè inclouen els fons preparats per al contingut que canvia durant la cursa.
+Activa **Redistribueix els botons** i arrossega'ls directament a **Game**. Desactiva l'edició per comprovar que continuen funcionant al lloc nou. Amb **Mostra els controls tàctils** pots editar la distribució mòbil per separat. **Desa la distribució** crea `Assets/ALUMNAT/UI/distribucio-ui.json`, que el joc aplica quan torna a carregar la interfície. Lliura'l amb els PNG.
+
+Descomprimeix el [paquet de l'aula](../carpeta-alumnat-santa-drift.zip) i obre `COMENCA-AQUI.md`. La plantilla de Blender proporciona vuit referències de personatge i tres d'animal. Les referències d'interfície són a `plantilla-ui/guia-ui-menu.png` i `plantilla-ui/guia-ui-cursa.png`.

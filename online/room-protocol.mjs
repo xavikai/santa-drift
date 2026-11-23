@@ -1,4 +1,4 @@
-const styleSizes=[7,6,3,3,4,3];
+const styleSizes=[8,6,3,3,4,3];
 export const validStyle=a=>Array.isArray(a)&&a.length===6&&a.every((v,i)=>Number.isInteger(v)&&v>=0&&v<styleSizes[i]);
 export class RoomProtocol {
  constructor(io,meta={racing:false,preparing:false,round:0,circuit:0,seq:-1}){this.io=io;this.meta=meta;}

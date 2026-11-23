@@ -1,13 +1,15 @@
 # Santa Drift Racer · Comença aquí
 
-Prepareu **cinc personatges i tres animals**, redissenyeu peces de la **interfície** i proveu el resultat a Unity. Podeu inventar l'aspecte i el nom dels personatges.
+Prepareu **vuit personatges i tres animals**, redissenyeu peces de la **interfície** i proveu el resultat a Unity. Repartiu les onze places entre els onze alumnes. Podeu inventar l'aspecte i el nom dels personatges.
+
+Traieu una [carta de missió](https://santa-drift-racer.pages.dev/guia/missions.html) per alumne. Cada carta assigna la plaça 3D, els PNG de la interfície i la prova que haureu de fer dins del joc. A la mateixa pàgina hi ha el pla de les sis sessions.
 
 ## Què hi ha al paquet
 
 | Fitxer | Per a què serveix |
 | --- | --- |
-| `santa-drift-inici.blend` | Vuit referències amb malla i esquelet, vuit col·leccions de treball i el material de la paleta. |
-| `models-referencia/` | Un GLB per cadascuna de les vuit places. |
+| `santa-drift-inici.blend` | Onze referències amb malla i esquelet, onze col·leccions de treball i el material de la paleta. |
+| `models-referencia/` | Un GLB per cadascuna de les onze places. |
 | `mides-i-limits.csv` | Mides, triangles, pes, ossos i sufix de cada plaça. |
 | `paleta-santa-drift.png` i `paleta-guia.png` | Textura oficial i llegenda de colors. |
 | `plantilla-ui/` | PSD, PNG de referència, mides i esquemes de la interfície. |
@@ -41,4 +43,5 @@ Obre el projecte `PodRacer` amb Unity **6000.6.10f1**.
 1. Desa els GLB i TXT a `Assets/ALUMNAT/Models` i els PNG a `Assets/ALUMNAT/UI`.
 2. Executa **Santa Drift › Alumnat › Comprova els assets**. Revisa els avisos i corregeix els errors. Busca els personatges i els animals al garatge.
 3. Obre **Santa Drift › Alumnat › Proves de la interfície** i prem **Play**. Tria la pantalla i mira-la a la pestanya **Game**. Pots activar els controls tàctils. Quan canviïs un PNG, surt de Play i torna-hi a entrar.
-4. Adjunta la fitxa, els fitxers i captures que mostrin el resultat al joc.
+4. Per canviar la posició dels botons, activa **Redistribueix els botons** i arrossega'ls a **Game**. Desactiva l'edició per provar-los i prem **Desa la distribució**. Pots ajustar escriptori i mòbil per separat.
+5. Adjunta `Assets/ALUMNAT/UI/distribucio-ui.json` amb els PNG, la fitxa i les captures del resultat al joc.

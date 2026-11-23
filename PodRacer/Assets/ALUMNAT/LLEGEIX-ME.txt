@@ -14,39 +14,9 @@ UI · Interfície
   Els sufixos -hover, -premut i -desactivat corresponen als estats dels botons.
   Obre Santa Drift > Alumnat > Proves de la interfície per veure totes les pantalles.
 
-Models · Objectes 3D
-  Obre els GLB de partida amb Blender. Hi ha avets, cases, fanals, arbres,
-  arcs, regals, anelles, obstacles i panells del constructor de circuits.
-  Exporta en glTF Binary (.glb) amb escala 1 i aplica les transformacions.
-  Substitueix el GLB o desa'l amb un prefix, per exemple 3d-garcia-marta-avet.glb.
-  Un GLB amb prefix per a la mateixa peça té prioritat sobre el fitxer de partida.
-  Mantingues l'origen, les mides i el davant del model de referència.
-  Els colors dels GLB es llegeixen dels UV i de paleta-santa-drift.png.
-  Personatges/ conté els set conductors i Animals/ conté els tres animals de tir.
-  Conserva els ossos i els seus noms perquè el joc pugui animar-los.
-  Trineus/ conté els tres dissenys del garatge. Exporta tot el trineu amb
-  els patins i els ornaments en un sol GLB.
-  Als tres GLB de partida, les caselles COLOR TRINEU i ADORNS de la paleta
-  prenen els colors del corredor. En un lliurament amb prefix, es mantenen
-  els colors dissenyats per l'alumne.
-
-Mapa · Prefabs i materials
-  Obre el prefab del circuit o de Comu fent doble clic a la pestanya Project.
-  Pots canviar els materials o substituir una malla dins del prefab. Conserva
-  el nom del prefab i l'origen del seu objecte arrel.
-  Cada circuit original té prefabs per a la calçada, els marges, les bifurcacions,
-  els viaductes, els salts, els cartells i les garlandes.
-  Comu conté el pessebre, els Reis, les muntanyes i altres peces compartides.
-  Mantingues la forma i l'alçada de la calçada i les entrades dels salts.
-  La conducció i les col·lisions segueixen el traçat de la cursa.
-
-Circuits · Constructor
-  Els circuits nous es desen com a JSON amb Santa Drift > Constructor de circuits.
-  La calçada s'ajusta al traçat que construeixis i el decorat per trams fa servir
-  els fitxers pista-*.glb de Models.
-
-Comprova els canvis
-  Obre Assets/SantaDrift/Scenes/PolarSprint.unity i prem Play per provar una cursa.
-  Santa Drift > Alumnat > Comprova els assets verifica noms, mides i formats.
-  El resultat es desa a INFORME.txt. Si treus una peça, el joc pot recuperar
-  la seva versió original.
+Per comprovar-ho tot: menú Santa Drift > Alumnat > Comprova els assets.
+L'informe també es desa a INFORME.txt dins d'aquesta carpeta.
+Per provar els PNG en diferents pantalles: Santa Drift > Alumnat > Proves de la interfície.
+En Play, activa Redistribueix els botons i arrossega'ls a Game.
+Desa la distribució genera UI/distribucio-ui.json. Lliura'l amb els PNG.
+Si una peça no té fitxer, el joc fa servir la peça original.

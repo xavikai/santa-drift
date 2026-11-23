@@ -24,6 +24,7 @@ namespace SantaDrift.UnityDemo
         bool forcedTouch, forcedKeyboard;
 
         VisualElement menu, options, room, garage, hud, pauseDim, onlineDim, resultsDim, touchLayer;
+        UiLayout layout;
 
         // Menú
         bool optionsOpen;
@@ -122,6 +123,17 @@ namespace SantaDrift.UnityDemo
             BuildModals();
             // Peces de la interfície dissenyades per l'alumnat (Assets/ALUMNAT/UI).
             UiSkin.Apply(root, countdownLabel);
+            var catalog = Game.Alumnat.Models.Catalog;
+            layout = new UiLayout(root, catalog ? catalog.uiLayout : null);
+            layout.Register("menu", menu);
+            layout.Register("options", options);
+            layout.Register("room", room);
+            layout.Register("garage", garage);
+            layout.Register("hud", hud);
+            layout.Register("pause", pauseDim);
+            layout.Register("online", onlineDim);
+            layout.Register("results", resultsDim);
+            layout.Register("touch", touchLayer);
 
             forcedTouch = WebPlatform.UrlFlag("touch");
             forcedKeyboard = WebPlatform.UrlFlag("keyboard");
@@ -159,13 +171,14 @@ namespace SantaDrift.UnityDemo
         Label Title(VisualElement parent, string text, string classes = "title") { var l = Txt(parent, text, classes); if (titleFont) l.style.unityFontDefinition = FontDefinition.FromFont(titleFont); return l; }
         static Button Btn(VisualElement parent, string text, Action click, string classes = "btn")
         {
-            var b = Add(parent, new Button(click) { text = text }, classes);
+            var b = Add(parent, new Button(click) { text = text, name = text }, classes);
             b.focusable = false;
             return b;
         }
-        Button Chip(VisualElement parent, Func<string> text, Func<bool> on, Action click)
+        Button Chip(VisualElement parent, string id, Func<string> text, Func<bool> on, Action click)
         {
             var b = Btn(parent, text(), click, "chip");
+            b.name = id;
             chips.Add((b, text, on));
             return b;
         }
@@ -218,7 +231,7 @@ namespace SantaDrift.UnityDemo
             var controls = Box(panel, "menu-footer touch-only");
             controls.style.marginTop = 8;
             AddControlChips(controls, false);
-            if (WebPlatform.CanToggleFullscreen) Chip(footer, () => "PANTALLA COMPLETA", () => false, WebPlatform.ToggleFullscreen);
+            if (WebPlatform.CanToggleFullscreen) Chip(footer, "fullscreen", () => "PANTALLA COMPLETA", () => false, WebPlatform.ToggleFullscreen);
             else if (WebPlatform.IsBrowser && !WebPlatform.IsStandalone)
             {
                 var tip = Txt(panel, "A l'iPhone, per jugar a pantalla completa: Comparteix › Afegeix a la pantalla d'inici.", "small muted center touch-only");
@@ -229,13 +242,13 @@ namespace SantaDrift.UnityDemo
 
         void AddControlChips(VisualElement parent, bool racing)
         {
-            Chip(parent, () => tiltControls ? "CONTROLS: INCLINA EL MÒBIL" : "CONTROLS: BOTONS", () => tiltControls, () => SetTiltControls(!tiltControls, true)).AddToClassList("touch-only");
-            Chip(parent, () => $"SENSIBILITAT: {TiltNames[tiltSensitivity]}", () => false, () =>
+            Chip(parent, "control-mode", () => tiltControls ? "CONTROLS: INCLINA EL MÒBIL" : "CONTROLS: BOTONS", () => tiltControls, () => SetTiltControls(!tiltControls, true)).AddToClassList("touch-only");
+            Chip(parent, "steering-sensitivity", () => $"SENSIBILITAT: {TiltNames[tiltSensitivity]}", () => false, () =>
             {
                 tiltSensitivity = (tiltSensitivity + 1) % TiltNames.Length;
                 PlayerPrefs.SetInt("sd.tiltSensitivity", tiltSensitivity); PlayerPrefs.Save();
             }).AddToClassList("touch-only");
-            if (racing) Chip(parent, () => "CENTRA EL VOLANT", () => false, CenterTilt).AddToClassList("touch-only");
+            if (racing) Chip(parent, "center-steering", () => "CENTRA EL VOLANT", () => false, CenterTilt).AddToClassList("touch-only");
         }
 
         void SetTiltControls(bool on, bool save)
@@ -257,10 +270,10 @@ namespace SantaDrift.UnityDemo
 
         void AddSoundChips(VisualElement parent)
         {
-            Chip(parent, () => R.Sound.Muted ? "SO: NO" : $"SO: {Mathf.RoundToInt(R.Sound.Volume * 100)}%", () => !R.Sound.Muted, () => R.Sound.ToggleMute());
-            Chip(parent, () => R.Sound.MusicEnabled ? "MÚSICA: SÍ" : "MÚSICA: NO", () => R.Sound.MusicEnabled, () => R.Sound.ToggleMusic());
-            Chip(parent, () => "VOLUM −", () => false, () => R.Sound.ChangeVolume(-.1f));
-            Chip(parent, () => "VOLUM +", () => false, () => R.Sound.ChangeVolume(.1f));
+            Chip(parent, "sound", () => R.Sound.Muted ? "SO: NO" : $"SO: {Mathf.RoundToInt(R.Sound.Volume * 100)}%", () => !R.Sound.Muted, () => R.Sound.ToggleMute());
+            Chip(parent, "music", () => R.Sound.MusicEnabled ? "MÚSICA: SÍ" : "MÚSICA: NO", () => R.Sound.MusicEnabled, () => R.Sound.ToggleMusic());
+            Chip(parent, "volume-down", () => "VOLUM −", () => false, () => R.Sound.ChangeVolume(-.1f));
+            Chip(parent, "volume-up", () => "VOLUM +", () => false, () => R.Sound.ChangeVolume(.1f));
         }
 
         void BuildRoom()
@@ -346,6 +359,7 @@ namespace SantaDrift.UnityDemo
         VisualElement OptionRow(VisualElement parent, string title, Action previous, Action next, out Label value)
         {
             var row = Box(parent, "option");
+            row.name = title;
             Btn(row, "‹", previous, "btn btn--arrow");
             var text = Box(row, "option-text");
             Txt(text, title, "option-title");
@@ -365,6 +379,7 @@ namespace SantaDrift.UnityDemo
             Btn(head, "MENÚ", () => R.Garage.Back(), "btn btn--ghost btn--small");
             // Al mòbil el botó de sortida va a dalt perquè sempre es vegi.
             garageStartTop = Btn(head, "A LA GRAELLA!", () => R.BeginConfiguredRace(), "btn btn--primary btn--small garage-start-top touch-only");
+            garageStartTop.name = "start-touch";
 
             var body = Box(garage, "garage-body");
             var options = Box(body, "garage-options");
@@ -448,6 +463,7 @@ namespace SantaDrift.UnityDemo
             placeTotal = Title(placeCol, "/ 8", "hud-v");
             placeTotal.style.fontSize = 22;
             var pause = Btn(top, "", () => Press(Key.Escape), "round");
+            pause.name = "pause";
             var pauseIcon = new UiIcon(UiIcon.Kind.Pause);
             pause.Add(pauseIcon);
 
@@ -561,9 +577,10 @@ namespace SantaDrift.UnityDemo
             else { R.Reset(); R.Garage.Refresh(); }
         }
 
-        TouchButton TouchControl(Key? hold, Action press)
+        TouchButton TouchControl(string id, Key? hold, Action press)
         {
             var e = Box(touchLayer, "tbtn");
+            e.name = id;
             var b = new TouchButton { Element = e, Hold = hold, Press = press };
             touchButtons.Add(b);
             return b;
@@ -591,45 +608,46 @@ namespace SantaDrift.UnityDemo
         void BuildTouch()
         {
             touchLayer = Box(root, "touch-layer");
-            leftButton = TouchControl(Key.A, null);
+            leftButton = TouchControl("left", Key.A, null);
             leftButton.Element.AddToClassList("tbtn--left");
             leftButton.Element.Add(new UiIcon(UiIcon.Kind.Left));
-            rightButton = TouchControl(Key.D, null);
+            rightButton = TouchControl("right", Key.D, null);
             rightButton.Element.AddToClassList("tbtn--right");
             rightButton.Element.Add(new UiIcon(UiIcon.Kind.Right));
             altSlider = Box(touchLayer, "alt-slider");
+            altSlider.name = "altitude";
             altFill = Box(altSlider, "alt-fill");
             Txt(altSlider, "ALÇADA", "alt-label");
             altThumb = Box(altSlider, "alt-thumb");
             altThumb.Add(new UiIcon(UiIcon.Kind.Up));
 
-            gasButton = TouchControl(null, null);
+            gasButton = TouchControl("throttle", null, null);
             gasButton.Element.AddToClassList("tbtn--gas");
             Txt(gasButton.Element, "GAS", "tbtn-label tbtn-label--big");
             Txt(gasButton.Element, "accelera", "tbtn-sub");
 
-            driftButton = TouchControl(Key.L, null);
+            driftButton = TouchControl("drift", Key.L, null);
             driftButton.Element.AddToClassList("tbtn--drift");
             driftLabel = Txt(driftButton.Element, "DERRAPA", "tbtn-label");
             driftSub = Txt(driftButton.Element, "mantén + gira", "tbtn-sub");
 
-            brakeButton = TouchControl(null, null);
+            brakeButton = TouchControl("brake", null, null);
             brakeButton.Element.AddToClassList("tbtn--brake");
             Txt(brakeButton.Element, "FRENA", "tbtn-label");
 
-            giftButton = TouchControl(null, () => Press(Key.E));
+            giftButton = TouchControl("gift", null, () => Press(Key.E));
             giftButton.Element.AddToClassList("tbtn--gift");
             touchGift = new UiIcon(UiIcon.Kind.Gift);
             giftButton.Element.Add(touchGift);
             giftCount = Txt(giftButton.Element, "20", "tbtn-count");
 
-            abilityButton = TouchControl(null, () => Press(Key.F));
+            abilityButton = TouchControl("ability", null, () => Press(Key.F));
             abilityButton.Element.AddToClassList("tbtn--ability");
             abilityTouch = abilityButton.Element;
             touchAbility = new UiIcon(UiIcon.Kind.Ability);
             abilityButton.Element.Add(touchAbility);
 
-            recoverButton = TouchControl(null, () => Press(Key.R));
+            recoverButton = TouchControl("recover", null, () => Press(Key.R));
             recoverButton.Element.AddToClassList("tbtn--recover");
             var recoverIcon = new UiIcon(UiIcon.Kind.Recover);
             recoverIcon.style.width = 28; recoverIcon.style.height = 28;
@@ -682,10 +700,13 @@ namespace SantaDrift.UnityDemo
             SantaDrift.Engine.Input.Touch = on;
             root.EnableInClassList("touch", on);
             settings.referenceResolution = on ? TouchReference : DesktopReference;
+            layout.SetMode(on);
             if (!on) SantaDrift.Engine.Input.Virtual.Clear();
         }
 
 #if UNITY_EDITOR
+        public UiLayout PreviewLayout => layout;
+
         public void PreviewInputMode(bool touch)
         {
             forcedTouch = touch;
@@ -792,6 +813,12 @@ namespace SantaDrift.UnityDemo
             UiSkin.Tick();
             if (boot == null || R == null || root == null) return;
             DetectInputMode();
+#if UNITY_EDITOR
+            if (layout.Editing) {
+                SantaDrift.Engine.Input.Virtual.Clear();
+                SantaDrift.Engine.Input.VirtualSteer = 0;
+            } else
+#endif
             PollTouchControls();
 
             bool menuOn = R.ModeScreen, roomOn = R.RoomOpen && !R.OnlineMenuOpen, garageOn = R.GarageOpen && !menuOn && !roomOn;

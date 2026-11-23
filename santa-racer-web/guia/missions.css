@@ -1,0 +1,67 @@
+.mission-hero { background: radial-gradient(ellipse at 86% 16%, #34576e, transparent 65%), #0d2032; color: #f5faff; }
+.mission-intro { padding-block: clamp(2.2rem, 6vw, 4.3rem); }
+.mission-intro h1 { max-width: 14ch; }
+.mission-intro .eyebrow { color: var(--ice); }
+.mission-intro .intro { max-width: 50ch; }
+.mission-time { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-top: 1.2rem; color: #deecf6; font-weight: 700; }
+.mission-time span { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+.draw-panel { border: 1px solid #c2d8e4; border-radius: 13px; background: #e9f4fa; padding: 1rem; }
+.draw-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; }
+.button { cursor: pointer; }
+button:disabled { opacity: .58; cursor: default; }
+.text-button { padding: .4rem 0; border: 0; background: none; color: var(--blue); cursor: pointer; font-weight: 700; text-decoration: underline; }
+.deck-progress { margin-top: .65rem; font-weight: 700; }
+.data-error { color: #a13021; }
+.drawn-card .mission-card { margin-top: .85rem; max-width: 32rem; }
+.shared-rules { padding: 1rem 0 1.3rem; }
+.shared-rules h3 { margin-block: .4rem; }
+.shared-rules ol { color: var(--muted); margin: .5rem 0 0; padding-left: 1.3rem; }
+.shared-rules li + li { margin-top: .35rem; }
+.mission-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.mission-card { min-width: 0; background: white; border: 1px solid var(--edge); border-top: 4px solid #2b6380; border-radius: 10px; padding: .9rem; display: flex; flex-direction: column; gap: .55rem; }
+.mission-card[data-kind="animal"] { border-top-color: #ac722f; }
+.mission-card[data-drawn="true"] { border-color: #559ab5; }
+.mission-card header { display: grid; grid-template-columns: minmax(0, 1fr) 5.25rem; align-items: center; gap: .35rem; }
+.mission-card header img { width: 5.25rem; height: auto; border-radius: 5px; }
+.card-id { font-size: .88rem; color: var(--blue); font-weight: 750; }
+.mission-card h3 { font-size: 1.18rem; margin-top: .2rem; }
+.mission-card p { color: var(--muted); font-size: .93rem; }
+.mission-card code { display: block; }
+.mission-card .checks { font-size: .85rem; color: var(--ink); }
+.card-access { margin-top: auto; display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: center; column-gap: .6rem; }
+.card-qr { grid-row: span 2; }
+.card-qr img { width: 100%; height: auto; }
+.qr-caption { align-self: end; font-size: .85rem; color: var(--muted); }
+.mission-card .links { align-self: start; display: flex; gap: .2rem .8rem; flex-wrap: wrap; font-size: .9rem; font-weight: 700; }
+.sessions { list-style: none; counter-reset: session; padding: 0; margin: 0; }
+.sessions li { counter-increment: session; display: grid; grid-template-columns: minmax(8rem, .85fr) minmax(0, 3fr); gap: .75rem 1.4rem; padding: 1rem 0; border-bottom: 1px solid var(--edge); }
+.sessions li > div:first-child { font-weight: 750; color: var(--blue); }
+.sessions li > div:first-child::before { content: 'Sessió ' counter(session); display: block; color: var(--ink); }
+.sessions p { color: var(--muted); margin-top: .4rem; }
+@media (max-width: 890px) { .mission-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 550px) {
+  .mission-grid, .sessions li { grid-template-columns: 1fr; }
+  .mission-card header { grid-template-columns: minmax(0, 1fr) 5.5rem; }
+}
+@media print {
+  @page { size: A4; margin: 13mm; }
+  :root { color: #111; background: white; }
+  .top, footer, .mission-hero, .draw-panel, .mission-card .links { display: none !important; }
+  .wrap { width: 100%; }
+  .module { border: 0; padding: 0; }
+  .module-heading { margin-bottom: 7mm; }
+  .module-heading h2 { font-size: 20pt; }
+  .module-heading p { font-size: 9.5pt !important; }
+  .shared-rules { break-inside: avoid; margin-bottom: 2mm; }
+  .shared-rules li { font-size: 9pt; }
+  .mission-grid { display: block; columns: 2; column-gap: 4mm; }
+  .mission-card { display: inline-flex; width: 100%; break-inside: avoid; border: 1px solid #555 !important; margin-bottom: 4mm; padding: 3mm; gap: 2mm; }
+  .mission-card h3 { font-size: 11pt; }
+  .mission-card p, .mission-card .checks, .card-id { font-size: 8.5pt; }
+  .mission-card header img { width: 20mm; }
+  .card-access { grid-template-columns: 27mm minmax(0, 1fr); gap: 2mm; }
+  .card-qr { grid-row: auto; }
+  .qr-caption { align-self: center; font-size: 8pt; }
+  .class-schedule { break-before: page; }
+  .sessions li { break-inside: avoid; }
+}

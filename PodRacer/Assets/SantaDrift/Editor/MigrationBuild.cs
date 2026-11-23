@@ -13,12 +13,14 @@ public static class MigrationBuild {
  public static void Prepare(){Directory.CreateDirectory("work");PlayerSettings.productName="Santa Drift Racer";EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);var boot=new GameObject("Santa Drift Network").AddComponent<FullRaceBootstrap>();boot.Palette=AssetDatabase.LoadAssetAtPath<WinterPalette>("Assets/SantaDrift/Generated/WinterPalette.asset");if(File.Exists("../online/endpoint.txt"))boot.RoomServer=File.ReadAllText("../online/endpoint.txt").Trim();EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene(),Scene);EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene(Scene,true)};AssetDatabase.SaveAssets();}
  [MenuItem("Santa Drift/Validate migrated game")]
  public static void Validate(){Directory.CreateDirectory("work");EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);var boot=new GameObject("Migration checks").AddComponent<FullRaceBootstrap>();boot.Palette=AssetDatabase.LoadAssetAtPath<WinterPalette>("Assets/SantaDrift/Generated/WinterPalette.asset");boot.Initialize(true);var r=boot.Race;var p=r.Player;
- Check(r.Racers.Count==8,"eight racers");Check(r.MysteryBoxes.Count==15,"fifteen surprise boxes");Check(r.Tions.Count==2,"two Tio stations");Check(GarageConfig.Options[0].Length==7,"seven characters");
+ Check(r.Racers.Count==8,"eight racers");Check(r.MysteryBoxes.Count==15,"fifteen surprise boxes");Check(r.Tions.Count==2,"two Tio stations");
+ Check(GarageConfig.Options[0].Length==8 && Art.ConductorSlots.Length==8,"eight character slots");
+ Check(OnlineSession.ValidStyle(new[]{7,0,0,0,0,0})&&!OnlineSession.ValidStyle(new[]{8,0,0,0,0,0}),"eighth character accepted online");
  r.ChooseLocal(0);
  r.Garage.Row=0;r.Garage.HandleKey(G.Key.Up);Check(r.Garage.Row==2,"garage keyboard wraps across three selectors");
  r.Garage.Change(1,1);Check(r.Appearance.Values[GarageConfig.SleighField]==1,"middle selector changes the sleigh");
  r.Garage.Change(1,-1);
- r.Garage.Change(2,1);r.Garage.Change(0,-1);Check(r.Appearance.Values[GarageConfig.AnimalField]==1,"selecting a character keeps the chosen animal");
+ r.Garage.Change(2,1);r.Garage.Change(0,-1);Check(r.Player.CharacterIndex==GarageConfig.ClassCharacter && r.Appearance.Values[GarageConfig.AnimalField]==1,"eighth character selectable without changing the animal");
  r.Garage.Change(0,1);r.Garage.Change(2,-1);
  // Measure steering against the actual Unity chase-camera right vector, rather than a world axis.
  foreach(bool drift in new[]{false,true})foreach(bool right in new[]{false,true}){

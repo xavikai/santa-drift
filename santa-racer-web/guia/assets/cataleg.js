@@ -61,6 +61,42 @@ const racerCatalog = {
       "note": "Pots inventar el personatge. Conserva les mides i l'esquelet de la referència."
     },
     {
+      "slug": "conductor-tio",
+      "group": "Conductors",
+      "name": "Referència 6 · 1,2 m",
+      "height": "1,2",
+      "size": "1,203 x 0,82 x 1,369",
+      "triangles": 1500,
+      "weight": 400,
+      "rig": "Conductor (arrel, cos, cap, bras.L, bras.R)",
+      "playerColor": "No",
+      "note": "Pots inventar el personatge. Conserva les mides i l'esquelet de la referència."
+    },
+    {
+      "slug": "conductor-rei-melcior",
+      "group": "Conductors",
+      "name": "Referència 7 · 1,68 m",
+      "height": "1,68",
+      "size": "1,675 x 1,006 x 1,181",
+      "triangles": 1500,
+      "weight": 400,
+      "rig": "Conductor (arrel, cos, cap, bras.L, bras.R)",
+      "playerColor": "No",
+      "note": "Pots inventar el personatge. Conserva les mides i l'esquelet de la referència."
+    },
+    {
+      "slug": "conductor-08",
+      "group": "Conductors",
+      "name": "Referència 8 · 1,84 m",
+      "height": "1,84",
+      "size": "1,84 x 1,1 x 1,29",
+      "triangles": 1500,
+      "weight": 400,
+      "rig": "Conductor (arrel, cos, cap, bras.L, bras.R)",
+      "playerColor": "No",
+      "note": "Pots inventar el personatge. Conserva les mides i l'esquelet de la referència."
+    },
+    {
       "slug": "animal-ren",
       "group": "Animals",
       "name": "Ren",

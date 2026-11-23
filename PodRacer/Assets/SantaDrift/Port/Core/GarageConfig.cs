@@ -7,7 +7,7 @@ namespace SantaDrift {
 public sealed class GarageConfig
 {
     public static readonly string[][] Options = {
-        new[]{"Pare Noel", "Mare Noel", "Elf del bosc", "Ninot de neu", "Caganer", "Tió", "Rei Melcior"},
+        new[]{"Pare Noel", "Mare Noel", "Elf del bosc", "Ninot de neu", "Caganer", "Tió", "Rei Melcior", "Personatge 8"},
         new[]{"Vermell Nadal", "Verd avet", "Blau polar", "Lila màgic", "Daurat", "Rosa gebrat"},
         new[]{"Clàssic", "Esportiu", "Bastó de caramel"},
         new[]{"Or", "Plata", "Vermell cirera"},
@@ -17,7 +17,7 @@ public sealed class GarageConfig
     public static readonly Color[] Paints={Art.Red,new("269e73"),new("53aee6"),new("aa75e0"),new("eab44f"),new("f08fba")};
     public static readonly Color[] Trims={Art.Gold,new("d2e8f4"),new("bb304d")};
     public readonly int[] Values=new int[6];
-    public const int KingCharacter=6,Camels=2;
+    public const int KingCharacter=6,ClassCharacter=7,Camels=2;
     // Keep the six saved/network fields, including the old appearance fields.
     public const int CharacterField = 0, SleighField = 2, AnimalField = 5;
     public static readonly int[] SelectorFields = { CharacterField, SleighField, AnimalField };

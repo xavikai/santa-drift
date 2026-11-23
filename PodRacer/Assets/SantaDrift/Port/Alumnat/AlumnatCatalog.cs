@@ -23,14 +23,8 @@ public sealed class AlumnatCatalog : U.ScriptableObject
     public List<ModelEntry> mapPrefabs = new();
     public List<ImageEntry> images = new();
     public List<TextEntry> circuits = new();
-    public StyleSheet uiStyle;
-    public U.Font titleFont, bodyFont;
-    public U.GameObject MapPrefab(string key)
-    {
-        foreach (var entry in mapPrefabs)
-            if (entry.key == key && entry.model) return entry.model;
-        return null;
-    }
+    public U.Font font;
+    public U.TextAsset uiLayout;
 
     public ModelEntry FindModel(string key)
     {

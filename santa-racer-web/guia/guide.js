@@ -1,5 +1,6 @@
 const get = id => document.getElementById(id);
 const kit = 'assets/carpeta-alumnat-santa-drift';
+const parameters = new URLSearchParams(location.search);
 const model = { select: get('model-select'), file: get('model-file'), feedback: get('model-feedback') };
 const ui = { select: get('ui-select'), state: get('ui-state'), file: get('ui-file'), feedback: get('ui-feedback') };
 
@@ -65,7 +66,7 @@ function validModelFilename(name, slug) {
   return name.endsWith(suffix) && /^[^\s\\/:*?"<>|-]+-[^\s\\/:*?"<>|-]+-[^\s\\/:*?"<>|-]+$/.test(name.slice(0, -suffix.length));
 }
 
-function setupModels(rows) {
+function setupModels(rows, assignedModel) {
   const entries = new Map(rows.map(row => [row.slug, row]));
   const naming = get('character-naming');
   const filenameField = get('character-glb');
@@ -73,18 +74,22 @@ function setupModels(rows) {
   const modelPicture = get('model-reference');
   const cards = new Map();
   let revision = 0;
-  fillSelect(model.select, rows, row => row.slug, row => row.name, 'animal-ren');
-  for (const row of rows) {
-    const container = get(row.group === 'Conductors' ? 'driver-images' : 'animal-images');
-    cards.set(row.slug, previewCard(container, {
-      source: `assets/models/${row.slug}.webp`, label: row.name, isModel: true
-    }, () => {
-      model.select.value = row.slug;
-      render();
-      focusTool(model.select);
-    }));
+  const first = parameters.get('model');
+  fillSelect(model.select, rows, row => row.slug, row => row.name,
+    assignedModel ?? (entries.has(first) ? first : 'animal-ren'));
+  if (!assignedModel) {
+    for (const row of rows) {
+      const container = get(row.group === 'Conductors' ? 'driver-images' : 'animal-images');
+      cards.set(row.slug, previewCard(container, {
+        source: `assets/models/${row.slug}.webp`, label: row.name, isModel: true
+      }, () => {
+        model.select.value = row.slug;
+        render();
+        focusTool(model.select);
+      }));
+    }
+    get('model-gallery').hidden = false;
   }
-  get('model-gallery').hidden = false;
 
   model.select.addEventListener('change', render);
   model.file.addEventListener('change', checkFile);
@@ -172,17 +177,19 @@ const stateLabels = {
   actiu: 'Actiu', seleccionada: 'Seleccionada', jo: 'Fila del jugador'
 };
 
-function setupInterface(rows) {
+function setupInterface(rows, scoped = false) {
   const entries = new Map(rows.map(row => [row.file, row]));
   const galleryGroup = get('ui-gallery-group');
   const galleryItems = get('ui-images');
   let cards = new Map();
   let revision = 0;
   let currentPreview;
-  fillSelect(ui.select, rows, row => row.file, row => row.file, 'boto-principal.png');
+  const first = parameters.get('ui');
+  fillSelect(ui.select, rows, row => row.file, row => row.file,
+    scoped ? rows[0].file : (entries.has(first) ? first : 'boto-principal.png'));
   const groups = [...new Set(rows.map(row => row.group))];
   galleryGroup.replaceChildren(new Option('Totes les peces', ''), ...groups.map(group => new Option(group, group)));
-  galleryGroup.value = 'Botons';
+  galleryGroup.value = scoped ? '' : 'Botons';
   galleryGroup.addEventListener('change', renderGallery);
   get('ui-gallery').hidden = false;
   ui.state.disabled = false;
@@ -197,21 +204,25 @@ function setupInterface(rows) {
     cards = new Map();
     for (const row of rows) {
       if (galleryGroup.value && row.group !== galleryGroup.value) continue;
-      const card = previewCard(galleryItems, {
-        source: `${kit}/plantilla-ui/peces/${row.file}`, label: row.file
-      }, () => {
-        ui.select.value = row.file;
-        renderStates();
-        focusTool(ui.select);
-      });
-      card.setAttribute('aria-pressed', String(row.file === ui.select.value));
-      cards.set(row.file, card);
+      const previews = scoped ? Object.entries(row.files) : [['base', row.file]];
+      for (const [state, filename] of previews) {
+        const card = previewCard(galleryItems, {
+          source: `${kit}/plantilla-ui/peces/${filename}`, label: filename
+        }, () => {
+          ui.select.value = row.file;
+          renderStates(scoped ? state : undefined);
+          focusTool(ui.select);
+        });
+        card.setAttribute('aria-pressed', String(row.file === ui.select.value && (!scoped || state === ui.state.value)));
+        cards.set(filename, card);
+      }
     }
   }
 
-  function renderStates() {
+  function renderStates(state) {
     const row = entries.get(ui.select.value);
     ui.state.replaceChildren(...Object.keys(row.files).map(state => new Option(stateLabels[state] ?? state, state)));
+    if (typeof state === 'string') ui.state.value = state;
     renderPiece();
   }
 
@@ -219,7 +230,7 @@ function setupInterface(rows) {
     const row = entries.get(ui.select.value);
     const filename = row.files[ui.state.value];
     const path = `${kit}/plantilla-ui/peces/${filename}`;
-    for (const [file, card] of cards) card.setAttribute('aria-pressed', String(file === row.file));
+    for (const [file, card] of cards) card.setAttribute('aria-pressed', String(file === (scoped ? filename : row.file)));
     get('ui-reference').src = path;
     get('ui-reference').alt = `Referència de ${filename}`;
     get('ui-download').href = path;
@@ -277,7 +288,8 @@ function setupInterface(rows) {
 
 const checklist = get('checklist');
 const checks = [...checklist.querySelectorAll('input')];
-const storageKey = 'santa-drift-racer-guia-v1';
+const cardNumber = parameters.get('c');
+const storageKey = cardNumber === null ? 'santa-drift-racer-guia-v1' : `santa-drift-racer-missio-${cardNumber}`;
 
 function updateProgress() {
   const completed = checks.filter(check => check.checked).map(check => check.value);
@@ -293,10 +305,49 @@ try {
 checklist.addEventListener('change', updateProgress);
 updateProgress();
 
+function setupMission() {
+  const title = get('mission-title');
+  get('mission-brief').hidden = false;
+  const mission = /^\d{2}$/.test(cardNumber) ? racerMissions[Number(cardNumber) - 1] : undefined;
+  if (!mission) {
+    title.textContent = 'Carta de missió desconeguda';
+    get('mission-goal').textContent = 'Torna a escanejar el QR de la teva carta.';
+    get('mission-nav').hidden = true;
+    return;
+  }
+  const assignedModel = racerCatalog.models.find(row => row.slug === mission.model);
+  const uiRows = racerCatalog.ui.flatMap(row => {
+    const files = Object.fromEntries(Object.entries(row.files).filter(([, name]) => mission.files.includes(name)));
+    const [first] = Object.values(files);
+    return first ? [{ ...row, file: first, files }] : [];
+  });
+  get('mission-number').textContent = `Carta ${cardNumber}`;
+  title.textContent = mission.title;
+  get('mission-goal').textContent = mission.goal;
+  document.title = `Carta ${cardNumber} · ${mission.title} · Santa Drift Racer`;
+  get('models-title').textContent = assignedModel.group === 'Animals' ? 'El teu animal' : 'El teu personatge';
+  get('mission-model').textContent = mission.model;
+  get('ui-title').textContent = 'Les teves peces de la UI';
+  get('character-step').hidden = get('mission-delivery-txt').hidden = assignedModel.group === 'Animals';
+  setupModels([assignedModel], mission.model);
+  setupInterface(uiRows, true);
+  document.documentElement.classList.add('mission-ready');
+}
+
 try {
-  setupModels(racerCatalog.models);
-  setupInterface(racerCatalog.ui);
+  if (cardNumber === null) {
+    setupModels(racerCatalog.models);
+    setupInterface(racerCatalog.ui);
+  } else {
+    setupMission();
+  }
 } catch {
+  if (cardNumber !== null) {
+    get('mission-brief').hidden = false;
+    get('mission-title').textContent = 'No s’ha pogut carregar la missió';
+    get('mission-goal').textContent = 'Torna a obrir l’enllaç del QR.';
+    get('mission-nav').hidden = true;
+  }
   for (const [tool, download] of [[model, 'model-download'], [ui, 'ui-download']]) {
     tool.select.disabled = true;
     get(download).hidden = true;
