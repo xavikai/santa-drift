@@ -1,6 +1,6 @@
 # Santa Drift Racer · Comença aquí
 
-Prepareu **cinc personatges i tres animals**, redissenyeu peces de la **interfície** i proveu el resultat a Unity. Podeu inventar l'aspecte i el nom dels personatges. Els circuits queden per a una altra pràctica.
+Prepareu **cinc personatges i tres animals**, redissenyeu peces de la **interfície** i proveu el resultat a Unity. Podeu inventar l'aspecte i el nom dels personatges.
 
 ## Què hi ha al paquet
 
