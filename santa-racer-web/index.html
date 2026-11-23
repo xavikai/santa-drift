@@ -82,9 +82,9 @@ if(bytes[0]===0x1f&&bytes[1]===0x8b)bytes=new Uint8Array(await new Response(new 
 return new Response(bytes,{status:200,headers:{'Content-Type':gzTypes[m[1]]}});};
 // El motor es carrega com a <script>, que no passa per fetch: es descomprimeix abans.
 const gzScript=async url=>url.endsWith('.gz')?URL.createObjectURL(await (await fetch(url)).blob()):url;
-const script=document.createElement('script');script.src='Build/Web.1d4826684ba3.loader.js';
+const script=document.createElement('script');script.src='Build/Web.db735aa936d6.loader.js';
 script.onload=async()=>createUnityInstance(canvas,{
-dataUrl:'Build/Web.b8d0ed65d1e2.data.gz',frameworkUrl:await gzScript('Build/Web.34e4dbc3d7da.framework.js.gz'),codeUrl:'Build/Web.3ed2028d5bca.wasm.gz',
+dataUrl:'Build/Web.83f5c5895292.data.gz',frameworkUrl:await gzScript('Build/Web.e8ee37dc6a94.framework.js.gz'),codeUrl:'Build/Web.3ed3a609f487.wasm.gz',
 streamingAssetsUrl:'StreamingAssets',companyName:'Santa Drift',productName:'Santa Drift Racer',productVersion:'0.2.0',
 devicePixelRatio:Math.min(window.devicePixelRatio||1,touch?1.75:1.5),
 showBanner:(message,type)=>{if(type==='error')document.getElementById('error').textContent=message}
