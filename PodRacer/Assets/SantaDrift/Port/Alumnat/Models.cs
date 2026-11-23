@@ -26,16 +26,17 @@ public static partial class Models
     // Posa el model de l'alumne dins de parent. Retorna el node creat, o null si la peça no té model.
     public static Node3D Spawn(string slot, Node3D parent, Vector3 at, float scale = 1, Color? paint = null, Color? trim = null, bool keepPalette = false)
     {
-        var prefab = Prefab(slot);
-        if (!prefab) return null;
+        var catalog = Catalog;
+        var entry = catalog ? catalog.FindModel(slot) : null;
+        if (entry == null) return null;
         var node = new Node3D { Name = "Alumnat · " + slot, Position = at }; parent.AddChild(node);
         node.Scale = Vector3.One * scale;
         var holder = new U.GameObject("GLB");
         holder.transform.SetParent(node.Go.transform, false);
         holder.transform.localRotation = U.Quaternion.Euler(0, FrontYaw, 0);
-        var instance = U.Object.Instantiate(prefab, holder.transform, false);
+        var instance = U.Object.Instantiate(entry.model, holder.transform, false);
         instance.name = slot;
-        Palette.ApplyTo(instance, paint ?? Art.Red, trim ?? Art.Gold, keepPalette);
+        Palette.ApplyTo(instance, paint ?? Art.Red, trim ?? Art.Gold, keepPalette && !entry.useRaceColors);
         return node;
     }
     public static bool Place(string slot, Node3D parent, Vector3 at, float scale = 1, Color? paint = null, Color? trim = null, bool keepPalette = false)

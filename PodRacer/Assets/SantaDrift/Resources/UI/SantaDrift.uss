@@ -679,8 +679,25 @@
 }
 
 .minimap {
+    --minimapa-calcada: #a2d0df;
+    --minimapa-contorn: #54778e;
+    --minimapa-anella: #8be9ed;
+    --minimapa-obstacle: #e34858;
+    --minimapa-punt: #ffd782;
+    --minimapa-caixa: #c889ff;
+    --minimapa-carbo: #ff6a2b;
+    --minimapa-jugador: #ffffff;
     flex-grow: 1;
 }
+
+.minimap .minimap-landmark {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    margin-top: -6px;
+}
+
 
 .hud-bottom {
     position: absolute;
@@ -714,8 +731,38 @@
 }
 
 .drift-bar {
+    flex-direction: row;
     height: 6px;
     margin-top: 6px;
+}
+
+.drift-segment {
+    flex-grow: 1;
+    flex-basis: 0;
+    background-color: #304b5c;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.drift-segment--gap {
+    margin-right: 6px;
+}
+
+.drift-fill {
+    height: 100%;
+    border-radius: 3px;
+}
+
+.drift-fill--1 { background-color: #56cfff; }
+.drift-fill--2 { background-color: #ffd15c; }
+.drift-fill--3 { background-color: #ff526b; }
+
+.ability-divider {
+    width: 1px;
+    height: 46px;
+    margin-left: 18px;
+    margin-right: 16px;
+    background-color: #365263;
 }
 
 .ability-card {

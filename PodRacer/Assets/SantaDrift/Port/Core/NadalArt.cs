@@ -182,6 +182,29 @@ public static partial class Art
     public static Node3D Nativity(Node3D parent, out Node3D kings)
     {
         var root = new Node3D(); parent.AddChild(root);
+        Alumnat.MapArt.Add(root, "pessebre", BuildNativity);
+        kings = new Node3D { Name = "Kings" }; root.AddChild(kings);
+        var robes = new[] { (new Color("6a3fa0"), Gold, Skin, Colors.White, new Color("c8283b")),
+                            (new Color("2f8a5f"), new Color("d2e8f4"), Skin, new Color("9a6a3a"), new Color("2c5ea8")),
+                            (new Color("d35a2b"), new Color("6a3fa0"), new Color("7a4b2c"), new Color("1f1a1a"), new Color("e8b03a")) };
+        var names = new[] { "caravana-melcior", "caravana-gaspar", "caravana-baltasar" };
+        for (int i = 0; i < names.Length; i++)
+        {
+            var (robe, cape, skin, beard, saddle) = robes[i];
+            var gift = i == 0 ? Gold : i == 1 ? new Color("cfd8e4") : new Color("b04a3a");
+            var group = Alumnat.MapArt.Add(kings, names[i], layer =>
+            {
+                Camel(layer, Vector3.Zero, saddle, .95f);
+                King(layer, new(0, 1.65f, .1f), robe, cape, skin, beard, .85f);
+                Present(layer, new(.62f, 1.45f, .3f), gift, .32f);
+            }, new(-9 + i * 3.3f, 0, -4.5f - i * .3f));
+            group.RotationDegrees = new(0, -78, 0);
+        }
+        return root;
+    }
+
+    private static void BuildNativity(Node3D root)
+    {
         Box(root, new(0, .05f, 0), new(22, .1f, 14), new("587d43"));
         for (int i = 0; i < 9; i++)
         {
@@ -240,22 +263,6 @@ public static partial class Art
             Ball(root, sheep, .38f, new("f6f3ea")).Scale = new(1, .85f, 1.3f);
             Ball(root, sheep + new Vector3(0, .1f, -.45f), .16f, Ink);
         }
-        // Els Reis de l'Orient arriben en fila cap a l'establia.
-        kings = new Node3D { Name = "Kings" }; root.AddChild(kings);
-        var robes = new[] { (new Color("6a3fa0"), Gold, Skin, Colors.White, new Color("c8283b")),
-                            (new Color("2f8a5f"), new Color("d2e8f4"), Skin, new Color("9a6a3a"), new Color("2c5ea8")),
-                            (new Color("d35a2b"), new Color("6a3fa0"), new Color("7a4b2c"), new Color("1f1a1a"), new Color("e8b03a")) };
-        for (int i = 0; i < 3; i++)
-        {
-            var (robe, cape, skin, beard, saddle) = robes[i];
-            var group = new Node3D { Position = new(-9 + i * 3.3f, 0, -4.5f - i * .3f), RotationDegrees = new(0, -78, 0) };
-            kings.AddChild(group);
-            Camel(group, Vector3.Zero, saddle, .95f);
-            King(group, new(0, 1.65f, .1f), robe, cape, skin, beard, .85f);
-            // Cofres d'or, encens i mirra.
-            Present(group, new(.62f, 1.45f, .3f), i == 0 ? Gold : i == 1 ? new("cfd8e4") : new("b04a3a"), .32f);
-        }
-        return root;
     }
 }
 

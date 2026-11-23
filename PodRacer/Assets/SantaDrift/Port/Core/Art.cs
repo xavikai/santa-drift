@@ -3,7 +3,7 @@ using SantaDrift.Engine;
 
 namespace SantaDrift {
 
-// All art is generated locally. No external assets, plugins or downloads required.
+// Peces visuals i models de reserva del joc.
 public static partial class Art
 {
     public static readonly Color Red = new("e34858"), Gold = new("ffd782"), Ice = new("8be9ed");
@@ -60,8 +60,13 @@ public static partial class Art
         parent.AddChild(root);
         var wood = new Color("612b43");
         var trim=GarageConfig.Trims[trimIndex];
-        // El GLB inclou el trineu sencer, amb els ornaments i els colors de l'alumne.
-        if(Alumnat.Models.Place(SleighSlots[Mathf.Clamp(style,0,2)],root,Vector3.Zero,keepPalette:true)){Character(root,character,color,trim);return root;}
+        // El GLB inclou el trineu sencer, amb els ornaments.
+        string slot = SleighSlots[Mathf.Clamp(style, 0, SleighSlots.Length - 1)];
+        if (Alumnat.Models.Place(slot, root, Vector3.Zero, paint: color, trim: trim, keepPalette: true))
+        {
+            Character(root, character, color, trim);
+            return root;
+        }
         Box(root, new(0, .42f, 0), new(1.45f, .35f, 2.25f), color);
         Box(root, new(0, .75f, .88f), new(1.5f, .72f, .2f), color);
         Box(root, new(-.74f, .63f, .1f), new(.12f, .55f, 1.9f), color);

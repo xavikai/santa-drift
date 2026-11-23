@@ -49,22 +49,22 @@ namespace SantaDrift.UnityDemo
             new() { File = "panell-hud", Group = "HUD", Where = "Requadres del HUD durant la cursa", Width = 320, Height = 152, Slice = 34, Match = e => Has(e, "hud-card") },
             new() { File = "logo-hud", Group = "HUD", Where = "Nom del joc a dalt a l'esquerra del HUD", Width = 360, Height = 80, Fit = Fit.Contain, HideContent = true, Match = e => Has(e, "hud-brand") },
             new() { File = "avis", Group = "HUD", Where = "Fons dels avisos (TURBO!, +2 REGALS...)", Width = 400, Height = 88, Slice = 30, Match = e => e is Label && e.parent != null && Has(e.parent, "toast") },
-            new() { File = "tactil-gas", Group = "Controls tàctils", Where = "Botó GAS", Width = 256, Height = 256, Fit = Fit.Stretch, HideContent = true, States = new[] { "premut" }, Match = e => Has(e, "tbtn--gas"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
-            new() { File = "tactil-fre", Group = "Controls tàctils", Where = "Botó FRENA", Width = 256, Height = 256, Fit = Fit.Stretch, HideContent = true, States = new[] { "premut" }, Match = e => Has(e, "tbtn--brake"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
-            new() { File = "tactil-derrapa", Group = "Controls tàctils", Where = "Botó DERRAPA", Width = 256, Height = 256, Fit = Fit.Stretch, HideContent = true, States = new[] { "premut" }, Match = e => Has(e, "tbtn--drift"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
-            new() { File = "tactil-regal", Group = "Controls tàctils", Where = "Botó per llançar regals (el número es manté)", Width = 256, Height = 256, Fit = Fit.Stretch, HideContent = true, States = new[] { "premut" }, Match = e => Has(e, "tbtn--gift"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
+            new() { File = "tactil-gas", Group = "Controls tàctils", Where = "Botó GAS", Width = 256, Height = 256, Fit = Fit.Stretch, States = new[] { "premut" }, Match = e => Has(e, "tbtn--gas"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
+            new() { File = "tactil-fre", Group = "Controls tàctils", Where = "Botó FRENA", Width = 256, Height = 256, Fit = Fit.Stretch, States = new[] { "premut" }, Match = e => Has(e, "tbtn--brake"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
+            new() { File = "tactil-derrapa", Group = "Controls tàctils", Where = "Botó DERRAPA", Width = 256, Height = 256, Fit = Fit.Stretch, States = new[] { "premut" }, Match = e => Has(e, "tbtn--drift"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
+            new() { File = "tactil-regal", Group = "Controls tàctils", Where = "Botó per llançar regals (la icona i el número es mantenen)", Width = 256, Height = 256, Fit = Fit.Stretch, States = new[] { "premut" }, Match = e => Has(e, "tbtn--gift"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
             new() { File = "tactil-habilitat", Group = "Controls tàctils", Where = "Botó d'habilitat (la icona de l'habilitat es manté)", Width = 256, Height = 256, Fit = Fit.Stretch, States = new[] { "premut" }, Match = e => Has(e, "tbtn--ability"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
-            new() { File = "tactil-recupera", Group = "Controls tàctils", Where = "Botó per tornar a la pista", Width = 128, Height = 128, Fit = Fit.Stretch, HideContent = true, States = new[] { "premut" }, Match = e => Has(e, "tbtn--recover"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
-            new() { File = "tactil-esquerra", Group = "Controls tàctils", Where = "Gir a l'esquerra (si no es juga inclinant el mòbil)", Width = 256, Height = 256, Fit = Fit.Stretch, HideContent = true, States = new[] { "premut" }, Match = e => Has(e, "tbtn--left"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
-            new() { File = "tactil-dreta", Group = "Controls tàctils", Where = "Gir a la dreta (si no es juga inclinant el mòbil)", Width = 256, Height = 256, Fit = Fit.Stretch, HideContent = true, States = new[] { "premut" }, Match = e => Has(e, "tbtn--right"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
+            new() { File = "tactil-recupera", Group = "Controls tàctils", Where = "Botó per tornar a la pista", Width = 128, Height = 128, Fit = Fit.Stretch, States = new[] { "premut" }, Match = e => Has(e, "tbtn--recover"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
+            new() { File = "tactil-esquerra", Group = "Controls tàctils", Where = "Gir a l'esquerra (si no es juga inclinant el mòbil)", Width = 256, Height = 256, Fit = Fit.Stretch, States = new[] { "premut" }, Match = e => Has(e, "tbtn--left"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
+            new() { File = "tactil-dreta", Group = "Controls tàctils", Where = "Gir a la dreta (si no es juga inclinant el mòbil)", Width = 256, Height = 256, Fit = Fit.Stretch, States = new[] { "premut" }, Match = e => Has(e, "tbtn--right"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
             new() { File = "tactil-alcada", Group = "Controls tàctils", Where = "Barra d'alçada del vol (el carril)", Width = 160, Height = 560, Fit = Fit.Stretch, Match = e => Has(e, "alt-slider"), Note = "Alt i estret: el joc l'estira a la mida de la barra" },
-            new() { File = "tactil-alcada-boto", Group = "Controls tàctils", Where = "Mànec de la barra d'alçada (el que es llisca)", Width = 160, Height = 96, Fit = Fit.Stretch, HideContent = true, States = new[] { "premut" }, Match = e => Has(e, "alt-thumb"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
+            new() { File = "tactil-alcada-boto", Group = "Controls tàctils", Where = "Mànec de la barra d'alçada (el que es llisca)", Width = 160, Height = 96, Fit = Fit.Stretch, States = new[] { "premut" }, Match = e => Has(e, "alt-thumb"), Variant = e => Has(e, "tbtn--down") ? "premut" : null },
         };
 
         // Icones (substitueixen les icones dibuixades pel joc). 96x96 px.
         public static readonly (string file, string where)[] Icons = {
             ("icona-regal", "Regals (HUD i botó de llançar)"), ("icona-caganer", "Caganer del pessebre (HUD)"), ("icona-estrella", "Estrella dels resultats"),
-            ("icona-pausa", "Botó de pausa"), ("icona-recupera", "Tornar a la pista"), ("icona-esquerra", "Fletxa de gir esquerra"), ("icona-dreta", "Fletxa de gir dreta"), ("icona-amunt", "Fletxa del mànec de la barra d'alçada"),
+            ("icona-pausa", "Botó de pausa"), ("icona-recupera", "Tornar a la pista"), ("icona-esquerra", "Fletxa de gir esquerra"), ("icona-dreta", "Fletxa de gir dreta"), ("icona-amunt", "Fletxa del mànec de la barra d'alçada"), ("icona-avall", "Fletxa avall"),
             ("icona-floc", "Floc de neu"), ("icona-habilitat-buida", "Sense habilitat"), ("icona-habilitat-bola", "Habilitat: bola de neu"),
             ("icona-habilitat-escut", "Habilitat: escut"), ("icona-habilitat-galetes", "Habilitat: galetes (turbo)"), ("icona-habilitat-carbo", "Habilitat: carbó"),
             ("icona-habilitat-reis", "Habilitat: regal dels Reis"),
@@ -84,12 +84,17 @@ namespace SantaDrift.UnityDemo
         public static void Apply(VisualElement root, Label countdown)
         {
             skinned.Clear(); countdownLabel = countdown; countdownShown = null;
+            var font = Models.Catalog ? Models.Catalog.titleFont : null;
+            if (font)
+                foreach (var title in root.Query<Label>().ToList().Where(e => Has(e, "title") || Has(e, "hud-v") || Has(e, "mode-title")))
+                    title.style.unityFontDefinition = FontDefinition.FromFont(font);
             if (!Any) return;
             var done = new HashSet<VisualElement>();
+            var elements = root.Query<VisualElement>().ToList();
             foreach (var piece in Pieces)
             {
                 if (!Image(piece.File)) continue;
-                foreach (var e in root.Query<VisualElement>().ToList())
+                foreach (var e in elements)
                 {
                     if (done.Contains(e) || !piece.Match(e)) continue;
                     done.Add(e);
@@ -98,16 +103,16 @@ namespace SantaDrift.UnityDemo
                     skinned.Add(s);
                 }
             }
-            var font = Models.Catalog.font;
-            if (font) foreach (var title in root.Query<Label>(className: "title").ToList().Concat(root.Query<Label>(className: "hud-v").ToList()).Concat(root.Query<Label>(className: "mode-title").ToList()))
-                title.style.unityFontDefinition = FontDefinition.FromFont(font);
         }
 
         static void Prepare(Skinned s)
         {
             var e = s.Element; var st = e.style; var p = s.Piece;
             st.backgroundColor = Color.clear;
-            st.borderTopWidth = st.borderBottomWidth = st.borderLeftWidth = st.borderRightWidth = 0;
+            if (p.File == "tactil-derrapa")
+                st.borderTopColor = st.borderBottomColor = st.borderLeftColor = st.borderRightColor = Color.clear;
+            else
+                st.borderTopWidth = st.borderBottomWidth = st.borderLeftWidth = st.borderRightWidth = 0;
             if (p.Fit == Fit.Slice)
             {
                 st.unitySliceLeft = st.unitySliceRight = st.unitySliceTop = st.unitySliceBottom = p.Slice;
@@ -190,7 +195,7 @@ namespace SantaDrift.UnityDemo
                 UiIcon.Kind.Gift => "icona-regal", UiIcon.Kind.Caganer => "icona-caganer", UiIcon.Kind.Star => "icona-estrella",
                 UiIcon.Kind.Pause => "icona-pausa", UiIcon.Kind.Recover => "icona-recupera", UiIcon.Kind.Left => "icona-esquerra",
                 UiIcon.Kind.Right => "icona-dreta", UiIcon.Kind.Snowflake => "icona-floc",
-                UiIcon.Kind.Up => "icona-amunt",
+                UiIcon.Kind.Up => "icona-amunt", UiIcon.Kind.Down => "icona-avall",
                 _ => ability switch
                 {
                     Game.HolidayAbility.Snowball => "icona-habilitat-bola", Game.HolidayAbility.Shield => "icona-habilitat-escut",

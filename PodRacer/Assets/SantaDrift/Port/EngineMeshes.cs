@@ -6,12 +6,12 @@ namespace SantaDrift.Engine {
 public class Mesh {public enum PrimitiveType{Triangles}public U.Mesh Native;public Vector3 NativeScale=Vector3.One;public StandardMaterial3D Material;public virtual void Prepare(){}}
 public class PrimitiveMesh:Mesh {}
 public class BoxMesh:PrimitiveMesh {public Vector3 Size=Vector3.One;static U.Mesh cube;public override void Prepare(){if(!cube){var go=U.GameObject.CreatePrimitive(U.PrimitiveType.Cube);cube=go.GetComponent<U.MeshFilter>().sharedMesh;if(U.Application.isPlaying)U.Object.Destroy(go);else U.Object.DestroyImmediate(go);}Native=cube;NativeScale=Size;}}
-public class SphereMesh:PrimitiveMesh {public float Radius=.5f,Height=1;public int RadialSegments=12,Rings=6;static Dictionary<string,U.Mesh> cache=new();public override void Prepare(){string key=$"{RadialSegments}:{Rings}";if(!cache.TryGetValue(key,out Native)){
+public class SphereMesh:PrimitiveMesh {public float Radius=.5f,Height=1;public int RadialSegments=12,Rings=6;static Dictionary<string,U.Mesh> cache=new();public override void Prepare(){string key=$"{RadialSegments}:{Rings}";if(!cache.TryGetValue(key,out Native)||!Native){
  var v=new List<U.Vector3>();var t=new List<int>();int sides=Math.Max(4,RadialSegments),rows=Math.Max(3,Rings);
  for(int y=0;y<=rows;y++)for(int x=0;x<=sides;x++){float a=x*Mathf.Tau/sides,b=y*Mathf.Pi/rows;v.Add(new U.Vector3(Mathf.Sin(b)*Mathf.Cos(a),Mathf.Cos(b),Mathf.Sin(b)*Mathf.Sin(a)));}
  for(int y=0;y<rows;y++)for(int x=0;x<sides;x++){int a=y*(sides+1)+x,b=a+sides+1;t.AddRange(new[]{a,a+1,b,a+1,b+1,b});}
  Native=new U.Mesh();Native.SetVertices(v);Native.SetTriangles(t,0);Native.RecalculateNormals();cache[key]=Native;}NativeScale=new(Radius,Height*.5f,Radius);}}
-public class CylinderMesh:PrimitiveMesh {public float TopRadius=.5f,BottomRadius=.5f,Height=1;public int RadialSegments=10;static Dictionary<string,U.Mesh> cache=new();public override void Prepare(){float radius=Math.Max(BottomRadius,.0001f),ratio=TopRadius/radius;string key=$"{ratio}:{RadialSegments}";if(!cache.TryGetValue(key,out Native)){
+public class CylinderMesh:PrimitiveMesh {public float TopRadius=.5f,BottomRadius=.5f,Height=1;public int RadialSegments=10;static Dictionary<string,U.Mesh> cache=new();public override void Prepare(){float radius=Math.Max(BottomRadius,.0001f),ratio=TopRadius/radius;string key=$"{ratio}:{RadialSegments}";if(!cache.TryGetValue(key,out Native)||!Native){
  var v=new List<U.Vector3>();var t=new List<int>();for(int i=0;i<RadialSegments;i++){
  float a=i*Mathf.Tau/RadialSegments,b=(i+1)*Mathf.Tau/RadialSegments;int k=v.Count;
  v.AddRange(new[]{new U.Vector3(Mathf.Sin(a),-.5f,Mathf.Cos(a)),new U.Vector3(Mathf.Sin(a)*ratio,.5f,Mathf.Cos(a)*ratio),new U.Vector3(Mathf.Sin(b),-.5f,Mathf.Cos(b)),new U.Vector3(Mathf.Sin(b)*ratio,.5f,Mathf.Cos(b)*ratio),new U.Vector3(0,-.5f,0),new U.Vector3(0,.5f,0)});
@@ -31,10 +31,54 @@ public class MultiMeshInstance3D:GeometryInstance3D {
  public override void _Process(double dt){if(Multimesh?.Mesh==null||Multimesh.Instances.Count==0)return;var mesh=Multimesh.Mesh;mesh.Prepare();int count=0;foreach(var pair in Multimesh.Instances){var t=pair.Value;U.Vector3 size=new(t.Basis.X.Length()*mesh.NativeScale.X,t.Basis.Y.Length()*mesh.NativeScale.Y,t.Basis.Z.Length()*mesh.NativeScale.Z);matrices[count++]=U.Matrix4x4.TRS(t.Origin,t.Basis.Rotation,size);if(count==1023){Draw(count);count=0;}}if(count>0)Draw(count);}
  void Draw(int count)=>U.Graphics.DrawMeshInstanced(Multimesh.Mesh.Native,0,Multimesh.Mesh.Material.Native,matrices,count,null,U.Rendering.ShadowCastingMode.Off,false);
 }
-public static class StaticWorldBatch {
- public static void Combine(Node root){var filters=root.Go.GetComponentsInChildren<U.MeshFilter>();foreach(var group in filters.Where(f=>f.GetComponent<U.MeshRenderer>()&&f.sharedMesh).GroupBy(f=>f.GetComponent<U.MeshRenderer>().sharedMaterial)){
- var instances=group.Select(f=>new U.CombineInstance{mesh=f.sharedMesh,transform=root.Go.transform.worldToLocalMatrix*f.transform.localToWorldMatrix}).ToArray();var mesh=new U.Mesh{indexFormat=U.Rendering.IndexFormat.UInt32};mesh.CombineMeshes(instances,true,true);
- var go=new U.GameObject("Batched scenery");go.transform.SetParent(root.Go.transform,false);go.AddComponent<U.MeshFilter>().sharedMesh=mesh;var batched=go.AddComponent<U.MeshRenderer>();batched.sharedMaterial=group.Key;if(SantaDrift.Race.LowPower)batched.shadowCastingMode=U.Rendering.ShadowCastingMode.Off;foreach(var source in group)source.GetComponent<U.MeshRenderer>().enabled=false;
- }}
+public static class StaticWorldBatch
+{
+    public static void Combine(Node root, U.Transform animated)
+    {
+        var inverse = root.Go.transform.worldToLocalMatrix;
+        var sources = (from filter in root.Go.GetComponentsInChildren<U.MeshFilter>()
+                       let renderer = filter.GetComponent<U.MeshRenderer>()
+                       let mesh = filter.sharedMesh
+                       let transform = inverse * filter.transform.localToWorldMatrix
+                       where renderer && renderer.enabled && mesh && mesh.isReadable && transform.determinant > 0
+                          && (!animated || !filter.transform.IsChildOf(animated))
+                       let materials = renderer.sharedMaterials
+                       where mesh.subMeshCount == materials.Length && materials.All(material => material && material.renderQueue < (int)U.Rendering.RenderQueue.Transparent)
+                       select (renderer, mesh, transform, materials)).ToArray();
+
+        var groups = from source in sources
+                     from index in Enumerable.Range(0, source.materials.Length)
+                     let shadows = SantaDrift.Race.LowPower ? U.Rendering.ShadowCastingMode.Off : source.renderer.shadowCastingMode
+                     group new U.CombineInstance { mesh = source.mesh, subMeshIndex = index, transform = source.transform }
+                     by (material: source.materials[index], shadows);
+
+        var batch = new WorldBatch { Name = "Decorat agrupat" };
+        root.AddChild(batch);
+        foreach (var group in groups)
+        {
+            var mesh = new U.Mesh { indexFormat = U.Rendering.IndexFormat.UInt32 };
+            mesh.CombineMeshes(group.ToArray(), true, true);
+            var go = new U.GameObject(group.Key.material.name);
+            go.transform.SetParent(batch.Go.transform, false);
+            go.AddComponent<U.MeshFilter>().sharedMesh = mesh;
+            var renderer = go.AddComponent<U.MeshRenderer>();
+            renderer.sharedMaterial = group.Key.material;
+            renderer.shadowCastingMode = group.Key.shadows;
+        }
+        foreach (var source in sources) source.renderer.enabled = false;
+    }
+
+    sealed class WorldBatch : Node3D
+    {
+        public override void _ExitTree()
+        {
+            foreach (var filter in Go.GetComponentsInChildren<U.MeshFilter>())
+                if (filter.sharedMesh)
+                {
+                    if (U.Application.isPlaying) U.Object.Destroy(filter.sharedMesh);
+                    else U.Object.DestroyImmediate(filter.sharedMesh);
+                }
+        }
+    }
 }
 }

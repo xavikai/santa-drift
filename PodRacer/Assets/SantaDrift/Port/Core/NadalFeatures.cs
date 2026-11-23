@@ -31,7 +31,8 @@ public partial class TioStation : Node3D
             Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Modulate = Art.Gold };
         AddChild(_label);
         // Bastó per picar el tió, clavat a la neu.
-        Art.Rod(this, new(1.9f, 0, .2f), new(2.2f, 2.2f, .3f), .1f, new("8d6034"));
+        Alumnat.MapArt.Add(this, "basto-tio", layer =>
+            Art.Rod(layer, new(1.9f, 0, .2f), new(2.2f, 2.2f, .3f), .1f, new("8d6034")));
         Reset();
     }
     public void Reset() { Sleep = 0; Hits = 0; _shake = 0; Refresh(); }

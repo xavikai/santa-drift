@@ -133,9 +133,53 @@ namespace SantaDrift.UnityDemo
         int circuit = -1;
         Vector2[] track = Array.Empty<Vector2>();
         Rect bounds;
+        readonly UiIcon landmark;
         float clock;
-        public MiniMap() { pickingMode = PickingMode.Ignore; AddToClassList("minimap"); generateVisualContent += Draw; }
-        public void Tick(float dt) { clock += dt; if (clock < .066f) return; clock = 0; MarkDirtyRepaint(); }
+        Color road = UiColors.Road, outline = UiColors.Line, ring = UiColors.Ice, obstacle = UiColors.Red,
+            marker = UiColors.Gold, mystery = UiColors.Purple, coalColor = UiColors.Coal, playerOutline = Color.white;
+        public MiniMap()
+        {
+            pickingMode = PickingMode.Ignore;
+            AddToClassList("minimap");
+            if (UiSkin.Image("icona-estrella"))
+            {
+                landmark = new UiIcon(UiIcon.Kind.Star);
+                landmark.AddToClassList("minimap-landmark");
+                Add(landmark);
+            }
+            generateVisualContent += Draw;
+            RegisterCallback<CustomStyleResolvedEvent>(e =>
+            {
+                Read(e, "--minimapa-calcada", ref road);
+                Read(e, "--minimapa-contorn", ref outline);
+                Read(e, "--minimapa-anella", ref ring);
+                Read(e, "--minimapa-obstacle", ref obstacle);
+                Read(e, "--minimapa-punt", ref marker);
+                Read(e, "--minimapa-caixa", ref mystery);
+                Read(e, "--minimapa-carbo", ref coalColor);
+                Read(e, "--minimapa-jugador", ref playerOutline);
+                MarkDirtyRepaint();
+            });
+        }
+
+        static void Read(CustomStyleResolvedEvent e, string key, ref Color color)
+        {
+            if (e.customStyle.TryGetValue(new CustomStyleProperty<Color>(key), out var value)) color = value;
+        }
+        public void Tick(float dt)
+        {
+            clock += dt;
+            if (clock < .066f || Race?.Player == null || contentRect.width < 10) return;
+            clock = 0;
+            if (circuit != Game.SnowTrack.Circuit || track.Length == 0) Rebuild();
+            if (landmark != null)
+            {
+                var at = MapPoint(Flat(Game.SnowTrack.PessebreCenter));
+                landmark.style.left = at.x;
+                landmark.style.top = at.y;
+            }
+            MarkDirtyRepaint();
+        }
         static Vector2 Flat(SantaDrift.Engine.Vector3 p) => new Vector2(p.X, -p.Z);
         void Rebuild()
         {
@@ -145,37 +189,48 @@ namespace SantaDrift.UnityDemo
             float minX = pts.Min(v => v.x), maxX = pts.Max(v => v.x), minY = pts.Min(v => v.y), maxY = pts.Max(v => v.y);
             bounds = Rect.MinMaxRect(minX, minY, maxX, maxY);
         }
+        float MapScale
+        {
+            get
+            {
+                const float padding = 20;
+                var rect = contentRect;
+                return Mathf.Min((rect.width - padding) / Mathf.Max(bounds.width, 1), (rect.height - padding) / Mathf.Max(bounds.height, 1));
+            }
+        }
+        Vector2 MapPoint(Vector2 point) => contentRect.center + (point - bounds.center) * MapScale;
+
         void Draw(MeshGenerationContext ctx)
         {
-            if (Race?.Player == null) return;
+            if (Race?.Player == null || contentRect.width < 10) return;
             if (circuit != Game.SnowTrack.Circuit || track.Length == 0) Rebuild();
-            var r = contentRect;
-            if (r.width < 10) return;
-            float pad = 10, scale = Mathf.Min((r.width - pad * 2) / Mathf.Max(bounds.width, 1), (r.height - pad * 2) / Mathf.Max(bounds.height, 1));
-            Vector2 offset = r.center - bounds.center * scale;
+            float scale = MapScale;
+            Vector2 offset = contentRect.center - bounds.center * scale;
             Vector2 M(SantaDrift.Engine.Vector3 v) => Flat(v) * scale + offset;
             var p = ctx.painter2D;
             p.lineJoin = LineJoin.Round; p.lineCap = LineCap.Round;
             void Path(float width, Color color) { p.strokeColor = color; p.lineWidth = width; p.BeginPath(); p.MoveTo(track[0] * scale + offset); for (int i = 1; i < track.Length; i++) p.LineTo(track[i] * scale + offset); p.ClosePath(); p.Stroke(); }
             void Dot(Vector2 at, float radius, Color color) { p.fillColor = color; p.BeginPath(); p.Arc(at, radius, Angle.Degrees(0), Angle.Degrees(360)); p.ClosePath(); p.Fill(); }
-            Path(9, UiColors.Line); Path(2, UiColors.Road);
+            Path(9, outline); Path(2, road);
             foreach (var f in Race.Features)
-                Dot(M(Game.SnowTrack.Point(f.Angle) + Game.SnowTrack.Side(f.Angle) * f.CurrentLane), 2.4f, f.Type == Game.TrackFeature.Kind.Ring ? UiColors.Ice : UiColors.Gold);
-            foreach (var jump in Game.SnowTrack.Jumps) Dot(M(Game.SnowTrack.Point(jump.Lip)), 3.6f, UiColors.Red);
-            foreach (var box in Race.MysteryBoxes) if (box.Available) Dot(M(box.Position), 2.2f, UiColors.Purple);
+                Dot(M(Game.SnowTrack.Point(f.Angle) + Game.SnowTrack.Side(f.Angle) * f.CurrentLane), 2.4f, f.Type == Game.TrackFeature.Kind.Ring ? ring : marker);
+            foreach (var jump in Game.SnowTrack.Jumps) Dot(M(Game.SnowTrack.Point(jump.Lip)), 3.6f, obstacle);
+            foreach (var box in Race.MysteryBoxes) if (box.Available) Dot(M(box.Position), 2.2f, mystery);
             foreach (var tio in Race.Tions) { Dot(M(tio.Position), 4, tio.Awake ? UiColors.Bark : UiColors.Hex("4a3a30")); if (tio.Awake) Dot(M(tio.Position) + new Vector2(0, -2), 1.6f, UiColors.Barretina); }
-            foreach (var coal in Race.CoalTraps) Dot(M(coal.Position), 2.6f, UiColors.Coal);
-            // Estrella del pessebre.
-            var star = M(Game.SnowTrack.PessebreCenter);
-            p.fillColor = UiColors.Gold; p.BeginPath();
-            for (int i = 0; i < 10; i++) { float a = i * Mathf.PI * 2 / 10; float rr = i % 2 == 0 ? 5.5f : 2.4f; var pt = star + new Vector2(Mathf.Sin(a), -Mathf.Cos(a)) * rr; if (i == 0) p.MoveTo(pt); else p.LineTo(pt); }
-            p.ClosePath(); p.Fill();
+            foreach (var coal in Race.CoalTraps) Dot(M(coal.Position), 2.6f, coalColor);
+            if (landmark == null)
+            {
+                var star = M(Game.SnowTrack.PessebreCenter);
+                p.fillColor = marker; p.BeginPath();
+                for (int i = 0; i < 10; i++) { float a = i * Mathf.PI * 2 / 10; float rr = i % 2 == 0 ? 5.5f : 2.4f; var pt = star + new Vector2(Mathf.Sin(a), -Mathf.Cos(a)) * rr; if (i == 0) p.MoveTo(pt); else p.LineTo(pt); }
+                p.ClosePath(); p.Fill();
+            }
             foreach (var sled in Race.Racers.OrderBy(s => s == Race.Player))
             {
                 var at = M(sled.Position);
                 bool me = sled == Race.Player;
                 Dot(at, me ? 5.5f : 4, UiColors.Of(sled.Paint));
-                if (me) { p.strokeColor = Color.white; p.lineWidth = 1.6f; p.BeginPath(); p.Arc(at, 7.5f, Angle.Degrees(0), Angle.Degrees(360)); p.ClosePath(); p.Stroke(); }
+                if (me) { p.strokeColor = playerOutline; p.lineWidth = 1.6f; p.BeginPath(); p.Arc(at, 7.5f, Angle.Degrees(0), Angle.Degrees(360)); p.ClosePath(); p.Stroke(); }
             }
         }
     }
@@ -185,29 +240,31 @@ namespace SantaDrift.UnityDemo
     {
         public float Charge;
         static readonly float[] Ends = { 0, Game.Sleigh.TierOneTime, Game.Sleigh.TierTwoTime, Game.Sleigh.TierThreeTime };
-        public DriftBar() { pickingMode = PickingMode.Ignore; AddToClassList("drift-bar"); generateVisualContent += Draw; }
-        public void Set(float charge) { if (Mathf.Abs(charge - Charge) < .005f) return; Charge = charge; MarkDirtyRepaint(); }
-        void Draw(MeshGenerationContext ctx)
+        readonly VisualElement[] fills = new VisualElement[3];
+        public DriftBar()
         {
-            var r = contentRect; var p = ctx.painter2D;
-            float gap = 6, w = (r.width - gap * 2) / 3, h = r.height;
-            for (int i = 0; i < 3; i++)
+            pickingMode = PickingMode.Ignore;
+            AddToClassList("drift-bar");
+            for (int i = 0; i < fills.Length; i++)
             {
-                float fill = Mathf.Clamp01((Charge - Ends[i]) / (Ends[i + 1] - Ends[i]));
-                float x = r.x + i * (w + gap);
-                Rect(p, x, r.y, w, h, UiColors.Hex("304b5c"));
-                if (fill > 0) Rect(p, x, r.y, w * fill, h, UiColors.Of(Game.Sleigh.TierColor(i + 1)));
+                var segment = new VisualElement { pickingMode = PickingMode.Ignore };
+                segment.AddToClassList("drift-segment");
+                if (i < fills.Length - 1) segment.AddToClassList("drift-segment--gap");
+                Add(segment);
+                fills[i] = new VisualElement { pickingMode = PickingMode.Ignore };
+                fills[i].AddToClassList("drift-fill");
+                fills[i].AddToClassList("drift-fill--" + (i + 1));
+                fills[i].style.width = Length.Percent(0);
+                segment.Add(fills[i]);
             }
         }
-        static void Rect(Painter2D p, float x, float y, float w, float h, Color c)
+
+        public void Set(float charge)
         {
-            float rad = Mathf.Min(h / 2, w / 2);
-            p.fillColor = c; p.BeginPath();
-            p.MoveTo(new Vector2(x + rad, y)); p.LineTo(new Vector2(x + w - rad, y)); p.ArcTo(new Vector2(x + w, y), new Vector2(x + w, y + rad), rad);
-            p.LineTo(new Vector2(x + w, y + h - rad)); p.ArcTo(new Vector2(x + w, y + h), new Vector2(x + w - rad, y + h), rad);
-            p.LineTo(new Vector2(x + rad, y + h)); p.ArcTo(new Vector2(x, y + h), new Vector2(x, y + h - rad), rad);
-            p.LineTo(new Vector2(x, y + rad)); p.ArcTo(new Vector2(x, y), new Vector2(x + rad, y), rad);
-            p.ClosePath(); p.Fill();
+            if (Mathf.Abs(charge - Charge) < .005f) return;
+            Charge = charge;
+            for (int i = 0; i < fills.Length; i++)
+                fills[i].style.width = Length.Percent(100 * Mathf.Clamp01((charge - Ends[i]) / (Ends[i + 1] - Ends[i])));
         }
     }
 }

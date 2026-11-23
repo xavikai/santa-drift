@@ -1,5 +1,6 @@
 // Migrated from Scripts/TrackFeature.cs; Unity bridge in Port/.
 using SantaDrift.Engine;
+using SantaDrift.Alumnat;
 using System.Collections.Generic;
 
 namespace SantaDrift {
@@ -39,15 +40,24 @@ public partial class TrackFeature : Node3D
                 }
             }
             // Fil de llum fins a terra perquè es vegi de lluny on és.
-            Art.Box(this, new(0, (RingHeight - Radius) * .5f, 0), new(.08f, Mathf.Max(.05f, RingHeight - Radius), .08f), new("34566a"));
+            var beam = MapArt.Add(this, "feix-anella", layer =>
+                Art.Box(layer, Vector3.Up * .5f, new(.08f, 1, .08f), new("34566a")));
+            beam.Scale = new(1, Mathf.Max(.05f, RingHeight - Radius), 1);
+            if (RingHeight < Radius) beam.Position = new(0, (RingHeight - Radius - .05f) * .5f, 0);
         }
         else if (Type == Kind.DeepSnow || Type == Kind.Ice)
         {
-            var patch = Art.Ball(this, new(0, .07f, 0), 1, Type == Kind.Ice ? new("578fd4") : new("e5e6ef"));
-            patch.Scale = new(Width * .5f, Type == Kind.Ice ? .08f : .3f, Length * .5f);
-            if (Type == Kind.DeepSnow)
-                for (int i = 0; i < 6; i++) { var lump = Art.Ball(this, new((i % 2 - .5f) * Width * .55f, .1f, (i / 2 - 1) * Length * .23f), .8f, Colors.White); lump.Scale = new(1, .4f, 1.4f); }
-            else for (int i = 0; i < 4; i++) { var crack = Art.Box(this, new(0, .17f, (i - 1.5f) * 2.4f), new(Width * .65f, .02f, .08f), Art.Ice); crack.RotationDegrees = new(0, i % 2 == 0 ? 24 : -24, 0); }
+            bool ice = Type == Kind.Ice;
+            float width = ice ? 12.5f : 6.2f, length = ice ? 15 : 13;
+            var terrain = MapArt.Add(this, ice ? "gel" : "neu-fonda", layer =>
+            {
+                var patch = Art.Ball(layer, new(0, .07f, 0), 1, Type == Kind.Ice ? new("578fd4") : new("e5e6ef"));
+                patch.Scale = new(width * .5f, Type == Kind.Ice ? .08f : .3f, length * .5f);
+                if (Type == Kind.DeepSnow)
+                    for (int i = 0; i < 6; i++) { var lump = Art.Ball(layer, new((i % 2 - .5f) * width * .55f, .1f, (i / 2 - 1) * length * .23f), .8f, Colors.White); lump.Scale = new(1, .4f, 1.4f); }
+                else for (int i = 0; i < 4; i++) { var crack = Art.Box(layer, new(0, .17f, (i - 1.5f) * 2.4f), new(width * .65f, .02f, .08f), Art.Ice); crack.RotationDegrees = new(0, i % 2 == 0 ? 24 : -24, 0); }
+            });
+            terrain.Scale = new(Width / width, 1, Length / length);
             Sign(Type == Kind.Ice ? "GEL!" : "NEU FONDA", Type == Kind.Ice ? Art.Ice : Art.Gold);
         }
         else
@@ -57,8 +67,12 @@ public partial class TrackFeature : Node3D
             {
                 Art.GiantSnowball(_obstacle);
                 // Striped crossing warns players where the moving snowball rolls.
-                Art.Box(this, new(0, .07f, 0), new(SnowTrack.HalfWidth*2-1, .08f, 2.8f), new("7199ad"));
-                for (int i = 0; i < (int)(SnowTrack.HalfWidth*2-1); i++) Art.Box(this, new(-SnowTrack.HalfWidth+1+i, .13f, 0), new(.4f, .03f, 2.8f), Art.Gold);
+                MapArt.Add(this, "pas-bola-de-neu", layer =>
+                {
+                    Art.Box(layer, new(0, .07f, 0), new(SnowTrack.HalfWidth * 2 - 1, .08f, 2.8f), new("7199ad"));
+                    for (int i = 0; i < (int)(SnowTrack.HalfWidth * 2 - 1); i++)
+                        Art.Box(layer, new(-SnowTrack.HalfWidth + 1 + i, .13f, 0), new(.4f, .03f, 2.8f), Art.Gold);
+                });
                 Sign("BOLA DE NEU!", Art.Gold);
             }
             else Art.SnowmanObstacle(_obstacle);
@@ -68,7 +82,8 @@ public partial class TrackFeature : Node3D
     {
         float post = SnowTrack.PostLane(Angle, Lane < 0 ? -1 : 1) + .9f;
         var side = (Lane > 0 ? post : -post) - Lane;
-        Art.Box(this, new(side, 1.2f, 0), new(.12f, 2.4f, .12f), new("34566a"));
+        MapArt.Add(this, "pal-avis", layer =>
+            Art.Box(layer, new(0, 1.2f, 0), new(.12f, 2.4f, .12f), new("34566a")), new(side, 0, 0));
         AddChild(new Label3D { Hint = true, Text = text, Position = new(side, 2.6f, 0), FontSize = 42, PixelSize = .008f, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Modulate = color, OutlineSize = 10 });
     }
     public void Reset() { _cooldowns.Clear(); Animate(0); }

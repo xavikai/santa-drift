@@ -75,7 +75,8 @@ public sealed class AlumnatValidator : EditorWindow
         foreach (var group in models.Select(p => (p, s: AlumnatImport.SlotForFile(p))).Where(x => x.s != null).GroupBy(x => x.s.Key).Where(g => g.Count() > 1))
         {
             string used = catalog ? catalog.models.FirstOrDefault(m => m.key == group.Key)?.file : null;
-            Add(Level.Avis, Path.GetFileName(used ?? group.First().p), $"Hi ha {group.Count()} fitxers per a la peça {group.Key}. El joc fa servir el més nou: {Path.GetFileName(used ?? "")}");
+            if (group.Count(x => Path.GetFileNameWithoutExtension(x.p) != group.Key) > 1)
+                Add(Level.Avis, Path.GetFileName(used ?? group.First().p), $"Més d'una entrega per a {group.Key}. El joc fa servir {Path.GetFileName(used ?? "")}.");
         }
 
         foreach (var path in AlumnatImport.Files(AlumnatImport.UiFolder, ".png", ".jpg", ".jpeg", ".psd", ".tif", ".tiff"))
