@@ -44,7 +44,7 @@ public class StandardMaterial3D:BaseMaterial3D {
  public Color AlbedoColor{get=>color;set{color=value;if(native)native.SetColor("_BaseColor",value);}}public Color Emission{get=>emission;set{emission=value;UpdateEmission();}}public float EmissionEnergyMultiplier{get=>energy;set{energy=value;UpdateEmission();}}
  public bool EmissionEnabled;public float Roughness;public bool VertexColorUseAsAlbedo;public ShadingModeEnum ShadingMode;public TransparencyEnum Transparency;public CullModeEnum CullMode;
  void UpdateEmission(){if(native&&EmissionEnabled)native.SetColor("_EmissionColor",(U.Color)emission*energy);}
- public U.Material Native{get{if(native)return native;string key=$"{color.GetHashCode()}:{EmissionEnabled}:{Transparency}:{CullMode}";if(!Unique&&cache.TryGetValue(key,out native))return native;
+ public U.Material Native{get{if(native)return native;string key=$"{color.GetHashCode()}:{EmissionEnabled}:{Transparency}:{CullMode}";if(!Unique&&cache.TryGetValue(key,out native)&&native)return native;
  native=new U.Material(U.Shader.Find("Universal Render Pipeline/Simple Lit"));native.name=key;native.enableInstancing=true;native.SetColor("_BaseColor",color);native.SetFloat("_Smoothness",1-Roughness);native.SetInt("_Cull",CullMode==CullModeEnum.Disabled?0:2);
  if(EmissionEnabled){native.EnableKeyword("_EMISSION");UpdateEmission();}if(Transparency==TransparencyEnum.Alpha){native.SetFloat("_Surface",1);native.SetFloat("_Blend",0);native.SetInt("_SrcBlend",5);native.SetInt("_DstBlend",10);native.SetInt("_ZWrite",0);native.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");native.renderQueue=3000;}
  if(!Unique)cache[key]=native;return native;}}

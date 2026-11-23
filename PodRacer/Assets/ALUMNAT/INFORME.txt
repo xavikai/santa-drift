@@ -1,5 +1,94 @@
-Comprovació dels assets de l'alumnat · 23/11/2026 11:07
-Errors: 0 · Avisos: 3
+Comprovació dels assets de l'alumnat · 23/11/2026 13:35
+Errors: 0 · Avisos: 4
+
+animal-camell.glb
+  OK     Peça: Camell (animal-camell).
+  OK     Alçada 2.25 m (referència 2.25 m).
+  OK     960 triangles (màxim 1200).
+  OK     Material amb la paleta oficial.
+  OK     Esquelet correcte (8 ossos).
+
+animal-husky.glb
+  OK     Peça: Husky (animal-husky).
+  OK     Alçada 1.49 m (referència 1.49 m).
+  OK     960 triangles (màxim 1200).
+  OK     Material amb la paleta oficial.
+  OK     Esquelet correcte (8 ossos).
+
+animal-ren.glb
+  OK     Peça: Ren (animal-ren).
+  OK     Alçada 2.32 m (referència 2.32 m).
+  OK     960 triangles (màxim 1200).
+  OK     Material amb la paleta oficial.
+  OK     Esquelet correcte (8 ossos).
+
+conductor-caganer.glb
+  OK     Peça: Caganer (conductor-caganer).
+  OK     Alçada 1.77 m (referència 1.77 m).
+  OK     992 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+  OK     Esquelet correcte (5 ossos).
+
+conductor-elf.glb
+  OK     Peça: Elf del bosc (conductor-elf).
+  OK     Alçada 1.84 m (referència 1.84 m).
+  OK     948 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+  OK     Esquelet correcte (5 ossos).
+
+conductor-mare-noel.glb
+  OK     Peça: Mare Noel (conductor-mare-noel).
+  OK     Alçada 1.84 m (referència 1.84 m).
+  OK     1200 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+  OK     Esquelet correcte (5 ossos).
+
+conductor-ninot-de-neu.glb
+  OK     Peça: Ninot de neu (conductor-ninot-de-neu).
+  OK     Alçada 1.69 m (referència 1.69 m).
+  OK     584 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+  OK     Esquelet correcte (5 ossos).
+
+conductor-pare-noel.glb
+  OK     Peça: Pare Noel (conductor-pare-noel).
+  OK     Alçada 1.84 m (referència 1.84 m).
+  OK     1028 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+  OK     Esquelet correcte (5 ossos).
+
+conductor-rei-melcior.glb
+  OK     Peça: Rei Melcior (conductor-rei-melcior).
+  OK     Alçada 1.67 m (referència 1.68 m).
+  OK     1044 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+  OK     Esquelet correcte (5 ossos).
+
+conductor-tio.glb
+  OK     Peça: Tió (conductor-tio).
+  OK     Alçada 1.20 m (referència 1.20 m).
+  OK     880 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+  AVÍS   Ossos opcionals que no hi són (aquelles parts no es mouran): bras.L, bras.R
+  OK     Esquelet correcte (3 ossos).
+
+trineu-caramel.glb
+  OK     Peça: Trineu bastó de caramel (trineu-caramel).
+  OK     Alçada 1.07 m (referència 1.07 m).
+  OK     324 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+
+trineu-classic.glb
+  OK     Peça: Trineu clàssic (trineu-classic).
+  OK     Alçada 1.07 m (referència 1.07 m).
+  OK     132 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+
+trineu-esportiu.glb
+  OK     Peça: Trineu esportiu (trineu-esportiu).
+  OK     Alçada 1.12 m (referència 1.12 m).
+  OK     180 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
 
 adorn-bastons.glb
   AVÍS   Exporta l'ornament com a part del GLB complet del trineu.
@@ -10,17 +99,265 @@ adorn-campanetes.glb
 adorn-estrelles.glb
   AVÍS   Exporta l'ornament com a part del GLB complet del trineu.
 
+anella-vent.glb
+  OK     Peça: Anella de vent (anella-vent).
+  OK     Alçada 6.72 m (referència 6.72 m).
+  OK     640 triangles (màxim 800).
+  OK     Material amb la paleta oficial.
+
+arbre-gegant.glb
+  OK     Peça: Arbre de Nadal gegant (arbre-gegant).
+  OK     Alçada 33.50 m (referència 33.50 m).
+  OK     2400 triangles (màxim 3000).
+  OK     Material amb la paleta oficial.
+
 arc-sortida.glb
   OK     Peça: Arc de sortida i meta (arc-sortida).
-  OK     Alçada 6,33 m (referència 6,30 m).
+  OK     Alçada 6.33 m (referència 6.30 m).
   OK     180 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+
+avet.glb
+  OK     Peça: Avet nevat (avet).
+  OK     Alçada 5.22 m (referència 5.22 m).
+  OK     132 triangles (màxim 300).
+  OK     Material amb la paleta oficial.
+
+bola-de-neu.glb
+  OK     Peça: Bola de neu gegant (bola-de-neu).
+  OK     Alçada 2.60 m (referència 2.60 m).
+  OK     240 triangles (màxim 300).
+  OK     Material amb la paleta oficial.
+
+caganer-amagat.glb
+  OK     Peça: Caganer amagat (caganer-amagat).
+  OK     Alçada 1.43 m (referència 1.43 m).
+  OK     640 triangles (màxim 800).
+  OK     Material amb la paleta oficial.
+
+caixa-sorpresa.glb
+  OK     Peça: Caixa sorpresa (caixa-sorpresa).
+  OK     Alçada 1.52 m (referència 1.52 m).
+  OK     156 triangles (màxim 400).
   OK     Material amb la paleta oficial.
 
 carbo.glb
   OK     Peça: Pila de carbó (carbo).
-  OK     Alçada 0,66 m (referència 0,60 m).
+  OK     Alçada 0.66 m (referència 0.60 m).
   OK     288 triangles (màxim 300).
   OK     Material amb la paleta oficial.
+
+casa.glb
+  OK     Peça: Casa del poble (casa).
+  OK     Alçada 5.20 m (referència 5.20 m).
+  OK     44 triangles (màxim 800).
+  OK     Material amb la paleta oficial.
+
+fanal.glb
+  OK     Peça: Pal de llums (fanal).
+  OK     Alçada 1.66 m (referència 1.66 m).
+  OK     120 triangles (màxim 150).
+  OK     Material amb la paleta oficial.
+
+ninot-obstacle.glb
+  OK     Peça: Ninot de neu (obstacle) (ninot-obstacle).
+  OK     Alçada 2.85 m (referència 2.85 m).
+  OK     480 triangles (màxim 600).
+  OK     Material amb la paleta oficial.
+
+pista-baixada.glb
+  OK     Peça: Panell: baixada (pista-baixada).
+  OK     Panell de peça de circuit: 51 x 61 m, fins a 14.2 m d'alçada. Recorda deixar lliure la calçada.
+  OK     480 triangles (màxim 2500).
+  OK     Material amb la paleta oficial.
+
+pista-bifurcacio-gorja.glb
+  OK     Peça: Panell: bifurcació (pont i gorja) (pista-bifurcacio-gorja).
+  OK     Panell de peça de circuit: 69 x 131 m, fins a 9.0 m d'alçada. Recorda deixar lliure la calçada.
+  OK     1564 triangles (màxim 3000).
+  OK     Material amb la paleta oficial.
+
+pista-bifurcacio.glb
+  OK     Peça: Panell: bifurcació (pont i vall) (pista-bifurcacio).
+  OK     Panell de peça de circuit: 69 x 131 m, fins a 9.0 m d'alçada. Recorda deixar lliure la calçada.
+  OK     1564 triangles (màxim 3000).
+  OK     Material amb la paleta oficial.
+
+pista-corba-30.glb
+  OK     Peça: Panell: corba 30° (pista-corba-30).
+  OK     Panell de peça de circuit: 55 x 41 m, fins a 8.2 m d'alçada. Recorda deixar lliure la calçada.
+  OK     292 triangles (màxim 2500).
+  OK     Material amb la paleta oficial.
+
+pista-corba-45.glb
+  OK     Peça: Panell: corba 45° (pista-corba-45).
+  OK     Panell de peça de circuit: 60 x 57 m, fins a 8.2 m d'alçada. Recorda deixar lliure la calçada.
+  OK     372 triangles (màxim 2500).
+  OK     Material amb la paleta oficial.
+
+pista-corba-90.glb
+  OK     Peça: Panell: corba 90° (pista-corba-90).
+  OK     Panell de peça de circuit: 81 x 81 m, fins a 8.2 m d'alçada. Recorda deixar lliure la calçada.
+  OK     644 triangles (màxim 2500).
+  OK     Material amb la paleta oficial.
+
+pista-pujada.glb
+  OK     Peça: Panell: pujada (pista-pujada).
+  OK     Panell de peça de circuit: 51 x 61 m, fins a 14.2 m d'alçada. Recorda deixar lliure la calçada.
+  OK     480 triangles (màxim 2500).
+  OK     Material amb la paleta oficial.
+
+pista-recta-llarga.glb
+  OK     Peça: Panell: recta llarga (pista-recta-llarga).
+  OK     Panell de peça de circuit: 51 x 81 m, fins a 8.2 m d'alçada. Recorda deixar lliure la calçada.
+  OK     608 triangles (màxim 2500).
+  OK     Material amb la paleta oficial.
+
+pista-recta.glb
+  OK     Peça: Panell: recta (pista-recta).
+  OK     Panell de peça de circuit: 51 x 41 m, fins a 8.2 m d'alçada. Recorda deixar lliure la calçada.
+  OK     364 triangles (màxim 2500).
+  OK     Material amb la paleta oficial.
+
+pista-salt.glb
+  OK     Peça: Panell: salt (pista-salt).
+  OK     Panell de peça de circuit: 51 x 61 m, fins a 8.2 m d'alçada. Recorda deixar lliure la calçada.
+  OK     480 triangles (màxim 2500).
+  OK     Material amb la paleta oficial.
+
+pista-sortida.glb
+  OK     Peça: Panell: sortida (pista-sortida).
+  OK     Panell de peça de circuit: 51 x 41 m, fins a 8.2 m d'alçada. Recorda deixar lliure la calçada.
+  OK     364 triangles (màxim 2500).
+  OK     Material amb la paleta oficial.
+
+regal.glb
+  OK     Peça: Regal flotant (regal).
+  OK     Alçada 1.03 m (referència 1.03 m).
+  OK     156 triangles (màxim 300).
+  OK     Material amb la paleta oficial.
+
+tio-pista.glb
+  OK     Peça: Tió de la pista (tio-pista).
+  OK     Alçada 1.47 m (referència 1.47 m).
+  OK     640 triangles (màxim 800).
+  OK     Material amb la paleta oficial.
+
+avis.png
+  OK     Mida 400x88 px.
+  OK     Fons dels avisos (TURBO!, +2 REGALS...).
+
+boto-desactivat.png
+  OK     Mida 360x108 px.
+  OK     La resta de botons · estat desactivat.
+
+boto-fletxa-dreta-desactivat.png
+  OK     Mida 96x92 px.
+  OK     Fletxa › dels selectors · estat desactivat.
+
+boto-fletxa-dreta-hover.png
+  OK     Mida 96x92 px.
+  OK     Fletxa › dels selectors · estat hover.
+
+boto-fletxa-dreta-premut.png
+  OK     Mida 96x92 px.
+  OK     Fletxa › dels selectors · estat premut.
+
+boto-fletxa-dreta.png
+  OK     Mida 96x92 px.
+  OK     Fletxa › dels selectors.
+
+boto-fletxa-esquerra-desactivat.png
+  OK     Mida 96x92 px.
+  OK     Fletxa ‹ dels selectors · estat desactivat.
+
+boto-fletxa-esquerra-hover.png
+  OK     Mida 96x92 px.
+  OK     Fletxa ‹ dels selectors · estat hover.
+
+boto-fletxa-esquerra-premut.png
+  OK     Mida 96x92 px.
+  OK     Fletxa ‹ dels selectors · estat premut.
+
+boto-fletxa-esquerra.png
+  OK     Mida 96x92 px.
+  OK     Fletxa ‹ dels selectors.
+
+boto-hover.png
+  OK     Mida 360x108 px.
+  OK     La resta de botons · estat hover.
+
+boto-premut.png
+  OK     Mida 360x108 px.
+  OK     La resta de botons · estat premut.
+
+boto-principal-desactivat.png
+  OK     Mida 360x108 px.
+  OK     Botons importants (JUGAR, A LA GRAELLA!...) · estat desactivat.
+
+boto-principal-hover.png
+  OK     Mida 360x108 px.
+  OK     Botons importants (JUGAR, A LA GRAELLA!...) · estat hover.
+
+boto-principal-premut.png
+  OK     Mida 360x108 px.
+  OK     Botons importants (JUGAR, A LA GRAELLA!...) · estat premut.
+
+boto-principal.png
+  OK     Mida 360x108 px.
+  OK     Botons importants (JUGAR, A LA GRAELLA!...).
+
+boto-rodo-desactivat.png
+  OK     Mida 112x112 px.
+  OK     Botó rodó de pausa (cantonada) · estat desactivat.
+
+boto-rodo-hover.png
+  OK     Mida 112x112 px.
+  OK     Botó rodó de pausa (cantonada) · estat hover.
+
+boto-rodo-premut.png
+  OK     Mida 112x112 px.
+  OK     Botó rodó de pausa (cantonada) · estat premut.
+
+boto-rodo.png
+  OK     Mida 112x112 px.
+  OK     Botó rodó de pausa (cantonada).
+
+boto-secundari-desactivat.png
+  OK     Mida 360x108 px.
+  OK     Botons secundaris (MENÚ, SURT...) · estat desactivat.
+
+boto-secundari-hover.png
+  OK     Mida 360x108 px.
+  OK     Botons secundaris (MENÚ, SURT...) · estat hover.
+
+boto-secundari-premut.png
+  OK     Mida 360x108 px.
+  OK     Botons secundaris (MENÚ, SURT...) · estat premut.
+
+boto-secundari.png
+  OK     Mida 360x108 px.
+  OK     Botons secundaris (MENÚ, SURT...).
+
+boto.png
+  OK     Mida 360x108 px.
+  OK     La resta de botons.
+
+compte-1.png
+  OK     Mida 512x384 px.
+  OK     Compte enrere.
+
+compte-2.png
+  OK     Mida 512x384 px.
+  OK     Compte enrere.
+
+compte-3.png
+  OK     Mida 512x384 px.
+  OK     Compte enrere.
+
+compte-som-hi.png
+  OK     Mida 512x384 px.
+  OK     Compte enrere.
 
 fila-resultat-jo.png
   OK     Mida 400x62 px.
@@ -29,6 +366,198 @@ fila-resultat-jo.png
 fila-resultat.png
   OK     Mida 400x62 px.
   OK     Fila de cada corredor a la taula de resultats.
+
+fons-menu.png
+  OK     Mida 2560x1440 px.
+  OK     Fons de les pantalles de menú, garatge i sala.
+
+icona-amunt.png
+  OK     Mida 96x96 px.
+  OK     Icona: Fletxa del mànec de la barra d'alçada.
+
+icona-avall.png
+  OK     Mida 96x96 px.
+  OK     Icona: Fletxa avall.
+
+icona-caganer.png
+  OK     Mida 96x96 px.
+  OK     Icona: Caganer del pessebre (HUD).
+
+icona-dreta.png
+  OK     Mida 96x96 px.
+  OK     Icona: Fletxa de gir dreta.
+
+icona-esquerra.png
+  OK     Mida 96x96 px.
+  OK     Icona: Fletxa de gir esquerra.
+
+icona-estrella.png
+  OK     Mida 96x96 px.
+  OK     Icona: Estrella dels resultats.
+
+icona-floc.png
+  OK     Mida 96x96 px.
+  OK     Icona: Floc de neu.
+
+icona-habilitat-bola.png
+  OK     Mida 96x96 px.
+  OK     Icona: Habilitat: bola de neu.
+
+icona-habilitat-buida.png
+  OK     Mida 96x96 px.
+  OK     Icona: Sense habilitat.
+
+icona-habilitat-carbo.png
+  OK     Mida 96x96 px.
+  OK     Icona: Habilitat: carbó.
+
+icona-habilitat-escut.png
+  OK     Mida 96x96 px.
+  OK     Icona: Habilitat: escut.
+
+icona-habilitat-galetes.png
+  OK     Mida 96x96 px.
+  OK     Icona: Habilitat: galetes (turbo).
+
+icona-habilitat-reis.png
+  OK     Mida 96x96 px.
+  OK     Icona: Habilitat: regal dels Reis.
+
+icona-pausa.png
+  OK     Mida 96x96 px.
+  OK     Icona: Botó de pausa.
+
+icona-recupera.png
+  OK     Mida 96x96 px.
+  OK     Icona: Tornar a la pista.
+
+icona-regal.png
+  OK     Mida 96x96 px.
+  OK     Icona: Regals (HUD i botó de llançar).
+
+logo-hud.png
+  OK     Mida 360x80 px.
+  OK     Nom del joc a dalt a l'esquerra del HUD.
+
+logo.png
+  OK     Mida 1400x360 px.
+  OK     Títol SANTA DRIFT del menú principal.
+
+opcio-seleccionada.png
+  OK     Mida 640x112 px.
+  OK     Files d'opcions del garatge · estat seleccionada.
+
+opcio.png
+  OK     Mida 640x112 px.
+  OK     Files d'opcions del garatge.
+
+panell-hud.png
+  OK     Mida 320x152 px.
+  OK     Requadres del HUD durant la cursa.
+
+panell-resultats.png
+  OK     Mida 512x384 px.
+  OK     Finestra de resultats del final de la cursa.
+
+panell.png
+  OK     Mida 512x384 px.
+  OK     Targetes del menú, finestres de pausa i resultats.
+
+placa-jo.png
+  OK     Mida 600x112 px.
+  OK     Places dels jugadors a la sala online · estat jo.
+
+placa.png
+  OK     Mida 600x112 px.
+  OK     Places dels jugadors a la sala online.
+
+tactil-alcada-boto-premut.png
+  OK     Mida 160x96 px.
+  OK     Mànec de la barra d'alçada (el que es llisca) · estat premut.
+
+tactil-alcada-boto.png
+  OK     Mida 160x96 px.
+  OK     Mànec de la barra d'alçada (el que es llisca).
+
+tactil-alcada.png
+  OK     Mida 160x560 px.
+  OK     Barra d'alçada del vol (el carril).
+
+tactil-derrapa-premut.png
+  OK     Mida 256x256 px.
+  OK     Botó DERRAPA · estat premut.
+
+tactil-derrapa.png
+  OK     Mida 256x256 px.
+  OK     Botó DERRAPA.
+
+tactil-dreta-premut.png
+  OK     Mida 256x256 px.
+  OK     Gir a la dreta (si no es juga inclinant el mòbil) · estat premut.
+
+tactil-dreta.png
+  OK     Mida 256x256 px.
+  OK     Gir a la dreta (si no es juga inclinant el mòbil).
+
+tactil-esquerra-premut.png
+  OK     Mida 256x256 px.
+  OK     Gir a l'esquerra (si no es juga inclinant el mòbil) · estat premut.
+
+tactil-esquerra.png
+  OK     Mida 256x256 px.
+  OK     Gir a l'esquerra (si no es juga inclinant el mòbil).
+
+tactil-fre-premut.png
+  OK     Mida 256x256 px.
+  OK     Botó FRENA · estat premut.
+
+tactil-fre.png
+  OK     Mida 256x256 px.
+  OK     Botó FRENA.
+
+tactil-gas-premut.png
+  OK     Mida 256x256 px.
+  OK     Botó GAS · estat premut.
+
+tactil-gas.png
+  OK     Mida 256x256 px.
+  OK     Botó GAS.
+
+tactil-habilitat-premut.png
+  OK     Mida 256x256 px.
+  OK     Botó d'habilitat (la icona de l'habilitat es manté) · estat premut.
+
+tactil-habilitat.png
+  OK     Mida 256x256 px.
+  OK     Botó d'habilitat (la icona de l'habilitat es manté).
+
+tactil-recupera-premut.png
+  OK     Mida 128x128 px.
+  OK     Botó per tornar a la pista · estat premut.
+
+tactil-recupera.png
+  OK     Mida 128x128 px.
+  OK     Botó per tornar a la pista.
+
+tactil-regal-premut.png
+  OK     Mida 256x256 px.
+  OK     Botó per llançar regals (la icona i el número es mantenen) · estat premut.
+
+tactil-regal.png
+  OK     Mida 256x256 px.
+  OK     Botó per llançar regals (la icona i el número es mantenen).
+
+xip-actiu.png
+  OK     Mida 240x80 px.
+  OK     Interruptors petits del menú (SO, CONTROLS...) · estat actiu.
+
+xip-hover.png
+  OK     Mida 240x80 px.
+  OK     Interruptors petits del menú (SO, CONTROLS...) · estat hover.
+
+xip.png
+  OK     Mida 240x80 px.
+  OK     Interruptors petits del menú (SO, CONTROLS...).
 
 exemple-eses.json
   OK     Circuit correcte: es pot triar al menú.

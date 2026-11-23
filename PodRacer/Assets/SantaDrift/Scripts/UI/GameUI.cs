@@ -90,8 +90,9 @@ namespace SantaDrift.UnityDemo
         public void Bind(FullRaceBootstrap owner)
         {
             boot = owner;
-            titleFont = Resources.Load<Font>("UI/Fonts/LilitaOne-Regular");
-            var body = Resources.Load<Font>("UI/Fonts/AtkinsonHyperlegible-Bold");
+            var catalog = SantaDrift.Alumnat.Models.Catalog;
+            titleFont = catalog && catalog.titleFont ? catalog.titleFont : Resources.Load<Font>("UI/Fonts/LilitaOne-Regular");
+            var body = catalog && catalog.bodyFont ? catalog.bodyFont : Resources.Load<Font>("UI/Fonts/AtkinsonHyperlegible-Bold");
             settings = ScriptableObject.CreateInstance<PanelSettings>();
             settings.name = "Santa Drift UI";
             settings.themeStyleSheet = Resources.Load<ThemeStyleSheet>("UI/SantaDriftTheme");
@@ -108,7 +109,7 @@ namespace SantaDrift.UnityDemo
             host.SetActive(true);
             root = document.rootVisualElement;
             root.AddToClassList("sd");
-            var sheet = Resources.Load<StyleSheet>("UI/SantaDrift");
+            var sheet = catalog && catalog.uiStyle ? catalog.uiStyle : Resources.Load<StyleSheet>("UI/SantaDrift");
             if (sheet) root.styleSheets.Add(sheet);
             if (body) root.style.unityFontDefinition = FontDefinition.FromFont(body);
             root.pickingMode = PickingMode.Ignore;
@@ -493,8 +494,7 @@ namespace SantaDrift.UnityDemo
             abilityName.style.fontSize = 22;
             abilityEffects = Txt(abilityCol, "", "small muted");
             abilityEffects.style.fontSize = 12;
-            var divider = Box(ability, "");
-            divider.style.width = 1; divider.style.height = 46; divider.style.backgroundColor = UiColors.Hex("365263"); divider.style.marginLeft = 18; divider.style.marginRight = 16;
+            Box(ability, "ability-divider");
             var giftCol = Box(ability, "col");
             giftCol.style.alignItems = Align.Center;
             giftIcon = new UiIcon(UiIcon.Kind.Gift);

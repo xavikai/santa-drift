@@ -15,7 +15,8 @@ public partial class Gift : Node3D
     public override void _Ready()
     {
         // El regal llançat fa servir el regal de l'alumnat (peça "regal"), més petit i amb el color del trineu que el llança.
-        if (IsSnowball) _visual = Art.Ball(this,Vector3.Zero,.48f,Colors.White);
+        if (IsSnowball) _visual = Alumnat.MapArt.Add(this, "bola-projectil",
+            layer => Art.Ball(layer, Vector3.Zero, .48f, Colors.White));
         else _visual = Alumnat.Models.Spawn("regal", this, Vector3.Down * .35f, .8f, Sender.Paint) ?? Art.Present(this, Vector3.Zero, Sender.Paint);
     }
     public void TickReplica(float dt){Position+=Direction*TravelSpeed*dt;_visual.RotateY(dt*5);}

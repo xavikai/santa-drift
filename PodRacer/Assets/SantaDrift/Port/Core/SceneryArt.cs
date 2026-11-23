@@ -8,8 +8,7 @@ public static partial class Art
     // Avet nevat. Amb scale = 1 fa 5,2 m d'alt.
     public static void Pine(Node3D parent, Vector3 pos, float scale, bool lights, int seed)
     {
-        if (Alumnat.Models.Place("avet", parent, pos, scale)) return;
-        Box(parent, pos + Vector3.Up * scale, new(.45f, 2 * scale, .45f), new("594552"));
+        bool hasModel = Alumnat.Models.Place("avet", parent, pos, scale);
         if (lights)
             for (int b = 0; b < 7; b++)
             {
@@ -18,6 +17,8 @@ public static partial class Art
                 float r = (1.55f - b * .17f) * scale;
                 Bulb(parent, pos + new Vector3(Mathf.Cos(a) * r, h, Mathf.Sin(a) * r), b + seed, .13f * scale);
             }
+        if (hasModel) return;
+        Box(parent, pos + Vector3.Up * scale, new(.45f, 2 * scale, .45f), new("594552"));
         for (int tier = 0; tier < 3; tier++)
         {
             var top = pos + Vector3.Up * (1.7f + tier * 1.05f) * scale;

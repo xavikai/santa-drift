@@ -12,35 +12,622 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2974bad4ca2d5644ea151ce63d80f587, type: 3}
   m_Name: AlumnatCatalog
   m_EditorClassIdentifier: Assembly-CSharp::SantaDrift.Alumnat.AlumnatCatalog
-  palette: {fileID: 2800000, guid: dfff03e8fc4cc0445a185cd669e827fb, type: 3}
+  palette: {fileID: 2800000, guid: df0fd7cc8277f44b8b2dfea15d763412, type: 3}
   models:
+  - key: animal-camell
+    file: Assets/ALUMNAT/Models/Animals/animal-camell.glb
+    displayName: 
+    model: {fileID: -5649851376898500678, guid: 21120d8ffe0354a03b31f07de52550b4, type: 3}
+    useRaceColors: 0
+  - key: animal-husky
+    file: Assets/ALUMNAT/Models/Animals/animal-husky.glb
+    displayName: 
+    model: {fileID: 1791762457800562338, guid: e26bc617487d840429b199bb0980f11e, type: 3}
+    useRaceColors: 0
+  - key: animal-ren
+    file: Assets/ALUMNAT/Models/Animals/animal-ren.glb
+    displayName: 
+    model: {fileID: -7482303032103807994, guid: f2bc69a4723814fc9af061ceff838f76, type: 3}
+    useRaceColors: 0
+  - key: conductor-caganer
+    file: Assets/ALUMNAT/Models/Personatges/conductor-caganer.glb
+    displayName: 
+    model: {fileID: 3943755849879390556, guid: 8fa461b8d346943faa389a1b98e79fa9, type: 3}
+    useRaceColors: 0
+  - key: conductor-elf
+    file: Assets/ALUMNAT/Models/Personatges/conductor-elf.glb
+    displayName: 
+    model: {fileID: -3847302083720429759, guid: 0ef51e66a992d43f580e94d6b6fb4a79, type: 3}
+    useRaceColors: 0
+  - key: conductor-mare-noel
+    file: Assets/ALUMNAT/Models/Personatges/conductor-mare-noel.glb
+    displayName: 
+    model: {fileID: 6211167660583680393, guid: d91b6fb22d6f9451d802179096cb2117, type: 3}
+    useRaceColors: 0
+  - key: conductor-ninot-de-neu
+    file: Assets/ALUMNAT/Models/Personatges/conductor-ninot-de-neu.glb
+    displayName: 
+    model: {fileID: -392961807834896217, guid: 79436de7207d04ac1824c633b9024bfc, type: 3}
+    useRaceColors: 0
+  - key: conductor-pare-noel
+    file: Assets/ALUMNAT/Models/Personatges/conductor-pare-noel.glb
+    displayName: 
+    model: {fileID: 379666754113386044, guid: 056fdfec3cb244e14beb6166529ad0b0, type: 3}
+    useRaceColors: 0
+  - key: conductor-rei-melcior
+    file: Assets/ALUMNAT/Models/Personatges/conductor-rei-melcior.glb
+    displayName: 
+    model: {fileID: -5416762757800718154, guid: 19c2c79e174a14b81afb38042f574c3a, type: 3}
+    useRaceColors: 0
+  - key: conductor-tio
+    file: Assets/ALUMNAT/Models/Personatges/conductor-tio.glb
+    displayName: 
+    model: {fileID: 403763366081760086, guid: f4254c66edff945d9b8e0773f95afd06, type: 3}
+    useRaceColors: 0
+  - key: trineu-caramel
+    file: Assets/ALUMNAT/Models/Trineus/trineu-caramel.glb
+    displayName: 
+    model: {fileID: -7800883673134660568, guid: 6b101fb1364a949e5a233c1143e532e7, type: 3}
+    useRaceColors: 1
+  - key: trineu-classic
+    file: Assets/ALUMNAT/Models/Trineus/trineu-classic.glb
+    displayName: 
+    model: {fileID: -7027391400670504062, guid: 231d881cf781349ee9062bc5912cc0d4, type: 3}
+    useRaceColors: 1
+  - key: trineu-esportiu
+    file: Assets/ALUMNAT/Models/Trineus/trineu-esportiu.glb
+    displayName: 
+    model: {fileID: 5363278988875936350, guid: 379e0ae65d2354b92ae3c2b6bee2675e, type: 3}
+    useRaceColors: 1
   - key: adorn-bastons
     file: Assets/ALUMNAT/Models/adorn-bastons.glb
+    displayName: 
     model: {fileID: 4702544068557833802, guid: f968444c37d63f4418c96dc3a03f68ec, type: 3}
-    displayName:
+    useRaceColors: 0
   - key: adorn-campanetes
     file: Assets/ALUMNAT/Models/adorn-campanetes.glb
+    displayName: 
     model: {fileID: 6788531356311275830, guid: c167bbcd57ed54f45bb34dc9fb7479b8, type: 3}
-    displayName:
+    useRaceColors: 0
   - key: adorn-estrelles
     file: Assets/ALUMNAT/Models/adorn-estrelles.glb
+    displayName: 
     model: {fileID: 865613361711752231, guid: c1b999e60ba7e674f98efa3a8f6fc05f, type: 3}
-    displayName:
+    useRaceColors: 0
+  - key: anella-vent
+    file: Assets/ALUMNAT/Models/anella-vent.glb
+    displayName: 
+    model: {fileID: -6817218964497187238, guid: bd225678007434841958a09ec4e5d793, type: 3}
+    useRaceColors: 0
+  - key: arbre-gegant
+    file: Assets/ALUMNAT/Models/arbre-gegant.glb
+    displayName: 
+    model: {fileID: -4116494129870326320, guid: 247955d4fb23d45efb0eb3d4a7101ec2, type: 3}
+    useRaceColors: 0
   - key: arc-sortida
     file: Assets/ALUMNAT/Models/arc-sortida.glb
+    displayName: 
     model: {fileID: -2644975901801875441, guid: 20814c4ac7a24704e834fdb66743e277, type: 3}
-    displayName:
+    useRaceColors: 0
+  - key: avet
+    file: Assets/ALUMNAT/Models/avet.glb
+    displayName: 
+    model: {fileID: -8724936677396837137, guid: d484eb064a1d840b4b4f89759f7f7574, type: 3}
+    useRaceColors: 0
+  - key: bola-de-neu
+    file: Assets/ALUMNAT/Models/bola-de-neu.glb
+    displayName: 
+    model: {fileID: 193485889135747237, guid: 194b2d5f804db4fcb9d1c88ed7dbecdb, type: 3}
+    useRaceColors: 0
+  - key: caganer-amagat
+    file: Assets/ALUMNAT/Models/caganer-amagat.glb
+    displayName: 
+    model: {fileID: 4436717107534806294, guid: 9b1d6a1ff85954fe2bb54b0fbe4d8781, type: 3}
+    useRaceColors: 0
+  - key: caixa-sorpresa
+    file: Assets/ALUMNAT/Models/caixa-sorpresa.glb
+    displayName: 
+    model: {fileID: 3993373371412623368, guid: 7a1701ec82c3d4a93b9bd0457e682d13, type: 3}
+    useRaceColors: 0
   - key: carbo
     file: Assets/ALUMNAT/Models/carbo.glb
+    displayName: 
     model: {fileID: 9190676096156403553, guid: 5bc27e010e8da644a9940ea95c513dc9, type: 3}
-    displayName:
+    useRaceColors: 0
+  - key: casa
+    file: Assets/ALUMNAT/Models/casa.glb
+    displayName: 
+    model: {fileID: -2496249603401596364, guid: 175846fe9b6274306bde6439e0713e2f, type: 3}
+    useRaceColors: 0
+  - key: fanal
+    file: Assets/ALUMNAT/Models/fanal.glb
+    displayName: 
+    model: {fileID: -3092708541995803458, guid: d8c23312e5a34450b93f55efa6921200, type: 3}
+    useRaceColors: 0
+  - key: ninot-obstacle
+    file: Assets/ALUMNAT/Models/ninot-obstacle.glb
+    displayName: 
+    model: {fileID: -8615113123525820780, guid: 37db5ffe5ff274865a0f6362dd284f24, type: 3}
+    useRaceColors: 0
+  - key: pista-baixada
+    file: Assets/ALUMNAT/Models/pista-baixada.glb
+    displayName: 
+    model: {fileID: 9009621672029999079, guid: a617e044becb14b099632eeff0022f61, type: 3}
+    useRaceColors: 0
+  - key: pista-bifurcacio-gorja
+    file: Assets/ALUMNAT/Models/pista-bifurcacio-gorja.glb
+    displayName: 
+    model: {fileID: 8173733074360190375, guid: 22fb07431975446e7a8c795fd00946f6, type: 3}
+    useRaceColors: 0
+  - key: pista-bifurcacio
+    file: Assets/ALUMNAT/Models/pista-bifurcacio.glb
+    displayName: 
+    model: {fileID: -7826376813935619997, guid: e03c31839c21b4548956e0e8cd5fa5cc, type: 3}
+    useRaceColors: 0
+  - key: pista-corba-30
+    file: Assets/ALUMNAT/Models/pista-corba-30.glb
+    displayName: 
+    model: {fileID: 3233991772958571624, guid: e2f171d16bb064378b2f8f7f91ec7e1d, type: 3}
+    useRaceColors: 0
+  - key: pista-corba-45
+    file: Assets/ALUMNAT/Models/pista-corba-45.glb
+    displayName: 
+    model: {fileID: 2149356737709878743, guid: d8badf1c229e944ec9a40adc3dbd2d46, type: 3}
+    useRaceColors: 0
+  - key: pista-corba-90
+    file: Assets/ALUMNAT/Models/pista-corba-90.glb
+    displayName: 
+    model: {fileID: 4352577394752327011, guid: f78a651c05c2b44bc9f4ce8fb896b57f, type: 3}
+    useRaceColors: 0
+  - key: pista-pujada
+    file: Assets/ALUMNAT/Models/pista-pujada.glb
+    displayName: 
+    model: {fileID: 405158799063438843, guid: 1bcd7eb99bd4e4750aba7b0e2bb6a2f9, type: 3}
+    useRaceColors: 0
+  - key: pista-recta-llarga
+    file: Assets/ALUMNAT/Models/pista-recta-llarga.glb
+    displayName: 
+    model: {fileID: -334422103696148455, guid: 0e5d5a8f524c04f8caf0571451885aae, type: 3}
+    useRaceColors: 0
+  - key: pista-recta
+    file: Assets/ALUMNAT/Models/pista-recta.glb
+    displayName: 
+    model: {fileID: 7944579267787492382, guid: f3b57774550774a76baa7c0c6f50bb39, type: 3}
+    useRaceColors: 0
+  - key: pista-salt
+    file: Assets/ALUMNAT/Models/pista-salt.glb
+    displayName: 
+    model: {fileID: 5003943226072511620, guid: a73c5e8bfacf8453e80f5a97fec9022a, type: 3}
+    useRaceColors: 0
+  - key: pista-sortida
+    file: Assets/ALUMNAT/Models/pista-sortida.glb
+    displayName: 
+    model: {fileID: -3640593722558667007, guid: c8a5ea62bc012462495e353d3557c9bf, type: 3}
+    useRaceColors: 0
+  - key: regal
+    file: Assets/ALUMNAT/Models/regal.glb
+    displayName: 
+    model: {fileID: -8731732735765237062, guid: f4f58c097175e4d3e8fb7c004a0a9c8e, type: 3}
+    useRaceColors: 0
+  - key: tio-pista
+    file: Assets/ALUMNAT/Models/tio-pista.glb
+    displayName: 
+    model: {fileID: 2737576033364734383, guid: 31177cb0cadd043e4b18c75d8e9a6462, type: 3}
+    useRaceColors: 0
+  mapPrefabs:
+  - key: basto-tio
+    file: Assets/ALUMNAT/Mapa/Comu/basto-tio.prefab
+    displayName: 
+    model: {fileID: 678090235299383615, guid: 927dcfa4c97a64bac836a250d4eb63b1, type: 3}
+    useRaceColors: 0
+  - key: bola-projectil
+    file: Assets/ALUMNAT/Mapa/Comu/bola-projectil.prefab
+    displayName: 
+    model: {fileID: 7664696460840538758, guid: 323d409c6c2324fc39b5593fbb08ae09, type: 3}
+    useRaceColors: 0
+  - key: caravana-baltasar
+    file: Assets/ALUMNAT/Mapa/Comu/caravana-baltasar.prefab
+    displayName: 
+    model: {fileID: 437628375023314268, guid: e129ebe5401c546e5a6ff111aeaa4a04, type: 3}
+    useRaceColors: 0
+  - key: caravana-gaspar
+    file: Assets/ALUMNAT/Mapa/Comu/caravana-gaspar.prefab
+    displayName: 
+    model: {fileID: 3806117473816545971, guid: 2f1203a2142164be1b5480875af65202, type: 3}
+    useRaceColors: 0
+  - key: caravana-melcior
+    file: Assets/ALUMNAT/Mapa/Comu/caravana-melcior.prefab
+    displayName: 
+    model: {fileID: 8670256176928615624, guid: 3de641de7c8754919952392d577d7e95, type: 3}
+    useRaceColors: 0
+  - key: feix-anella
+    file: Assets/ALUMNAT/Mapa/Comu/feix-anella.prefab
+    displayName: 
+    model: {fileID: 3816978776467093840, guid: d5c2c08cfc5bd4388abe57f1beadafe2, type: 3}
+    useRaceColors: 0
+  - key: gel
+    file: Assets/ALUMNAT/Mapa/Comu/gel.prefab
+    displayName: 
+    model: {fileID: 3896769867926673699, guid: 98133611bfb984c349ea9b56a76e6176, type: 3}
+    useRaceColors: 0
+  - key: linia-meta
+    file: Assets/ALUMNAT/Mapa/Comu/linia-meta.prefab
+    displayName: 
+    model: {fileID: 1216404392076353990, guid: 1b87d00bebb6446a5b0017e824878f30, type: 3}
+    useRaceColors: 0
+  - key: muntanyes
+    file: Assets/ALUMNAT/Mapa/Comu/muntanyes.prefab
+    displayName: 
+    model: {fileID: 5351740907603136420, guid: 6acb7e2882fa941b7914981d959decf3, type: 3}
+    useRaceColors: 0
+  - key: neu-fonda
+    file: Assets/ALUMNAT/Mapa/Comu/neu-fonda.prefab
+    displayName: 
+    model: {fileID: 6399608860702906392, guid: 86e3e436a68b94383ba296cd68346e03, type: 3}
+    useRaceColors: 0
+  - key: pal-avis
+    file: Assets/ALUMNAT/Mapa/Comu/pal-avis.prefab
+    displayName: 
+    model: {fileID: 8330703967739836905, guid: 06e62e807639f41d1ad1f2e34b06a725, type: 3}
+    useRaceColors: 0
+  - key: pas-bola-de-neu
+    file: Assets/ALUMNAT/Mapa/Comu/pas-bola-de-neu.prefab
+    displayName: 
+    model: {fileID: 7228480489317931513, guid: c44f6692f7a1a468a89d1ab3ac204560, type: 3}
+    useRaceColors: 0
+  - key: pessebre
+    file: Assets/ALUMNAT/Mapa/Comu/pessebre.prefab
+    displayName: 
+    model: {fileID: 6313375214251259190, guid: 00abc1eecd3674730b29b06f9dde2acb, type: 3}
+    useRaceColors: 0
+  - key: terra
+    file: Assets/ALUMNAT/Mapa/Comu/terra.prefab
+    displayName: 
+    model: {fileID: 2665394096847184249, guid: 8691baa9b703943b18e9ec7ac5883562, type: 3}
+    useRaceColors: 0
+  - key: bosc-dels-rens-bifurcacions
+    file: Assets/ALUMNAT/Mapa/bosc-dels-rens/bosc-dels-rens-bifurcacions.prefab
+    displayName: 
+    model: {fileID: 6386665453332904286, guid: 77f5648782b70487287f128ec974d973, type: 3}
+    useRaceColors: 0
+  - key: bosc-dels-rens-calcada
+    file: Assets/ALUMNAT/Mapa/bosc-dels-rens/bosc-dels-rens-calcada.prefab
+    displayName: 
+    model: {fileID: 7730953205933509645, guid: c1100aa90e7e34a669e5e3c60df9a401, type: 3}
+    useRaceColors: 0
+  - key: bosc-dels-rens-cartells
+    file: Assets/ALUMNAT/Mapa/bosc-dels-rens/bosc-dels-rens-cartells.prefab
+    displayName: 
+    model: {fileID: 4392050356640403869, guid: 507a1a35f42784f07bb33cfec98fb166, type: 3}
+    useRaceColors: 0
+  - key: bosc-dels-rens-garlandes
+    file: Assets/ALUMNAT/Mapa/bosc-dels-rens/bosc-dels-rens-garlandes.prefab
+    displayName: 
+    model: {fileID: 2747056652388141934, guid: 9a9dd4ba3595a4fb48b6b5d64e1f0be1, type: 3}
+    useRaceColors: 0
+  - key: bosc-dels-rens-marges
+    file: Assets/ALUMNAT/Mapa/bosc-dels-rens/bosc-dels-rens-marges.prefab
+    displayName: 
+    model: {fileID: 3452494101476517175, guid: d7bcf614d54594e22bcb33a833d4f470, type: 3}
+    useRaceColors: 0
+  - key: bosc-dels-rens-salts
+    file: Assets/ALUMNAT/Mapa/bosc-dels-rens/bosc-dels-rens-salts.prefab
+    displayName: 
+    model: {fileID: 9097291060829317155, guid: cabb22422f097465e977d6a7a9b53f9a, type: 3}
+    useRaceColors: 0
+  - key: bosc-dels-rens-viaductes
+    file: Assets/ALUMNAT/Mapa/bosc-dels-rens/bosc-dels-rens-viaductes.prefab
+    displayName: 
+    model: {fileID: 7967753995562038471, guid: 1f2a81b2625a640cc8dd461f3f8505c2, type: 3}
+    useRaceColors: 0
+  - key: poble-de-nadal-bifurcacions
+    file: Assets/ALUMNAT/Mapa/poble-de-nadal/poble-de-nadal-bifurcacions.prefab
+    displayName: 
+    model: {fileID: 7234693008795900790, guid: d24e80103ac9b46aaa3c80363c3be18e, type: 3}
+    useRaceColors: 0
+  - key: poble-de-nadal-calcada
+    file: Assets/ALUMNAT/Mapa/poble-de-nadal/poble-de-nadal-calcada.prefab
+    displayName: 
+    model: {fileID: 3284444618105526654, guid: 21714d9de76c4442f91f98614c2f93b9, type: 3}
+    useRaceColors: 0
+  - key: poble-de-nadal-cartells
+    file: Assets/ALUMNAT/Mapa/poble-de-nadal/poble-de-nadal-cartells.prefab
+    displayName: 
+    model: {fileID: 2421783183515108194, guid: 344bafd9bdca54f76aefa2326f99afeb, type: 3}
+    useRaceColors: 0
+  - key: poble-de-nadal-garlandes
+    file: Assets/ALUMNAT/Mapa/poble-de-nadal/poble-de-nadal-garlandes.prefab
+    displayName: 
+    model: {fileID: 8236301028635597580, guid: 2e6e2bd87b4104a76a0aa876544afc66, type: 3}
+    useRaceColors: 0
+  - key: poble-de-nadal-marges
+    file: Assets/ALUMNAT/Mapa/poble-de-nadal/poble-de-nadal-marges.prefab
+    displayName: 
+    model: {fileID: 1981683180870182487, guid: 19534d964eff345648d50a96a4da384b, type: 3}
+    useRaceColors: 0
+  - key: poble-de-nadal-salts
+    file: Assets/ALUMNAT/Mapa/poble-de-nadal/poble-de-nadal-salts.prefab
+    displayName: 
+    model: {fileID: 3085357195076662222, guid: 673090e4551ab499e8c19848cab7de3a, type: 3}
+    useRaceColors: 0
+  - key: poble-de-nadal-viaductes
+    file: Assets/ALUMNAT/Mapa/poble-de-nadal/poble-de-nadal-viaductes.prefab
+    displayName: 
+    model: {fileID: 1108256812602689718, guid: 24b1cf5caa1e840af957ac56be1ec1eb, type: 3}
+    useRaceColors: 0
+  - key: viaducte-polar-bifurcacions
+    file: Assets/ALUMNAT/Mapa/viaducte-polar/viaducte-polar-bifurcacions.prefab
+    displayName: 
+    model: {fileID: 6494176399329287494, guid: f3d86c169e3f24accbf7262fcae053bc, type: 3}
+    useRaceColors: 0
+  - key: viaducte-polar-calcada
+    file: Assets/ALUMNAT/Mapa/viaducte-polar/viaducte-polar-calcada.prefab
+    displayName: 
+    model: {fileID: 1168758451680953419, guid: 53891fc3569ca4fe0928ff5bf3feb0a6, type: 3}
+    useRaceColors: 0
+  - key: viaducte-polar-cartells
+    file: Assets/ALUMNAT/Mapa/viaducte-polar/viaducte-polar-cartells.prefab
+    displayName: 
+    model: {fileID: 4161421481428171704, guid: 86fbdc46b430846d49e772d0bd0dea7f, type: 3}
+    useRaceColors: 0
+  - key: viaducte-polar-garlandes
+    file: Assets/ALUMNAT/Mapa/viaducte-polar/viaducte-polar-garlandes.prefab
+    displayName: 
+    model: {fileID: 8438873678281470499, guid: 7e26e34817c26491197019dfc4d723ab, type: 3}
+    useRaceColors: 0
+  - key: viaducte-polar-marges
+    file: Assets/ALUMNAT/Mapa/viaducte-polar/viaducte-polar-marges.prefab
+    displayName: 
+    model: {fileID: 6582099055996471500, guid: 1883fb4b246954d688c42a3e781a46e4, type: 3}
+    useRaceColors: 0
+  - key: viaducte-polar-salts
+    file: Assets/ALUMNAT/Mapa/viaducte-polar/viaducte-polar-salts.prefab
+    displayName: 
+    model: {fileID: 3547852639626611195, guid: acb05cf27cd7a4bff9ab2a343f225e0e, type: 3}
+    useRaceColors: 0
+  - key: viaducte-polar-viaductes
+    file: Assets/ALUMNAT/Mapa/viaducte-polar/viaducte-polar-viaductes.prefab
+    displayName: 
+    model: {fileID: 3939058056276783975, guid: 9e9409a506b484f0fbfcf79b328d4ef2, type: 3}
+    useRaceColors: 0
   images:
+  - key: avis
+    file: Assets/ALUMNAT/UI/avis.png
+    image: {fileID: 2800000, guid: 67ece3b367191473da2e1a7dd33ceff4, type: 3}
+  - key: boto-desactivat
+    file: Assets/ALUMNAT/UI/boto-desactivat.png
+    image: {fileID: 2800000, guid: e4c675b6281da46b2863c2171b8315ae, type: 3}
+  - key: boto-fletxa-dreta-desactivat
+    file: Assets/ALUMNAT/UI/boto-fletxa-dreta-desactivat.png
+    image: {fileID: 2800000, guid: 1bd5f401074054bd6847f97ba50f3390, type: 3}
+  - key: boto-fletxa-dreta-hover
+    file: Assets/ALUMNAT/UI/boto-fletxa-dreta-hover.png
+    image: {fileID: 2800000, guid: ca6b5e9faa72c410da26b7fd9f872327, type: 3}
+  - key: boto-fletxa-dreta-premut
+    file: Assets/ALUMNAT/UI/boto-fletxa-dreta-premut.png
+    image: {fileID: 2800000, guid: 126e971a88e304f1f90b9294cf244615, type: 3}
+  - key: boto-fletxa-dreta
+    file: Assets/ALUMNAT/UI/boto-fletxa-dreta.png
+    image: {fileID: 2800000, guid: 774a77dd24a86499ba1e4ef889418720, type: 3}
+  - key: boto-fletxa-esquerra-desactivat
+    file: Assets/ALUMNAT/UI/boto-fletxa-esquerra-desactivat.png
+    image: {fileID: 2800000, guid: 4dab1b3ca1a2b4149b15d7d993af710b, type: 3}
+  - key: boto-fletxa-esquerra-hover
+    file: Assets/ALUMNAT/UI/boto-fletxa-esquerra-hover.png
+    image: {fileID: 2800000, guid: 31434bb0b93ea41ee845345f7addeb6c, type: 3}
+  - key: boto-fletxa-esquerra-premut
+    file: Assets/ALUMNAT/UI/boto-fletxa-esquerra-premut.png
+    image: {fileID: 2800000, guid: 3a6d2636b4a634daea6d42efe18773ea, type: 3}
+  - key: boto-fletxa-esquerra
+    file: Assets/ALUMNAT/UI/boto-fletxa-esquerra.png
+    image: {fileID: 2800000, guid: a944a472c18214311a91d2428f6b288d, type: 3}
+  - key: boto-hover
+    file: Assets/ALUMNAT/UI/boto-hover.png
+    image: {fileID: 2800000, guid: 6aa9828d6dcc74184a60e1e4c154c3c1, type: 3}
+  - key: boto-premut
+    file: Assets/ALUMNAT/UI/boto-premut.png
+    image: {fileID: 2800000, guid: b76b28d39a1d04b2fbc3bb023974a898, type: 3}
+  - key: boto-principal-desactivat
+    file: Assets/ALUMNAT/UI/boto-principal-desactivat.png
+    image: {fileID: 2800000, guid: c6978c000d04e41ab895fec214b0af6e, type: 3}
+  - key: boto-principal-hover
+    file: Assets/ALUMNAT/UI/boto-principal-hover.png
+    image: {fileID: 2800000, guid: d958cdedebf3b44bcbdf96375fcea81a, type: 3}
+  - key: boto-principal-premut
+    file: Assets/ALUMNAT/UI/boto-principal-premut.png
+    image: {fileID: 2800000, guid: 94ceff9f6818c40ea81393bff88257b4, type: 3}
+  - key: boto-principal
+    file: Assets/ALUMNAT/UI/boto-principal.png
+    image: {fileID: 2800000, guid: ce300f0da843042c4a6802b58a2ae543, type: 3}
+  - key: boto-rodo-desactivat
+    file: Assets/ALUMNAT/UI/boto-rodo-desactivat.png
+    image: {fileID: 2800000, guid: 8b80d1e0d8235483ea6659075e1a61b5, type: 3}
+  - key: boto-rodo-hover
+    file: Assets/ALUMNAT/UI/boto-rodo-hover.png
+    image: {fileID: 2800000, guid: 9f7f322b80e724cbdbd66c99343bc742, type: 3}
+  - key: boto-rodo-premut
+    file: Assets/ALUMNAT/UI/boto-rodo-premut.png
+    image: {fileID: 2800000, guid: 08acf05c5121e4e5bbb203f2c51327e8, type: 3}
+  - key: boto-rodo
+    file: Assets/ALUMNAT/UI/boto-rodo.png
+    image: {fileID: 2800000, guid: a7c7cf6b347ee475d8fe675c8cf3800f, type: 3}
+  - key: boto-secundari-desactivat
+    file: Assets/ALUMNAT/UI/boto-secundari-desactivat.png
+    image: {fileID: 2800000, guid: 424d6721c2bee4f0da7ba28942ca4f72, type: 3}
+  - key: boto-secundari-hover
+    file: Assets/ALUMNAT/UI/boto-secundari-hover.png
+    image: {fileID: 2800000, guid: 6ce9f5b8f24c54ee4b86857d80fb1aa7, type: 3}
+  - key: boto-secundari-premut
+    file: Assets/ALUMNAT/UI/boto-secundari-premut.png
+    image: {fileID: 2800000, guid: ddd1e5a75b81f4d16a7946bbadfe1d02, type: 3}
+  - key: boto-secundari
+    file: Assets/ALUMNAT/UI/boto-secundari.png
+    image: {fileID: 2800000, guid: e8c207a254d0b4a4eae3e25d71e293c9, type: 3}
+  - key: boto
+    file: Assets/ALUMNAT/UI/boto.png
+    image: {fileID: 2800000, guid: 1a1baf30f478245639351abb51b6cbed, type: 3}
+  - key: compte-1
+    file: Assets/ALUMNAT/UI/compte-1.png
+    image: {fileID: 2800000, guid: ad9b401c82e3d4c84905adb225471a6c, type: 3}
+  - key: compte-2
+    file: Assets/ALUMNAT/UI/compte-2.png
+    image: {fileID: 2800000, guid: 9cf416f18842e4a9f9f713fa495b557e, type: 3}
+  - key: compte-3
+    file: Assets/ALUMNAT/UI/compte-3.png
+    image: {fileID: 2800000, guid: ae53d04ecefaa4b06af184d81886ecf2, type: 3}
+  - key: compte-som-hi
+    file: Assets/ALUMNAT/UI/compte-som-hi.png
+    image: {fileID: 2800000, guid: c726c7541730d4f2b9fd58534030f64c, type: 3}
   - key: fila-resultat-jo
     file: Assets/ALUMNAT/UI/fila-resultat-jo.png
     image: {fileID: 2800000, guid: 1f1e0b4a221a5074fb72c519d774b0b7, type: 3}
   - key: fila-resultat
     file: Assets/ALUMNAT/UI/fila-resultat.png
     image: {fileID: 2800000, guid: 0d7a59b8e8389c84c8d4db2830cd083c, type: 3}
+  - key: fons-menu
+    file: Assets/ALUMNAT/UI/fons-menu.png
+    image: {fileID: 2800000, guid: 24c722fbd42284264ac825b50218a8fa, type: 3}
+  - key: icona-amunt
+    file: Assets/ALUMNAT/UI/icona-amunt.png
+    image: {fileID: 2800000, guid: 2d0c6ad485e52436ebae79447a7904e4, type: 3}
+  - key: icona-avall
+    file: Assets/ALUMNAT/UI/icona-avall.png
+    image: {fileID: 2800000, guid: 57f750c5493354f88bdae9585f0f0de2, type: 3}
+  - key: icona-caganer
+    file: Assets/ALUMNAT/UI/icona-caganer.png
+    image: {fileID: 2800000, guid: 7badd1f37298043a5b3ff8faa4c59ad8, type: 3}
+  - key: icona-dreta
+    file: Assets/ALUMNAT/UI/icona-dreta.png
+    image: {fileID: 2800000, guid: a45395274fbb148d29da8b7fbce1e109, type: 3}
+  - key: icona-esquerra
+    file: Assets/ALUMNAT/UI/icona-esquerra.png
+    image: {fileID: 2800000, guid: 117119953364f41598ac478c2207264f, type: 3}
+  - key: icona-estrella
+    file: Assets/ALUMNAT/UI/icona-estrella.png
+    image: {fileID: 2800000, guid: 95c70bb32c3eb4f6dac5538422d4fceb, type: 3}
+  - key: icona-floc
+    file: Assets/ALUMNAT/UI/icona-floc.png
+    image: {fileID: 2800000, guid: 041f4e70ca5b845458b3d725fdeb6adb, type: 3}
+  - key: icona-habilitat-bola
+    file: Assets/ALUMNAT/UI/icona-habilitat-bola.png
+    image: {fileID: 2800000, guid: 9e6d578e99638445f95ddffce9fde6a6, type: 3}
+  - key: icona-habilitat-buida
+    file: Assets/ALUMNAT/UI/icona-habilitat-buida.png
+    image: {fileID: 2800000, guid: e5a536ad097d344478ddb263f045b8ee, type: 3}
+  - key: icona-habilitat-carbo
+    file: Assets/ALUMNAT/UI/icona-habilitat-carbo.png
+    image: {fileID: 2800000, guid: 6e25b5a8116b248b1bb42e2b21e29381, type: 3}
+  - key: icona-habilitat-escut
+    file: Assets/ALUMNAT/UI/icona-habilitat-escut.png
+    image: {fileID: 2800000, guid: fc80c7d5048524b2d8afccd69492c376, type: 3}
+  - key: icona-habilitat-galetes
+    file: Assets/ALUMNAT/UI/icona-habilitat-galetes.png
+    image: {fileID: 2800000, guid: 3c3e12530052041e08fdbdcaeed1153d, type: 3}
+  - key: icona-habilitat-reis
+    file: Assets/ALUMNAT/UI/icona-habilitat-reis.png
+    image: {fileID: 2800000, guid: 6d8e49976baec4f73b787fcd6c7acc92, type: 3}
+  - key: icona-pausa
+    file: Assets/ALUMNAT/UI/icona-pausa.png
+    image: {fileID: 2800000, guid: 2bb1a2cd849ab4b19accb6fb388dc9bc, type: 3}
+  - key: icona-recupera
+    file: Assets/ALUMNAT/UI/icona-recupera.png
+    image: {fileID: 2800000, guid: 2aab80984ec2744f6ba1758fb63012cf, type: 3}
+  - key: icona-regal
+    file: Assets/ALUMNAT/UI/icona-regal.png
+    image: {fileID: 2800000, guid: 0c7049064025a4959842be200ebcd1b5, type: 3}
+  - key: logo-hud
+    file: Assets/ALUMNAT/UI/logo-hud.png
+    image: {fileID: 2800000, guid: c66aac74849ca4efda39bce7ad1a4a7d, type: 3}
+  - key: logo
+    file: Assets/ALUMNAT/UI/logo.png
+    image: {fileID: 2800000, guid: 7e5a9a33eee4443cd87bc53f2d80b35a, type: 3}
+  - key: opcio-seleccionada
+    file: Assets/ALUMNAT/UI/opcio-seleccionada.png
+    image: {fileID: 2800000, guid: df78589bdc60a438a9e6f1b6514c2b02, type: 3}
+  - key: opcio
+    file: Assets/ALUMNAT/UI/opcio.png
+    image: {fileID: 2800000, guid: dc9e0d0a221864fb29ff602bb9416d4b, type: 3}
+  - key: panell-hud
+    file: Assets/ALUMNAT/UI/panell-hud.png
+    image: {fileID: 2800000, guid: 1b6b934e6aba24b979c74c3b1de73dc8, type: 3}
+  - key: panell-resultats
+    file: Assets/ALUMNAT/UI/panell-resultats.png
+    image: {fileID: 2800000, guid: 62307cbfe24564c40824ddb00d96a966, type: 3}
+  - key: panell
+    file: Assets/ALUMNAT/UI/panell.png
+    image: {fileID: 2800000, guid: c178d5a389b904a7895c2a2d5299c5f7, type: 3}
+  - key: placa-jo
+    file: Assets/ALUMNAT/UI/placa-jo.png
+    image: {fileID: 2800000, guid: 24e33f46870424ed3b367cc6b0626039, type: 3}
+  - key: placa
+    file: Assets/ALUMNAT/UI/placa.png
+    image: {fileID: 2800000, guid: cbbbb1ce2105c41d3b982ba2fe1d8337, type: 3}
+  - key: tactil-alcada-boto-premut
+    file: Assets/ALUMNAT/UI/tactil-alcada-boto-premut.png
+    image: {fileID: 2800000, guid: 9d05409cbc74948478013562dba214bc, type: 3}
+  - key: tactil-alcada-boto
+    file: Assets/ALUMNAT/UI/tactil-alcada-boto.png
+    image: {fileID: 2800000, guid: b4fe93e444070455997b1c911e0ed1c3, type: 3}
+  - key: tactil-alcada
+    file: Assets/ALUMNAT/UI/tactil-alcada.png
+    image: {fileID: 2800000, guid: 75a8835d712b74a7fbe9c6245650f7e0, type: 3}
+  - key: tactil-derrapa-premut
+    file: Assets/ALUMNAT/UI/tactil-derrapa-premut.png
+    image: {fileID: 2800000, guid: 8e6519f8a539643be9a89c184b0fb53d, type: 3}
+  - key: tactil-derrapa
+    file: Assets/ALUMNAT/UI/tactil-derrapa.png
+    image: {fileID: 2800000, guid: 4c09fc25c98c8488aa6bae6d33244625, type: 3}
+  - key: tactil-dreta-premut
+    file: Assets/ALUMNAT/UI/tactil-dreta-premut.png
+    image: {fileID: 2800000, guid: 6b8981e4e150a4d9db3887c6cd1a10bf, type: 3}
+  - key: tactil-dreta
+    file: Assets/ALUMNAT/UI/tactil-dreta.png
+    image: {fileID: 2800000, guid: ddc3c698f384141b382b8c6229f20904, type: 3}
+  - key: tactil-esquerra-premut
+    file: Assets/ALUMNAT/UI/tactil-esquerra-premut.png
+    image: {fileID: 2800000, guid: eefa54389e5334aa892a484ccbab973e, type: 3}
+  - key: tactil-esquerra
+    file: Assets/ALUMNAT/UI/tactil-esquerra.png
+    image: {fileID: 2800000, guid: 749ef35acf42145cfa1fd6c61b099575, type: 3}
+  - key: tactil-fre-premut
+    file: Assets/ALUMNAT/UI/tactil-fre-premut.png
+    image: {fileID: 2800000, guid: 273741d208e4849828b484c34b8d09f9, type: 3}
+  - key: tactil-fre
+    file: Assets/ALUMNAT/UI/tactil-fre.png
+    image: {fileID: 2800000, guid: e9f88a142bc4c475da849aa00495953b, type: 3}
+  - key: tactil-gas-premut
+    file: Assets/ALUMNAT/UI/tactil-gas-premut.png
+    image: {fileID: 2800000, guid: 9fc5c0118f7454a09b45e9c418cf08c9, type: 3}
+  - key: tactil-gas
+    file: Assets/ALUMNAT/UI/tactil-gas.png
+    image: {fileID: 2800000, guid: c59a768ef3ad7449fb911a247764f8b8, type: 3}
+  - key: tactil-habilitat-premut
+    file: Assets/ALUMNAT/UI/tactil-habilitat-premut.png
+    image: {fileID: 2800000, guid: 0144d35d59a78408097409eec0d79900, type: 3}
+  - key: tactil-habilitat
+    file: Assets/ALUMNAT/UI/tactil-habilitat.png
+    image: {fileID: 2800000, guid: 4329ebf0826bc4a0e95a21cd7e5ccb81, type: 3}
+  - key: tactil-recupera-premut
+    file: Assets/ALUMNAT/UI/tactil-recupera-premut.png
+    image: {fileID: 2800000, guid: 19b0906bc40044782847ac6f1c0c3895, type: 3}
+  - key: tactil-recupera
+    file: Assets/ALUMNAT/UI/tactil-recupera.png
+    image: {fileID: 2800000, guid: fd585d33d00e14cd8a271d155edda6fe, type: 3}
+  - key: tactil-regal-premut
+    file: Assets/ALUMNAT/UI/tactil-regal-premut.png
+    image: {fileID: 2800000, guid: afa3379dddc8046c4b8e46a2eb40bed9, type: 3}
+  - key: tactil-regal
+    file: Assets/ALUMNAT/UI/tactil-regal.png
+    image: {fileID: 2800000, guid: b2c29795143834f13ab93d58f0a68623, type: 3}
+  - key: xip-actiu
+    file: Assets/ALUMNAT/UI/xip-actiu.png
+    image: {fileID: 2800000, guid: 01e73992fbca640e5890023ca2a84655, type: 3}
+  - key: xip-hover
+    file: Assets/ALUMNAT/UI/xip-hover.png
+    image: {fileID: 2800000, guid: 930e16ab15b9f486d8982792791143fc, type: 3}
+  - key: xip
+    file: Assets/ALUMNAT/UI/xip.png
+    image: {fileID: 2800000, guid: 08cb1c0c5a3b2494f9565dca52149e04, type: 3}
   circuits:
   - key: exemple-eses
     file: Assets/ALUMNAT/Circuits/exemple-eses.json
@@ -48,4 +635,6 @@ MonoBehaviour:
   - key: exemple-rectangle
     file: Assets/ALUMNAT/Circuits/exemple-rectangle.json
     text: {fileID: 4900000, guid: cb6211120da0ca24a906fce13f882dbb, type: 3}
-  font: {fileID: 0}
+  uiStyle: {fileID: 7433441132597879392, guid: fdc793754b1a2425c98075b49da40bde, type: 3}
+  titleFont: {fileID: 12800000, guid: d4c43132cdfa2441eb6eb2864056912e, type: 3}
+  bodyFont: {fileID: 12800000, guid: 52661dbc8c16e45d79f757b839fda798, type: 3}
