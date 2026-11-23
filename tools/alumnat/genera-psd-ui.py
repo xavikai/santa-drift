@@ -1,6 +1,6 @@
 """Ajunta les peces de la plantilla en un PSD per grups. Cada capa es diu <peça>.png:
 a Photoshop, Fitxer > Genera > Recursos d'imatge exporta cada capa amb el nom correcte.
-Ús: python genera-psd-ui.py peces/ plantilla-ui-santa-drift.psd"""
+Ús: python genera-psd-ui.py peces/ plantilla-ui-santa-drift.psd [font.ttf]"""
 import sys, os, glob
 from PIL import Image, ImageDraw, ImageFont
 from psd_tools import PSDImage
@@ -9,9 +9,9 @@ from psd_tools.constants import Compression
 
 src, dst = sys.argv[1:3]
 GROUPS = [("Menús", ["logo", "panell"]), ("Pantalla final", ["panell-resultats", "fila-resultat"]), ("Botons", ["boto-principal", "boto-secundari", "boto", "boto-fletxa-esquerra", "boto-fletxa-dreta", "boto-rodo", "xip"]),
-          ("Garatge i sala", ["opcio", "placa"]), ("HUD", ["panell-hud", "logo-hud", "avis"]), ("Controls tàctils", ["tactil-"]),
+          ("Garatge i sala", ["opcio", "placa"]), ("HUD", ["panell-hud", "logo-hud", "avis", "resistencia-vol-fons", "resistencia-vol-carrega"]), ("Controls tàctils", ["tactil-"]),
           ("Icones", ["icona-"]), ("Compte enrere", ["compte-"])]
-ORDER = ["", "hover", "premut", "desactivat", "actiu", "seleccionada", "jo"]
+ORDER = ["", "hover", "premut", "desactivat", "actiu", "seleccionada", "jo", "recarregant"]
 def sort_key(f):
     for st in ORDER[1:]:
         if f.endswith("-" + st): return (f[:-len(st) - 1], ORDER.index(st))
@@ -22,7 +22,9 @@ def group_of(f):
     best = max(((len(k), name) for name, keys in GROUPS for k in keys
                 if f == k or f.startswith(k + "-") or (k.endswith("-") and f.startswith(k))), default=(0, None))
     return best[1]
-W = 3000; margin = 60; font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
+W = 3000; margin = 60
+font_path = sys.argv[3] if len(sys.argv) > 3 else "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+font = ImageFont.truetype(font_path, 34)
 placements = []; y = margin + 1440 + 120  # el fons-menu ocupa la part de dalt
 labels = Image.new("RGBA", (W, 1), (0, 0, 0, 0)); label_list = [(margin, margin - 50, "fons-menu.png  (2560 x 1440)")]
 placements.append(("Fons", "fons-menu", margin, margin))

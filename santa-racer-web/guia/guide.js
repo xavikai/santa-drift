@@ -174,7 +174,7 @@ function setupModels(rows, assignedModel) {
 
 const stateLabels = {
   base: 'Base', hover: 'Ratolí a sobre', premut: 'Premut', desactivat: 'Desactivat',
-  actiu: 'Actiu', seleccionada: 'Seleccionada', jo: 'Fila del jugador'
+  actiu: 'Actiu', seleccionada: 'Seleccionada', jo: 'Fila del jugador', recarregant: 'Recarregant'
 };
 
 function setupInterface(rows, scoped = false) {

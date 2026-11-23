@@ -1,4 +1,4 @@
-﻿Grup;Fitxer;Mida (px);Com s'adapta;Estats (fitxers extra: nom-estat.png);On surt;Nota
+Grup;Fitxer;Mida (px);Com s'adapta;Estats (fitxers extra: nom-estat.png);On surt;Nota
 Menús;fons-menu.png;2560 x 1440;omple la pantalla (retalla);;Fons de les pantalles de menú, garatge i sala;
 Menús;logo.png;1400 x 360;encaixa sense deformar;;Títol SANTA DRIFT del menú principal;"Mida màxima; es manté la proporció"
 Menús;panell.png;512 x 384;9-slice (48 px);;Targetes del menú, finestres de pausa i resultats;
@@ -14,8 +14,10 @@ Botons;xip.png;240 x 80;9-slice (38 px);hover, actiu;Interruptors petits del men
 Garatge;opcio.png;640 x 112;9-slice (32 px);seleccionada;Files d'opcions del garatge;
 Sala online;placa.png;600 x 112;9-slice (32 px);jo;Places dels jugadors a la sala online;
 HUD;panell-hud.png;320 x 152;9-slice (34 px);;Requadres del HUD durant la cursa;
+HUD;resistencia-vol-fons.png;448 x 12;s'estira a la mida;;Fons de la barra de resistència de vol;Dissenya un carril que es distingeixi de la càrrega i del fons del marcador.
+HUD;resistencia-vol-carrega.png;448 x 12;s'estira a la mida;recarregant;Càrrega de la barra de resistència de vol;El joc n’ajusta l’amplada segons la càrrega. Fes-la llegible a 5 px d’alçada i sense text. El sufix -recarregant és l’estat després d’esgotar-la.
 HUD;logo-hud.png;360 x 80;encaixa sense deformar;;Nom del joc a dalt a l'esquerra del HUD;
-HUD;avis.png;400 x 88;9-slice (30 px);;Fons dels avisos (TURBO!, +2 REGALS...);
+HUD;avis.png;400 x 88;9-slice (30 px);;Fons del resum de puntuació al menú d’opcions;
 Controls tàctils;tactil-gas.png;256 x 256;s'estira a la mida;premut;Botó GAS;
 Controls tàctils;tactil-fre.png;256 x 256;s'estira a la mida;premut;Botó FRENA;
 Controls tàctils;tactil-derrapa.png;256 x 256;s'estira a la mida;premut;Botó DERRAPA;
@@ -27,7 +29,7 @@ Controls tàctils;tactil-dreta.png;256 x 256;s'estira a la mida;premut;Gir a la 
 Controls tàctils;tactil-alcada.png;160 x 560;s'estira a la mida;;Barra d'alçada del vol (el carril);El joc escriu ALÇADA a sobre
 Controls tàctils;tactil-alcada-boto.png;160 x 96;s'estira a la mida;premut;Mànec de la barra d'alçada (el que es llisca);
 Icones;icona-regal.png;96 x 96;encaixa sense deformar;;Regals (HUD i botó de llançar);
-Icones;icona-caganer.png;96 x 96;encaixa sense deformar;;Caganer del pessebre (HUD);
+Icones;icona-caganer.png;96 x 96;encaixa sense deformar;;Caganer trobat (resultats);
 Icones;icona-estrella.png;96 x 96;encaixa sense deformar;;Estrella dels resultats;
 Icones;icona-pausa.png;96 x 96;encaixa sense deformar;;Botó de pausa;
 Icones;icona-recupera.png;96 x 96;encaixa sense deformar;;Tornar a la pista;

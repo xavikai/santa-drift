@@ -338,6 +338,31 @@ const racerCatalog = {
       }
     },
     {
+      "file": "resistencia-vol-fons.png",
+      "group": "HUD",
+      "width": 448,
+      "height": 12,
+      "fit": "s'estira a la mida",
+      "where": "Fons de la barra de resistència de vol",
+      "note": "Dissenya un carril que es distingeixi de la càrrega i del fons del marcador.",
+      "files": {
+        "base": "resistencia-vol-fons.png"
+      }
+    },
+    {
+      "file": "resistencia-vol-carrega.png",
+      "group": "HUD",
+      "width": 448,
+      "height": 12,
+      "fit": "s'estira a la mida",
+      "where": "Càrrega de la barra de resistència de vol",
+      "note": "El joc n’ajusta l’amplada segons la càrrega. Fes-la llegible a 5 px d’alçada i sense text. El sufix -recarregant és l’estat després d’esgotar-la.",
+      "files": {
+        "base": "resistencia-vol-carrega.png",
+        "recarregant": "resistencia-vol-carrega-recarregant.png"
+      }
+    },
+    {
       "file": "logo-hud.png",
       "group": "HUD",
       "width": 360,
@@ -355,7 +380,7 @@ const racerCatalog = {
       "width": 400,
       "height": 88,
       "fit": "9-slice (30 px)",
-      "where": "Fons dels avisos (TURBO!, +2 REGALS...)",
+      "where": "Fons del resum de puntuació al menú d’opcions",
       "note": "",
       "files": {
         "base": "avis.png"
@@ -508,7 +533,7 @@ const racerCatalog = {
       "width": 96,
       "height": 96,
       "fit": "encaixa sense deformar",
-      "where": "Caganer del pessebre (HUD)",
+      "where": "Caganer trobat (resultats)",
       "note": "",
       "files": {
         "base": "icona-caganer.png"

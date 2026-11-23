@@ -54,6 +54,9 @@ add('placa-jo', 600, 112, 'background:#2c4c33;border-left:12px solid #2b475a;bor
 add('panell-hud', 320, 152, 'background:rgba(16,36,52,.86);border:2px solid #496378;border-radius:32px');
 add('logo-hud', 360, 80, 'color:#ffd782;font-size:50px;letter-spacing:2px', '<span class="lil">SANTA RACER</span>');
 add('avis', 400, 88, 'background:rgba(16,36,52,.84);border-radius:28px');
+add('resistencia-vol-fons', 448, 12, 'background:#304b5c;border-radius:6px');
+add('resistencia-vol-carrega', 448, 12, 'background:#91d6ef;border-radius:6px');
+add('resistencia-vol-carrega-recarregant', 448, 12, 'background:#ffbf68;border-radius:6px');
 
 // Controls tàctils (rodons). El text forma part de la imatge: el joc l'amaga quan hi ha imatge.
 const touch = (file, fill, border, label, downFill = 'rgba(92,214,128,.6)', downBorder = '#b8ffcb', size = 256) => {
