@@ -28,7 +28,11 @@ button:disabled { opacity: .58; cursor: default; }
 .mission-card p { color: var(--muted); font-size: .93rem; }
 .mission-card code { display: block; }
 .mission-card .checks { font-size: .85rem; color: var(--ink); }
-.mission-card .links { margin-top: auto; display: flex; gap: .4rem 1rem; flex-wrap: wrap; font-size: .9rem; font-weight: 700; }
+.card-access { margin-top: auto; display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: center; column-gap: .6rem; }
+.card-qr { grid-row: span 2; }
+.card-qr img { width: 100%; height: auto; }
+.qr-caption { align-self: end; font-size: .85rem; color: var(--muted); }
+.mission-card .links { align-self: start; display: flex; gap: .2rem .8rem; flex-wrap: wrap; font-size: .9rem; font-weight: 700; }
 .sessions { list-style: none; counter-reset: session; padding: 0; margin: 0; }
 .sessions li { counter-increment: session; display: grid; grid-template-columns: minmax(8rem, .85fr) minmax(0, 3fr); gap: .75rem 1.4rem; padding: 1rem 0; border-bottom: 1px solid var(--edge); }
 .sessions li > div:first-child { font-weight: 750; color: var(--blue); }
@@ -55,6 +59,9 @@ button:disabled { opacity: .58; cursor: default; }
   .mission-card h3 { font-size: 11pt; }
   .mission-card p, .mission-card .checks, .card-id { font-size: 8.5pt; }
   .mission-card header img { width: 20mm; }
+  .card-access { grid-template-columns: 27mm minmax(0, 1fr); gap: 2mm; }
+  .card-qr { grid-row: auto; }
+  .qr-caption { align-self: center; font-size: 8pt; }
   .class-schedule { break-before: page; }
   .sessions li { break-inside: avoid; }
 }

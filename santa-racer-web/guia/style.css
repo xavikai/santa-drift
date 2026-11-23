@@ -20,6 +20,11 @@ h3 { font-size: 1.26rem; letter-spacing: -.025em; }
 p + p { margin-top: .7rem; }
 img { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
+.mission-only, .mission-view .full-guide-only,
+.mission-view:not(.mission-ready) main > .wrap > section:not(#mission-brief) { display: none !important; }
+.mission-view .mission-only { display: revert !important; }
+.mission-view #mission-title { font-size: clamp(2rem, 5vw, 3.5rem); }
+.mission-view #mission-nav { margin-top: 1rem; }
 a { color: var(--blue); }
 a:hover { text-decoration-thickness: .13em; }
 :focus-visible { outline: 3px solid #2588ab; outline-offset: 4px; }

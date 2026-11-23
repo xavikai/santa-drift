@@ -7,7 +7,11 @@
   <title>Guia de l’alumnat · Santa Drift Racer</title>
   <link rel="icon" href="assets/icona.png">
   <link rel="stylesheet" href="style.css">
+  <script>
+    if (new URLSearchParams(location.search).has('c')) document.documentElement.classList.add('mission-view');
+  </script>
   <script defer src="assets/cataleg.js"></script>
+  <script defer src="assets/missions-data.js"></script>
   <script defer src="guide.js"></script>
 </head>
 <body>
@@ -15,14 +19,14 @@
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="#contingut"><img src="assets/icona.png" alt="" width="37" height="37"> Santa Drift Racer</a>
-      <nav aria-label="Seccions de la guia">
+      <nav class="full-guide-only" aria-label="Seccions de la guia">
         <a href="#models">Models 3D</a><a href="#interficie">Interfície 2D</a><a href="#lliurament">Lliurament</a><a href="missions.html">Cartes de missió</a>
       </nav>
-      <a class="top-download" href="assets/carpeta-alumnat-santa-drift.zip" download>Paquet de l’alumnat</a>
+      <a class="top-download full-guide-only" href="assets/carpeta-alumnat-santa-drift.zip" download>Paquet de l’alumnat</a>
     </div>
   </header>
   <main id="contingut">
-    <div class="hero">
+    <div class="hero full-guide-only">
       <div class="wrap hero-inner">
         <div class="hero-copy">
           <p class="eyebrow">Guia de l’alumnat</p>
@@ -38,7 +42,20 @@
     </div>
 
     <div class="wrap">
-      <section class="start" aria-labelledby="start-title">
+      <section class="module" id="mission-brief" aria-labelledby="mission-title" hidden>
+        <header class="module-heading">
+          <p class="eyebrow" id="mission-number"></p>
+          <h1 id="mission-title"></h1>
+          <p id="mission-goal"></p>
+          <nav class="inline-links" id="mission-nav" aria-label="Seccions de la missió">
+            <a href="#models">El meu model 3D</a>
+            <a href="#interficie">Les meves peces de la UI</a>
+            <a href="#lliurament">Prova a Unity</a>
+          </nav>
+        </header>
+      </section>
+      <noscript><p class="mission-only">Activa JavaScript per obrir la missió de la carta.</p></noscript>
+      <section class="start full-guide-only" aria-labelledby="start-title">
         <div><h2 id="start-title">Abans de començar</h2><p>Descomprimeix el paquet i obre el projecte <code>PodRacer</code> amb Unity <strong>6000.6.10f1</strong>. Repartiu les onze places entre els onze alumnes. El nom i l’aspecte de cada personatge són de creació lliure.</p><p>Per a la UI, pots començar pel botó principal del menú i els seus estats.</p></div>
         <div class="materials">
           <a href="assets/carpeta-alumnat-santa-drift.zip" download>Paquet complet <small>ZIP</small></a>
@@ -59,12 +76,13 @@
         <div class="work-grid">
           <div class="steps">
             <ol>
-              <li><h3>Tria una de les onze places</h3><p>Obre <code>santa-drift-inici.blend</code>. A <strong>REFERÈNCIES</strong> tens vuit personatges i tres animals amb esquelet. Tria la col·lecció corresponent a <strong>EL MEU MODEL</strong> per preparar la teva versió. Una unitat és un metre i el davant mira cap a <strong>−Y</strong>.</p></li>
-              <li><h3>Modela i pinta amb la paleta</h3><p>Fes servir un sol material amb la paleta oficial a <strong>Base Color</strong> i interpolació <strong>Closest</strong>. Col·loca els UV dins de les caselles. Si la peça admet personalització, reserva <strong>COLOR TRINEU</strong> i <strong>ADORNS</strong> a les parts que han de canviar de color al garatge.</p><details><summary>Mostra la paleta amb els noms</summary><img class="palette" src="assets/carpeta-alumnat-santa-drift/paleta-guia.png" loading="lazy" alt="Paleta oficial de Santa Drift amb les files i les franges de colors identificades."></details></li>
+              <li class="full-guide-only"><h3>Tria una de les onze places</h3><p>Obre <code>santa-drift-inici.blend</code>. A <strong>REFERÈNCIES</strong> tens vuit personatges i tres animals amb esquelet. Tria la col·lecció corresponent a <strong>EL MEU MODEL</strong> per preparar la teva versió. Una unitat és un metre i el davant mira cap a <strong>−Y</strong>.</p></li>
+              <li class="mission-only"><h3>Localitza la peça assignada</h3><p>Busca <code id="mission-model"></code> a <strong>EL MEU MODEL</strong> del fitxer de Blender de l’aula o importa el GLB de referència de la fitxa. Una unitat és un metre i el davant mira cap a <strong>−Y</strong>.</p></li>
+              <li><h3>Modela i pinta amb la paleta</h3><p>Fes servir un sol material amb la paleta oficial a <strong>Base Color</strong> i interpolació <strong>Closest</strong>. Col·loca els UV dins de les caselles. <span class="full-guide-only">Si la peça admet personalització, reserva <strong>COLOR TRINEU</strong> i <strong>ADORNS</strong> a les parts que han de canviar de color al garatge.</span></p><details><summary>Mostra la paleta amb els noms</summary><img class="palette" src="assets/carpeta-alumnat-santa-drift/paleta-guia.png" loading="lazy" alt="Paleta oficial de Santa Drift amb les files i les franges de colors identificades."><a class="mission-only" href="assets/carpeta-alumnat-santa-drift/paleta-santa-drift.png" download>Descarrega la paleta oficial</a></details></li>
               <li><h3>Conserva el rig i exporta</h3><p>Duplica l’esquelet de la referència i conserva els noms dels ossos. Assigna pesos i comprova la deformació. Abans d’exportar, posa l’arrel del model a l’origen de l’escena amb la base a <strong>Z = 0</strong>. Selecciona la malla i l’esquelet, i exporta només la selecció en <strong>glTF Binary (.glb)</strong> amb <strong>+Y Up</strong>.</p></li>
-              <li><h3>Posa nom al teu personatge</h3><p>El sufix del GLB indica quin lloc ocupa al garatge. El nom que hi veuràs el tries tu. Si fas un conductor, crea un <strong>TXT amb el mateix nom base que el GLB</strong>. Escriu-hi el nom del personatge en una sola línia, amb un màxim de 32 caràcters. Desa els dos fitxers junts a <code>Assets/ALUMNAT/Models</code>.</p></li>
+              <li id="character-step"><h3>Posa nom al teu personatge</h3><p>El sufix del GLB indica quin lloc ocupa al garatge. El nom que hi veuràs el tries tu. Si fas un conductor, crea un <strong>TXT amb el mateix nom base que el GLB</strong>. Escriu-hi el nom del personatge en una sola línia, amb un màxim de 32 caràcters. Desa els dos fitxers junts a <code>Assets/ALUMNAT/Models</code>.</p></li>
             </ol>
-            <details><summary>Com exportar un trineu amb ornaments</summary><p>Exporta la carrosseria, els patins i tots els ornaments en <strong>un sol GLB</strong>. Acaba el nom del fitxer amb <code>trineu-classic</code>, <code>trineu-esportiu</code> o <code>trineu-caramel</code> i desa’l a <code>Assets/ALUMNAT/Models</code>. Al garatge, el selector <strong>Trineu</strong> mostra el model complet amb els colors del teu disseny.</p>
+            <details class="full-guide-only"><summary>Com exportar un trineu amb ornaments</summary><p>Exporta la carrosseria, els patins i tots els ornaments en <strong>un sol GLB</strong>. Acaba el nom del fitxer amb <code>trineu-classic</code>, <code>trineu-esportiu</code> o <code>trineu-caramel</code> i desa’l a <code>Assets/ALUMNAT/Models</code>. Al garatge, el selector <strong>Trineu</strong> mostra el model complet amb els colors del teu disseny.</p>
               <div class="sleigh-grid">
                 <figure><img src="assets/models/trineu-classic.webp" alt="" width="440" height="320" loading="lazy"><figcaption>Clàssic</figcaption></figure>
                 <figure><img src="assets/models/trineu-esportiu.webp" alt="" width="440" height="320" loading="lazy"><figcaption>Esportiu</figcaption></figure>
@@ -73,8 +91,8 @@
             </details>
           </div>
           <div class="tool" aria-labelledby="model-tool-title">
-            <h3 id="model-tool-title">Fitxa de la peça</h3><p>Tria un model i consulta els límits de la seva referència.</p>
-            <label for="model-select">Model 3D</label><select id="model-select" disabled></select>
+            <h3 id="model-tool-title">Fitxa de la peça</h3><p class="full-guide-only">Tria un model i consulta els límits de la seva referència.</p>
+            <div class="full-guide-only"><label for="model-select">Model 3D</label><select id="model-select" disabled></select></div>
             <img class="model-preview" id="model-reference" alt="" width="440" height="320" loading="lazy" hidden>
             <dl class="specs" id="model-specs"></dl>
             <p id="model-note" class="small"></p>
@@ -97,13 +115,14 @@
       <section id="interficie" class="module" aria-labelledby="ui-title">
         <header class="module-heading"><p class="eyebrow">Photoshop</p><h2 id="ui-title">Redissenya una peça de la UI</h2><p>Canvia l’aspecte d’un botó, d’una icona o d’un panell. Respecta el nom, la mida i el comportament de la peça al joc.</p></header>
         <div id="ui-gallery" class="asset-gallery" hidden>
-          <div class="gallery-heading"><h3>Peces de la interfície</h3><div><label for="ui-gallery-group">Grup de peces</label><select id="ui-gallery-group"></select></div></div>
+          <div class="gallery-heading"><h3>Peces de la interfície</h3><div class="full-guide-only"><label for="ui-gallery-group">Grup de peces</label><select id="ui-gallery-group"></select></div></div>
           <div class="asset-grid" id="ui-images"></div>
         </div>
         <div class="work-grid">
           <div class="steps">
             <ol>
-              <li><h3>Ubica la peça al joc</h3><p>Obre la plantilla PSD i consulta els esquemes per trobar la teva peça. Si redissenyes un botó, procura que els estats es distingeixin quan el ratolí hi passa, quan es prem i quan queda desactivat.</p><div class="inline-links"><a href="assets/carpeta-alumnat-santa-drift/plantilla-ui/guia-ui-menu.png" target="_blank" rel="noopener">Esquema del menú</a><a href="assets/carpeta-alumnat-santa-drift/plantilla-ui/guia-ui-cursa.png" target="_blank" rel="noopener">Esquema de la cursa</a></div></li>
+              <li class="full-guide-only"><h3>Ubica la peça al joc</h3><p>Obre la plantilla PSD i consulta els esquemes per trobar la teva peça. Si redissenyes un botó, procura que els estats es distingeixin quan el ratolí hi passa, quan es prem i quan queda desactivat.</p><div class="inline-links"><a href="assets/carpeta-alumnat-santa-drift/plantilla-ui/guia-ui-menu.png" target="_blank" rel="noopener">Esquema del menú</a><a href="assets/carpeta-alumnat-santa-drift/plantilla-ui/guia-ui-cursa.png" target="_blank" rel="noopener">Esquema de la cursa</a></div></li>
+              <li class="mission-only"><h3>Ubica les teves peces al joc</h3><p>Selecciona un PNG assignat i consulta el camp <strong>On surt</strong> de la fitxa. Si la peça té diversos estats, comprova que es distingeixen.</p></li>
               <li><h3>Respecta el llenç i el 9-slice</h3><p>Mantén la mida del llenç. En un <strong>9-slice</strong>, les cantonades conserven la forma i el centre s’estira. Desa la decoració important dins de les cantonades. El joc escriu el text dels botons a sobre. Logos, números del compte enrere i controls tàctils poden portar el text a la imatge.</p></li>
               <li><h3>Exporta el PNG</h3><p>Conserva el nom exacte, inclòs el sufix d’estat. La plantilla inclou capes amb noms de fitxer. A Photoshop pots exportar-les amb <strong>Fitxer › Genera › Recursos d’imatge</strong>. Si no fas un estat, el joc utilitza la imatge base.</p></li>
             </ol>
@@ -131,7 +150,8 @@
             <h3>Mou els botons i prova la distribució</h3>
             <p>Activa <strong>Redistribueix els botons</strong> i arrossega’ls directament a <strong>Game</strong>. Desactiva l’edició per provar que responen a la posició nova. Pots ajustar escriptori i mòbil per separat. Prem <strong>Desa la distribució</strong> i lliura el fitxer <code>Assets/ALUMNAT/UI/distribucio-ui.json</code> junt amb els PNG.</p>
             <h3>Prepara el lliurament</h3>
-            <p>El lliurament del grup inclou vuit GLB de personatge, tres GLB d’animal i vuit TXT amb els noms dels personatges. Afegiu-hi els PNG de la interfície, la fitxa emplenada i captures del joc on es vegin els canvis.</p>
+            <p class="full-guide-only">El lliurament del grup inclou vuit GLB de personatge, tres GLB d’animal i vuit TXT amb els noms dels personatges. Afegiu-hi els PNG de la interfície, la fitxa emplenada i captures del joc on es vegin els canvis.</p>
+            <p class="mission-only">Lliura el GLB de la teva peça<span id="mission-delivery-txt"> i el TXT amb el nom del personatge</span>, els PNG de la carta, la fitxa emplenada i captures del joc on es vegin els canvis.</p>
             <a class="button secondary" href="assets/carpeta-alumnat-santa-drift/FITXA-ENTREGA.txt" download>Descarrega la fitxa de lliurament</a>
           </div>
           <div class="tool progress-card">
@@ -153,6 +173,6 @@
       </section>
     </div>
   </main>
-  <footer><div class="wrap footer-inner"><strong>Santa Drift Racer</strong><a href="assets/carpeta-alumnat-santa-drift/COMENCA-AQUI.md" download>Guia del paquet</a><a href="https://santa-drift-racer.pages.dev/">Obre el joc</a></div></footer>
+  <footer><div class="wrap footer-inner"><strong>Santa Drift Racer</strong><a class="full-guide-only" href="assets/carpeta-alumnat-santa-drift/COMENCA-AQUI.md" download>Guia del paquet</a><a href="https://santa-drift-racer.pages.dev/">Obre el joc</a></div></footer>
 </body>
 </html>
