@@ -313,6 +313,7 @@ function setupMission() {
     title.textContent = 'Carta de missió desconeguda';
     get('mission-goal').textContent = 'Torna a escanejar el QR de la teva carta.';
     get('mission-nav').hidden = true;
+    get('mission-download').hidden = true;
     return;
   }
   const assignedModel = racerCatalog.models.find(row => row.slug === mission.model);
@@ -349,6 +350,7 @@ try {
     get('mission-title').textContent = 'No s’ha pogut carregar la missió';
     get('mission-goal').textContent = 'Torna a obrir l’enllaç del QR.';
     get('mission-nav').hidden = true;
+    get('mission-download').hidden = true;
   }
   for (const [tool, download] of [[model, 'model-download'], [ui, 'ui-download']]) {
     tool.select.disabled = true;
