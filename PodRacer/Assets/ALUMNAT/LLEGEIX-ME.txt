@@ -6,6 +6,7 @@ Deixa aquí els teus fitxers. Unity els detecta sols i el joc els fa servir en p
              nom: curs-cognom-nom-peça.glb   (ex.: 3d-garcia-marta-animal-ren.glb)
              Per posar nom al teu conductor, afegeix un .txt amb el mateix nom base
              del .glb. Escriu el nom que es veurà al garatge en una sola línia (fins a 32 caràcters).
+             Trineus: exporta carrosseria, patins i ornaments en un únic GLB.
   UI/        imatges de la interfície en .png fetes amb Photoshop
              nom exacte de la peça (ex.: boto-principal.png, boto-principal-hover.png)
   Circuits/  circuits fets amb Santa Drift > Constructor de circuits

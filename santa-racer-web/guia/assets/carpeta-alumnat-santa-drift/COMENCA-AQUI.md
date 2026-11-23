@@ -30,6 +30,10 @@ Per a cada personatge, crea un TXT amb el mateix nom base que el seu GLB. Per ex
 - Crea els estats que necessitis amb els sufixos indicats, com ara `-hover`, `-premut` i `-desactivat`. El joc fa servir la peça base per als estats que no tinguin una imatge pròpia.
 - Als elements amb **9-slice**, posa el detall a les cantonades i deixa el centre llis o repetible. El joc posa el text a sobre dels botons habituals. Logos, números del compte enrere i controls tàctils poden portar el text al PNG.
 
+### Trineus amb ornaments
+
+Per provar un trineu propi, exporta la carrosseria, els patins i els ornaments en un sol GLB. Fes servir el sufix `trineu-classic`, `trineu-esportiu` o `trineu-caramel`. En triar-lo amb el selector **Trineu**, el garatge en mostra tots els elements i colors.
+
 ## Prova a Unity
 
 1. Desa els GLB i TXT a `Assets/ALUMNAT/Models` i els PNG a `Assets/ALUMNAT/UI`.

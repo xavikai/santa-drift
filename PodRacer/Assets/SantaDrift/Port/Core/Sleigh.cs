@@ -16,11 +16,11 @@ public partial class Sleigh : Node3D
     public void RefreshName(){if(_nameTag!=null){if(_shownName!=DriverName){_nameTag.Text=DriverName;_shownName=DriverName;}if(_shownPaint!=Paint){_nameTag.Modulate=Paint;_shownPaint=Paint;}if(_shownPlayer!=IsPlayer){_nameTag.Visible=!IsPlayer;_shownPlayer=IsPlayer;}}}
     public string DriverName = "Noel";
     public Color Paint = Art.Red;
-    public int CharacterIndex,StyleIndex,TrimIndex,DecorationIndex;
+    public int CharacterIndex,StyleIndex,TrimIndex;
     public void RebuildAppearance()
     {
         if(Model!=null){RemoveChild(Model);Model.QueueFree();}
-        Model=Art.Sleigh(this,Paint,CharacterIndex,StyleIndex,TrimIndex,DecorationIndex);
+        Model=Art.Sleigh(this,Paint,CharacterIndex,StyleIndex,TrimIndex);
         Team?.SetStyle(AnimalKind,Paint);
         OptimizeVisuals();
     }
@@ -100,7 +100,7 @@ public partial class Sleigh : Node3D
     public Vector3 AimDirection => (Forward + Vector3.Up * (Airborne ? Mathf.Clamp(VerticalVelocity / Mathf.Max(Speed, 8), -.25f, .4f) : SlopeAlongHeading())).Normalized();
     public override void _Ready()
     {
-        Model = Art.Sleigh(this, Paint,CharacterIndex,StyleIndex,TrimIndex,DecorationIndex);
+        Model = Art.Sleigh(this, Paint,CharacterIndex,StyleIndex,TrimIndex);
         Team=new DraftTeam { Kind=AnimalKind, HarnessColor=Paint };AddChild(Team);
         _cargoVisual = new Node3D(); AddChild(_cargoVisual); UpdateCargo();
         _leftSpark = Art.Ball(this, new(-.66f, .2f, 1.1f), .16f, Art.Ice);

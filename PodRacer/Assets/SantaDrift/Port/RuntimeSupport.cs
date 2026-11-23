@@ -7,12 +7,13 @@ public sealed class SessionMenu:Node {public Race Race;}
 public sealed class GarageMenu:Node {
  public Race Race;public int Row;public int Version;
  public void Refresh(){Version++;}
- public void Change(int row,int direction){Row=row;Race.Appearance.Cycle(row,direction);Race.Appearance.Apply(Race.Player);Race.Sound.Cue("pickup");Version++;}
+ public void Change(int row,int direction){Row=row;Race.Appearance.Cycle(GarageConfig.SelectorFields[row],direction);Race.Appearance.Apply(Race.Player);Race.Sound.Cue("pickup");Version++;}
  public void Back(){if(Race.Online.Active){Race.Online.UpdateLocalStyle();Race.RoomOpen=true;}else Race.ModeScreen=true;}
  public void HandleKey(Key k){
   if(k==Key.Escape){Back();return;}
-  if(k==Key.Up||k==Key.W)Row=(Row+5)%6;
-  if(k==Key.Down||k==Key.S)Row=(Row+1)%6;
+  int count=GarageConfig.SelectorFields.Length;
+  if(k==Key.Up||k==Key.W)Row=(Row+count-1)%count;
+  if(k==Key.Down||k==Key.S)Row=(Row+1)%count;
   if(k==Key.Left||k==Key.A)Change(Row,-1);
   if(k==Key.Right||k==Key.D)Change(Row,1);
   if(k==Key.Enter)Race.BeginConfiguredRace();

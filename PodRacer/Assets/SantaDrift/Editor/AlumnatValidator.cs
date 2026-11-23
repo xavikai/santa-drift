@@ -59,6 +59,7 @@ public sealed class AlumnatValidator : EditorWindow
             if (ext != ".glb" && ext != ".gltf") { Add(Level.Error, file, "Format no admès: exporta en glTF Binary (.glb) des de Blender."); continue; }
             var slot = AlumnatImport.SlotForFile(path);
             if (slot == null) { Add(Level.Error, file, "El nom no correspon a cap peça. Ha d'acabar amb el nom de la peça, per exemple 3d-garcia-marta-avet.glb. Peces: " + string.Join(", ", Slot.All.Select(s => s.Key))); continue; }
+            if (slot.Key.StartsWith("adorn-", StringComparison.Ordinal)) { Add(Level.Avis, file, "Exporta l'ornament com a part del GLB complet del trineu."); continue; }
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (!prefab) { Add(Level.Error, file, "Unity no ha pogut importar el fitxer. Torna'l a exportar des de Blender (glTF Binary)."); continue; }
             CheckModel(slot, path, prefab, (lv, t) => Add(lv, file, t));

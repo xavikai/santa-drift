@@ -24,7 +24,7 @@ public static partial class Models
     public const float FrontYaw = 180;
 
     // Posa el model de l'alumne dins de parent. Retorna el node creat, o null si la peça no té model.
-    public static Node3D Spawn(string slot, Node3D parent, Vector3 at, float scale = 1, Color? paint = null, Color? trim = null)
+    public static Node3D Spawn(string slot, Node3D parent, Vector3 at, float scale = 1, Color? paint = null, Color? trim = null, bool keepPalette = false)
     {
         var prefab = Prefab(slot);
         if (!prefab) return null;
@@ -35,11 +35,11 @@ public static partial class Models
         holder.transform.localRotation = U.Quaternion.Euler(0, FrontYaw, 0);
         var instance = U.Object.Instantiate(prefab, holder.transform, false);
         instance.name = slot;
-        Palette.ApplyTo(instance, paint ?? Art.Red, trim ?? Art.Gold);
+        Palette.ApplyTo(instance, paint ?? Art.Red, trim ?? Art.Gold, keepPalette);
         return node;
     }
-    public static bool Place(string slot, Node3D parent, Vector3 at, float scale = 1, Color? paint = null, Color? trim = null)
-        => Spawn(slot, parent, at, scale, paint, trim) != null;
+    public static bool Place(string slot, Node3D parent, Vector3 at, float scale = 1, Color? paint = null, Color? trim = null, bool keepPalette = false)
+        => Spawn(slot, parent, at, scale, paint, trim, keepPalette) != null;
 }
 
 // Paleta oficial (512x512). Les zones COLOR TRINEU i ADORNS es repinten amb els colors del jugador.
@@ -48,16 +48,16 @@ public static class Palette
     static readonly Dictionary<string, U.Material> _materials = new();
     public static void Clear() => _materials.Clear();
 
-    public static U.Material Material(Color paint, Color trim)
+    public static U.Material Material(Color paint, Color trim, bool keepPalette = false)
     {
-        string key = $"{paint.R:F3},{paint.G:F3},{paint.B:F3}/{trim.R:F3},{trim.G:F3},{trim.B:F3}";
+        string key = keepPalette ? "original" : $"{paint.R:F3},{paint.G:F3},{paint.B:F3}/{trim.R:F3},{trim.G:F3},{trim.B:F3}";
         if (_materials.TryGetValue(key, out var cached) && cached) return cached;
         var source = Models.Catalog ? Models.Catalog.palette : null;
         var shader = U.Shader.Find("Universal Render Pipeline/Simple Lit");
         var material = new U.Material(shader) { name = "Paleta Santa Drift " + key, enableInstancing = true };
         if (source)
         {
-            var texture = Tint(source, paint, trim);
+            var texture = keepPalette ? source : Tint(source, paint, trim);
             material.SetTexture("_BaseMap", texture); material.mainTexture = texture;
         }
         material.SetColor("_BaseColor", U.Color.white);
@@ -97,9 +97,9 @@ public static class Palette
     }
 
     // Tots els materials del model passen a ser la paleta del joc (els colors surten dels UV).
-    public static void ApplyTo(U.GameObject root, Color paint, Color trim)
+    public static void ApplyTo(U.GameObject root, Color paint, Color trim, bool keepPalette = false)
     {
-        var material = Material(paint, trim);
+        var material = Material(paint, trim, keepPalette);
         foreach (var renderer in root.GetComponentsInChildren<U.Renderer>())
         {
             var mats = renderer.sharedMaterials;

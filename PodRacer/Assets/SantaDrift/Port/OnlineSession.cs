@@ -69,7 +69,7 @@ public sealed class OnlineSession:Node {
  case "error":Status=m.message;if(!Active)Connecting=false;break;
  case "closed":if(Active||Connecting){bool joining=Connecting&&!Active;Leave();if(joining)StayInRoom("No s'ha pogut connectar amb la sala. Revisa la connexió i torna-ho a provar.");else Status="S'ha tancat la connexió amb la sala.";}break;
  }}
- void ApplyRoster(){for(int i=0;i<Race.Racers.Count;i++){var s=Race.Racers[i];var p=Players.FirstOrDefault(p=>p.Slot==i);s.IsPlayer=i==LocalSlot;s.RemoteHuman=p!=null&&i!=LocalSlot;s.DriverName=p?.Name??Race.RacerNames[i];if(p!=null&&ValidStyle(p.Style)){var style=p.Style;s.CharacterIndex=style[0];s.Paint=GarageConfig.Paints[style[1]];s.StyleIndex=style[2];s.TrimIndex=style[3];s.DecorationIndex=style[4];s.AnimalKind=style[5];s.RebuildAppearance();}s.RefreshName();}Race.Player=Race.Racers[LocalSlot];}
+ void ApplyRoster(){for(int i=0;i<Race.Racers.Count;i++){var s=Race.Racers[i];var p=Players.FirstOrDefault(p=>p.Slot==i);s.IsPlayer=i==LocalSlot;s.RemoteHuman=p!=null&&i!=LocalSlot;s.DriverName=p?.Name??Race.RacerNames[i];if(p!=null&&ValidStyle(p.Style)){var style=p.Style;s.CharacterIndex=style[0];s.Paint=GarageConfig.Paints[style[1]];s.StyleIndex=style[2];s.TrimIndex=style[3];s.AnimalKind=style[5];s.RebuildAppearance();}s.RefreshName();}Race.Player=Race.Racers[LocalSlot];}
  // Si la connexió falla abans d'entrar, el jugador continua a la pantalla de la sala per tornar-ho a provar.
  void StayInRoom(string message){Race.ModeScreen=false;Race.RoomOpen=true;Status=message;}
  public static bool ValidStyle(int[] a)=>a!=null&&a.Length==6&&a.Select((v,i)=>v>=0&&v<GarageConfig.Options[i].Length).All(v=>v);

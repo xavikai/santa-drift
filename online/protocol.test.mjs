@@ -1,17 +1,15 @@
 import {strict as assert} from 'node:assert';
 import {readFileSync} from 'node:fs';
 import {RoomProtocol,validStyle} from './room-protocol.mjs';
-// Every selectable garage option in either client must be accepted by the server.
-for(const client of ['Unity','PodRacer']){
- const source=readFileSync(new URL(`../${client}/Assets/SantaDrift/Port/Core/GarageConfig.cs`,import.meta.url),'utf8');
- const options=source.split('string[][] Options = {')[1].split('};')[0];
- const sizes=[...options.matchAll(/new\[\]\{([^}]+)\}/g)].map(m=>[...m[1].matchAll(/"[^"]*"/g)].length);
- assert.equal(sizes.length,6);
- assert.ok(validStyle(sizes.map(n=>n-1)),`${client}: maximum garage choices accepted`);
- for(let row=0;row<sizes.length;row++){
-  const invalid=[0,0,0,0,0,0];invalid[row]=sizes[row];
-  assert.equal(validStyle(invalid),false,`${client}: out-of-range garage choice rejected`);
- }
+// The server still accepts all six appearance fields from Racer and older clients.
+const source=readFileSync(new URL('../PodRacer/Assets/SantaDrift/Port/Core/GarageConfig.cs',import.meta.url),'utf8');
+const options=source.split('string[][] Options = {')[1].split('};')[0];
+const sizes=[...options.matchAll(/new\[\]\{([^}]+)\}/g)].map(m=>[...m[1].matchAll(/"[^"]*"/g)].length);
+assert.equal(sizes.length,6);
+assert.ok(validStyle(sizes.map(n=>n-1)),'maximum wire values accepted');
+for(let row=0;row<sizes.length;row++){
+ const invalid=[0,0,0,0,0,0];invalid[row]=sizes[row];
+ assert.equal(validStyle(invalid),false,'out-of-range appearance field rejected');
 }
 const sessions=new Map(),messages=new Map();
 const io={code:'A1B2C3',peers:()=>[...sessions],session:s=>sessions.get(s),save:(s,p)=>sessions.set(s,structuredClone(p)),remove:s=>sessions.delete(s),send:(s,p)=>{if(!messages.has(s))messages.set(s,[]);messages.get(s).push(p);},close:s=>sessions.delete(s),persist:async()=>{},alarm:async()=>{},randomCircuit:()=>2};

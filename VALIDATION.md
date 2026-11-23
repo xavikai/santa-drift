@@ -1,3 +1,9 @@
+# Garatge de tres selectors · 23/11/2026
+
+- El teclat recorre Personatge, Trineu i Animal. Canviar de personatge conserva l'animal triat.
+- Unity importa el trineu complet i li aplica la paleta original de l'alumnat. El comprovador indica com incorporar al GLB els ornaments que s'havien exportat per separat.
+- El protocol de sales continua acceptant el format de sis camps dels clients anteriors.
+
 # Guia d'aula i escena de proves · 23/11/2026
 
 - Unity: un GLB importat amb un TXT al costat mostra el nom personalitzat al garatge i a la cursa local. El comprovador detecta noms amb diverses línies o de més de 32 caràcters.

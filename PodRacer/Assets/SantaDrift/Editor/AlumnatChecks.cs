@@ -59,10 +59,12 @@ public static class AlumnatChecks
             team.Animate(.25f, 20, false, false);
             Check(Quaternion.Angle(rest, leg.localRotation) > 2, "student reindeer legs are animated by the game");
             // Conductor amb rig dins del trineu de l'alumnat.
-            var sleigh = SantaDrift.Art.Sleigh(world, SantaDrift.Art.Red, 0, 0, 0, 0);
+            var sleigh = SantaDrift.Art.Sleigh(world, SantaDrift.Art.Red, 0, 0, 0);
             var rig = Rigs.Get(sleigh);
             Check(rig != null && rig.Has("cap") && rig.Has("bras.R"), "student driver rig attached to the sleigh");
-            Check(sleigh.Go.GetComponentsInChildren<Transform>(true).Any(t => t.name == "trineu-classic"), "student sleigh replaces the coded one");
+            var studentSleigh = sleigh.Go.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "trineu-classic");
+            Check(studentSleigh, "student sleigh replaces the coded one");
+            Check(studentSleigh.GetComponentInChildren<Renderer>().sharedMaterial.mainTexture == catalog.palette, "student sleigh keeps its palette colours");
             Check(GarageConfig.OptionName(0, 0) == "Pare Noel", "driver without a name file keeps the original label");
             test.models.Single(m => m.key == "conductor-pare-noel").displayName = CheckCharacterNameFile();
             Check(GarageConfig.OptionName(0, 0) == "Llum d'Hivern", "student character name is displayed in the garage");

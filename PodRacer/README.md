@@ -31,6 +31,10 @@ Obre aquesta carpeta a Unity Hub amb Unity **6000.6.8f1** i el mòdul WebGL. Per
 
 ## Material per a l'alumnat
 
+El garatge té tres selectors, **Personatge**, **Trineu** i **Animal**. El circuit local es tria al menú principal.
+
+Exporta el trineu complet, amb la carrosseria, els patins i els ornaments, en un sol GLB. Fes servir el sufix `trineu-classic`, `trineu-esportiu` o `trineu-caramel` i desa'l a `Assets/ALUMNAT/Models`. El joc conserva la geometria i els colors del model de l'alumnat.
+
 Per triar el nom d'un conductor sense tocar codi, desa un `.txt` amb el mateix nom base que el seu `.glb` a `Assets/ALUMNAT/Models`. Escriu el nom en una sola línia, fins a 32 caràcters. El sufix del GLB determina quin lloc ocupa el model al garatge. La [guia de l'alumnat](https://santa-drift-racer.pages.dev/guia/) pot generar el TXT.
 
 Per provar la interfície, executa **Santa Drift › Alumnat › Proves de la interfície**. Unity obre l'escena `ProvesUI`. Prem **Play**, selecciona una pantalla a la finestra de proves i comprova el resultat a **Game**. Si modifiques un PNG, surt de Play i torna-hi a entrar.

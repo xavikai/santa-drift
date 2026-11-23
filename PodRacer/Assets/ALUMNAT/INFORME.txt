@@ -1,23 +1,14 @@
-Comprovació dels assets de l'alumnat · 23/11/2026 10:03
-Errors: 0 · Avisos: 0
+Comprovació dels assets de l'alumnat · 23/11/2026 11:07
+Errors: 0 · Avisos: 3
 
 adorn-bastons.glb
-  OK     Peça: Adorn: bastó de caramel (adorn-bastons).
-  OK     Alçada 0,85 m (referència 0,85 m).
-  OK     144 triangles (màxim 200).
-  OK     Material amb la paleta oficial.
+  AVÍS   Exporta l'ornament com a part del GLB complet del trineu.
 
 adorn-campanetes.glb
-  OK     Peça: Adorn: campaneta (adorn-campanetes).
-  OK     Alçada 0,36 m (referència 0,35 m).
-  OK     112 triangles (màxim 200).
-  OK     Material amb la paleta oficial.
+  AVÍS   Exporta l'ornament com a part del GLB complet del trineu.
 
 adorn-estrelles.glb
-  OK     Peça: Adorn: estrella (adorn-estrelles).
-  OK     Alçada 0,45 m (referència 0,45 m).
-  OK     40 triangles (màxim 200).
-  OK     Material amb la paleta oficial.
+  AVÍS   Exporta l'ornament com a part del GLB complet del trineu.
 
 arc-sortida.glb
   OK     Peça: Arc de sortida i meta (arc-sortida).

@@ -318,6 +318,12 @@
     margin-bottom: 14px;
 }
 
+.menu-actions > .local-circuit {
+    width: 100%;
+    max-width: 420px;
+    flex-shrink: 0;
+}
+
 .options-screen {
     align-items: center;
     justify-content: center;

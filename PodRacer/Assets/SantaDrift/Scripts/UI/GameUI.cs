@@ -12,7 +12,7 @@ namespace SantaDrift.UnityDemo
     public sealed class GameUI : MonoBehaviour
     {
         static readonly Vector2Int DesktopReference = new Vector2Int(1280, 720), TouchReference = new Vector2Int(960, 540);
-        static readonly string[] OptionTitles = { "PERSONATGE", "COLOR DEL TRINEU", "MODEL", "ACABATS DELS PATINS", "ADORN NADALENC", "ANIMALS" };
+        static readonly string[] OptionTitles = { "PERSONATGE", "TRINEU", "ANIMAL" };
         static readonly Key[] KeyboardKeys = (Key[])Enum.GetValues(typeof(Key));
 
         FullRaceBootstrap boot;
@@ -27,6 +27,8 @@ namespace SantaDrift.UnityDemo
 
         // Menú
         bool optionsOpen;
+        int localCircuit;
+        Label localCircuitValue;
         readonly List<(Button button, Func<string> text, Func<bool> on)> chips = new();
 
         // Sala
@@ -39,11 +41,11 @@ namespace SantaDrift.UnityDemo
         float shareFeedbackTime;
 
         // Garatge
-        VisualElement circuitOption, preview;
-        Label circuitValue, caption, garageModeHint;
-        Button circuitPrev, circuitNext, garageStart, garageStartTop;
-        readonly VisualElement[] optionRows = new VisualElement[6];
-        readonly Label[] optionValues = new Label[6];
+        VisualElement preview;
+        Label caption;
+        Button garageStart, garageStartTop;
+        readonly VisualElement[] optionRows = new VisualElement[OptionTitles.Length];
+        readonly Label[] optionValues = new Label[OptionTitles.Length];
         bool dragging; int dragPointer = -1; float dragX;
         Texture previewTexture;
 
@@ -196,7 +198,11 @@ namespace SantaDrift.UnityDemo
             Title(hero, "SANTA DRIFT", "title title--hero center");
             Txt(hero, "Agafa velocitat i puja amb W: els rens s'enlairen. Derrapatges, regals i tot el Nadal català.", "lead center");
             var actions = Box(menu, "menu-actions");
-            Btn(actions, "Partida Local", () => { R.ChooseLocal(Game.SnowTrack.Circuit); boot.BatchWorld(); }, "btn btn--primary");
+            OptionRow(actions, "CIRCUIT LOCAL", () => ChangeLocalCircuit(-1), () => ChangeLocalCircuit(1), out localCircuitValue)
+                .AddToClassList("local-circuit");
+            localCircuit = Game.SnowTrack.Circuit;
+            Set(localCircuitValue, Game.SnowTrack.CircuitName);
+            Btn(actions, "Partida Local", () => { R.ChooseLocal(localCircuit); boot.BatchWorld(); }, "btn btn--primary");
             Btn(actions, "Partida online", () => { R.ModeScreen = false; R.RoomOpen = true; }, "btn btn--primary");
             Btn(actions, "Opcions", () => optionsOpen = true, "btn");
         }
@@ -336,14 +342,14 @@ namespace SantaDrift.UnityDemo
             shareFeedbackTime = 3;
         }
 
-        VisualElement OptionRow(VisualElement parent, string title, Action previous, Action next, out Label value, out Button left, out Button right)
+        VisualElement OptionRow(VisualElement parent, string title, Action previous, Action next, out Label value)
         {
             var row = Box(parent, "option");
-            left = Btn(row, "‹", previous, "btn btn--arrow");
+            Btn(row, "‹", previous, "btn btn--arrow");
             var text = Box(row, "option-text");
             Txt(text, title, "option-title");
             value = Txt(text, "", "option-value");
-            right = Btn(row, "›", next, "btn btn--arrow");
+            Btn(row, "›", next, "btn btn--arrow");
             return row;
         }
 
@@ -361,11 +367,10 @@ namespace SantaDrift.UnityDemo
 
             var body = Box(garage, "garage-body");
             var options = Box(body, "garage-options");
-            circuitOption = OptionRow(options, "CIRCUIT", () => ChangeCircuit(-1), () => ChangeCircuit(1), out circuitValue, out circuitPrev, out circuitNext);
-            for (int i = 0; i < 6; i++)
+            for (int i = 0; i < optionRows.Length; i++)
             {
                 int row = i;
-                optionRows[i] = OptionRow(options, OptionTitles[i], () => R.Garage.Change(row, -1), () => R.Garage.Change(row, 1), out optionValues[i], out _, out _);
+                optionRows[i] = OptionRow(options, OptionTitles[i], () => R.Garage.Change(row, -1), () => R.Garage.Change(row, 1), out optionValues[i]);
             }
 
             preview = Box(body, "preview");
@@ -380,16 +385,16 @@ namespace SantaDrift.UnityDemo
             preview.RegisterCallback<PointerCancelEvent>(e => { dragging = false; });
 
             var footer = Box(garage, "garage-footer desktop-only");
-            garageModeHint = Txt(footer, "Fletxes amunt i avall per triar · esquerra i dreta per canviar · ENTER per començar", "small muted grow desktop-only");
+            Txt(footer, "Fletxes amunt i avall per triar · esquerra i dreta per canviar · ENTER per començar", "small muted grow desktop-only");
             Box(footer, "spacer touch-only");
             garageStart = Btn(footer, "A LA GRAELLA!", () => R.BeginConfiguredRace(), "btn btn--primary");
         }
 
-        void ChangeCircuit(int direction)
+        void ChangeLocalCircuit(int direction)
         {
-            if (R.Online.Active) return;
-            R.ChooseLocal((Game.SnowTrack.Circuit + direction + Game.SnowTrack.CircuitCount) % Game.SnowTrack.CircuitCount);
-            boot.BatchWorld();
+            var circuits = Game.SnowTrack.CircuitNames;
+            localCircuit = (localCircuit + direction + circuits.Length) % circuits.Length;
+            Set(localCircuitValue, circuits[localCircuit]);
             R.Sound.Cue("pickup");
         }
 
@@ -848,12 +853,11 @@ namespace SantaDrift.UnityDemo
         void UpdateGarage()
         {
             bool online = R.Online.Active;
-            Set(circuitValue, online ? "Aleatori a la sala" : Game.SnowTrack.CircuitName);
-            circuitPrev.SetEnabled(!online); circuitNext.SetEnabled(!online);
             var values = R.Appearance.Values;
-            for (int i = 0; i < 6; i++)
+            for (int i = 0; i < optionRows.Length; i++)
             {
-                Set(optionValues[i], Game.GarageConfig.OptionName(i, values[i]));
+                int field = Game.GarageConfig.SelectorFields[i];
+                Set(optionValues[i], Game.GarageConfig.OptionName(field, values[field]));
                 optionRows[i].EnableInClassList("option--selected", R.Garage.Row == i && !TouchMode);
             }
             Set(caption, $"{Game.GarageConfig.OptionName(0, values[0])} · {Game.GarageConfig.OptionName(2, values[2])}");
