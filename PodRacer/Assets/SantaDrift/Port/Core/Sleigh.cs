@@ -132,6 +132,8 @@ public partial class Sleigh : Node3D
         Stun = Boost = DriftCharge = Progress = Invulnerability = FireCooldown = 0;
         CompletedLaps = 0; NextGate = 1; FinishTime = -1; Drifting = false; _fireTimer = 2;
         Cargo = 20; DeliveredGifts = 0; Lift = FlightReady = Flight = _altitudeTarget = _climbInput = 0; TerrainLimit = 100; GripMultiplier = 1; SurfaceName = ""; UpdateCargo();
+        FlightEnergy = 1;
+        FlightExhausted = false;
         JumpCount = LandingCount = RingsPassed = 0;
         BoostTier=LastReleasedTier=0;
         Ability=HolidayAbility.None; ShieldTime=CookieTime=0;_shield.Visible=false;
@@ -152,6 +154,7 @@ public partial class Sleigh : Node3D
         BoostTier=0;
         CookieTime=0;
         Airborne = AirTrick = false; VerticalVelocity = _airTime = _jumpCooldown = _landingBounce = 0;
+        Lift = VisualLift = Flight = FlightReady = _altitudeTarget = 0;
     }
 
     public bool SpendGift() { if (Cargo <= 0 || FinishTime >= 0) return false; TakeGifts(1); return true; }
@@ -213,11 +216,14 @@ public partial class Sleigh : Node3D
     }
 
     // Vol màgic: a poca velocitat els rens galopen per terra; quan agafen velocitat poden volar.
-    // El jugador puja amb W/↑ i baixa amb S/↓ (fins a FlightCeiling); la IA i els controls tàctils volen sols (FlightHeight).
+    // El jugador tria l'alçada amb W/S o amb la barra tàctil; la IA vola automàticament.
     // La física de la pista no canvia: l'alçada decideix què es toca (regals, anelles, tió, obstacles).
     public const float FlightStart=14,FlightFull=25,FlightHeight=2.1f,FlightCeiling=4.6f,ClimbRate=3.4f;
+    public const float FlightDuration = 6f, FlightRechargeDuration = 5f;
     public float Flight { get; private set; }        // 0..1, per a les animacions
     public float FlightReady { get; private set; }   // 0..1, velocitat suficient per volar
+    public float FlightEnergy { get; private set; } = 1f;
+    public bool FlightExhausted { get; private set; }
     public float Lift { get; private set; }          // alçada de vol (m)
     public float VisualLift { get; private set; }
     public bool ManualAltitude => _manualAltitude;
@@ -239,7 +245,12 @@ public partial class Sleigh : Node3D
         FlightReady=Mathf.MoveToward(FlightReady,ready,dt*(ready>FlightReady?.75f:1.5f));
         if(!_replicaLift)
         {
-            if(_manualAltitude)
+            if (FlightExhausted)
+            {
+                _altitudeTarget = 0;
+                Lift = Mathf.MoveToward(Lift, 0, dt * 4.5f);
+            }
+            else if(_manualAltitude)
             {
                 // Sense prou velocitat el sostre baixa i el trineu torna a terra.
                 if(_altitudeLevel>=0)_altitudeTarget=_altitudeLevel*FlightCeiling; // barra d'alçada del mòbil
@@ -247,6 +258,17 @@ public partial class Sleigh : Node3D
                 Lift=Mathf.MoveToward(Lift,_altitudeTarget,dt*4.5f);
             }
             else Lift=FlightReady*FlightHeight;
+
+            if (Lift > 0 && !FlightExhausted)
+            {
+                FlightEnergy = Mathf.MoveToward(FlightEnergy, 0, dt / FlightDuration);
+                FlightExhausted = FlightEnergy <= 0;
+            }
+            else if (Lift <= 0 && !Airborne)
+            {
+                FlightEnergy = Mathf.MoveToward(FlightEnergy, 1, dt / FlightRechargeDuration);
+                if (FlightEnergy >= 1) FlightExhausted = false;
+            }
         }
         Flight=Mathf.Clamp(Lift/FlightHeight,0,1);
         VisualLift=Lift+Mathf.Sin(elapsed*2.3f+CharacterIndex)*.14f*Flight;

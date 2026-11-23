@@ -22,6 +22,7 @@ public static class MigrationBuild {
  r.Garage.Change(1,-1);
  r.Garage.Change(2,1);r.Garage.Change(0,-1);Check(r.Player.CharacterIndex==GarageConfig.ClassCharacter && r.Appearance.Values[GarageConfig.AnimalField]==1,"eighth character selectable without changing the animal");
  r.Garage.Change(0,1);r.Garage.Change(2,-1);
+ ValidateFlightEnergy(r);
  // Measure steering against the actual Unity chase-camera right vector, rather than a world axis.
  foreach(bool drift in new[]{false,true})foreach(bool right in new[]{false,true}){
   p.Reposition(.04f,0);p.Speed=20;p.Stun=0;p.RemoteHuman=true;
@@ -45,6 +46,46 @@ public static class MigrationBuild {
  G.Input.Virtual.Clear();G.Input.Virtual.Add(G.Key.D);G.Input.Virtual.Add(G.Key.K);var touch=DriveInput.Keyboard();Check(touch.Steer>0&&touch.Throttle&&!touch.Drift,"touch steering and throttle");
  G.Input.Virtual.Clear();G.Input.Virtual.Add(G.Key.A);G.Input.Virtual.Add(G.Key.J);G.Input.Virtual.Add(G.Key.L);touch=DriveInput.Keyboard();Check(touch.Steer<0&&touch.Brake&&touch.Drift,"touch brake and drift");G.Input.Virtual.Clear();G.Input.Virtual.Add(G.Key.W);touch=DriveInput.Keyboard();Check(touch.Climb>0&&!touch.Throttle,"W climbs without throttle");G.Input.Virtual.Clear();G.Input.Virtual.Add(G.Key.S);touch=DriveInput.Keyboard();Check(touch.Climb<0&&!touch.Brake,"S descends without braking");G.Input.Virtual.Clear();G.Input.VirtualSteer=.5f;touch=DriveInput.Keyboard();Check(Mathf.Abs(touch.Steer-.5f)<.001f,"tilt steering");G.Input.Virtual.Add(G.Key.A);touch=DriveInput.Keyboard();Check(touch.Steer<0,"keys override tilt");G.Input.Virtual.Clear();G.Input.VirtualSteer=0;
  File.WriteAllText("work/migration-validation.txt","PASS: UI Toolkit resources; touch controls; eight racers; three full circuits; forks with high and low paths; jumps and landings; gifts; five independent abilities; coal; shield; Tio; caganer; rankings; network snapshot round trip.");UnityEngine.Object.DestroyImmediate(boot.gameObject);EditorSceneManager.OpenScene(Scene);Debug.Log("SANTA_DRIFT_MIGRATION_VALIDATED");}
+ static void ValidateFlightEnergy(Race race)
+ {
+  const float step = .02f, angle = .04f;
+  var player = race.Player;
+  race.Reset();
+  player.Reposition(angle, 0);
+  player.RemoteHuman = true;
+
+  void Advance(float seconds, DriveInput input)
+  {
+   player.RemoteInput = input;
+   for (int tick = 0; tick < Mathf.RoundToInt(seconds / step); tick++)
+   {
+    player.Position = SnowTrack.Surface(angle, 0);
+    player.TrackAngle = angle;
+    player.SetHeadingForTest(SnowTrack.Heading(angle));
+    player.Speed = Sleigh.FlightFull;
+    player.Tick(step, race);
+   }
+  }
+
+  var climb = new DriveInput(0, true, false, false, climb: 1, autoAltitude: false);
+  var slider = new DriveInput(0, true, false, false, autoAltitude: false, level: 1);
+  Advance(2, climb);
+  Check(player.Lift > 1 && player.FlightEnergy is > 0 and < 1, "holding climb spends flight energy");
+  Advance(Sleigh.FlightDuration - 1, slider);
+  Check(player.FlightExhausted && player.FlightEnergy == 0, "sustained flight exhausts the energy on touch input");
+  var exhausted = Wire.Decode<RacerFrame>(Wire.Encode(player.Capture()));
+  var replica = race.Racers[1];
+  replica.RestoreReplica(exhausted);
+  Check(replica.FlightExhausted && replica.FlightEnergy == 0, "flight energy and exhaustion reach online guests");
+  replica.ResetReplica();
+  Advance(2, slider);
+  Check(player.Lift == 0 && player.FlightExhausted && player.FlightEnergy > 0, "empty energy forces a landing even with the altitude slider raised");
+  Advance(Sleigh.FlightRechargeDuration, slider);
+  Check(player.FlightEnergy is > 0 and <= 1 && !player.FlightExhausted && player.Lift > 0, "full ground recharge re-enables flight");
+  player.RemoteHuman = false;
+  race.Reset();
+  Check(player.FlightEnergy == 1 && !player.FlightExhausted, "a new race refills flight energy");
+ }
  static void Check(bool ok,string label){if(!ok)throw new Exception("Migration validation failed: "+label);Debug.Log("PASS: "+label);}
  public static void PrepareAndValidate(){Prepare();Validate();}
  public static void ValidateAndBuild(){Prepare();AlumnatChecks.Run();Validate();PrototypeBuild.BuildWeb();}

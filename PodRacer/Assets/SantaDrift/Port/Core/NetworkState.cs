@@ -21,8 +21,9 @@ namespace SantaDrift {
 {
     public float[] P=Array.Empty<float>(),R=Array.Empty<float>(),Motion=Array.Empty<float>();
     public float Speed,Angle,Lane,Progress,Finish,Stun,Boost,Charge,Shield,Cookies,Immune,Vertical,AirTime,Lift;
+    public float FlightEnergy;
     public int Cargo,Delivered,Laps,Gate,Tier,Jumps,Landings,Ability;
-    public bool Drift,Air,Trick,Caganer;public string Surface="";
+    public bool Drift,Air,Trick,Caganer,FlightExhausted;public string Surface="";
 }
 [Serializable] public sealed class ShotFrame
 {
@@ -59,7 +60,8 @@ public partial class Sleigh
         P=Wire.Pack(Position),R=Wire.Pack(Rotation),Motion=Wire.Pack(_motion),Speed=Speed,Angle=TrackAngle,Lane=Lane,Progress=Progress,
         Finish=FinishTime,Stun=Stun,Boost=Boost,Charge=DriftCharge,Shield=ShieldTime,Cookies=CookieTime,Immune=Invulnerability,
         Vertical=VerticalVelocity,AirTime=_airTime,Cargo=Cargo,Delivered=DeliveredGifts,Laps=CompletedLaps,Gate=NextGate,Tier=BoostTier,
-        Jumps=JumpCount,Landings=LandingCount,Ability=(int)Ability,Drift=Drifting,Air=Airborne,Trick=AirTrick,Caganer=FoundCaganer,Surface=SurfaceName,Lift=Lift };
+        Jumps=JumpCount,Landings=LandingCount,Ability=(int)Ability,Drift=Drifting,Air=Airborne,Trick=AirTrick,Caganer=FoundCaganer,Surface=SurfaceName,Lift=Lift,
+        FlightEnergy=FlightEnergy,FlightExhausted=FlightExhausted };
     public void RestoreReplica(RacerFrame frame, float snapshotTime = 0)
     {
         var target=Wire.Unpack(frame.P);var rotation=Wire.Unpack(frame.R);
@@ -79,6 +81,9 @@ public partial class Sleigh
         Invulnerability=frame.Immune;VerticalVelocity=frame.Vertical;_airTime=frame.AirTime;Cargo=frame.Cargo;DeliveredGifts=frame.Delivered;
         CompletedLaps=frame.Laps;NextGate=frame.Gate;BoostTier=frame.Tier;JumpCount=frame.Jumps;LandingCount=frame.Landings;
         Ability=(HolidayAbility)frame.Ability;Drifting=frame.Drift;Airborne=frame.Air;AirTrick=frame.Trick;FoundCaganer=frame.Caganer;SurfaceName=frame.Surface;Lift=frame.Lift;_replicaLift=true;
+        FlightExhausted = frame.FlightExhausted;
+        // Els amfitrions anteriors no envien aquest camp; un dipòsit buit sempre porta l'avís d'esgotament.
+        FlightEnergy = frame.FlightEnergy == 0 && !FlightExhausted ? 1 : Mathf.Clamp(frame.FlightEnergy, 0, 1);
         UpdateCargo();
     }
     public void TickReplica(float dt,float elapsed)

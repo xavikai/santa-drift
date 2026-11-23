@@ -4,7 +4,7 @@ Versió de Santa Drift amb la sensació de velocitat dels jocs de curses de naus
 
 ## Vol i càmera de cursa
 
-- **Trineus voladors.** Quan agafes velocitat, prem **W** o **↑** per pujar i **S** o **↓** per baixar. Al mòbil, arrossega la barra d'alçada. Pots pujar fins a 4,6 m, i l'alçada determina quins regals, anelles de vent i obstacles tens a l'abast. Els rivals de la màquina volen automàticament.
+- **Trineus voladors.** Quan agafes velocitat, prem **W** o **↑** per pujar i **S** o **↓** per baixar. Al mòbil, arrossega la barra d'alçada. Pots pujar fins a 4,6 m. La resistència permet uns 6 segons de vol sostingut. Quan s'esgota, el trineu baixa i recupera la càrrega en 5 segons a terra. Els salts del circuit funcionen amb la seva pròpia física. Els rivals de la màquina volen automàticament amb la mateixa reserva.
 - **Càmera de curses.** Càmera baixa i propera darrere del trineu, que s'allunya una mica amb la velocitat, puja quan els rens volen, s'inclina als revolts i vibra a tota velocitat (més a terra, menys en vol). El camp de visió s'eixampla amb la velocitat i el turbo.
 - **Efectes de velocitat.** Línies de velocitat que passen a frec de la càmera a partir de mitja velocitat, més denses amb el turbo, i avís «ELS RENS S'ENLAIREN!».
 

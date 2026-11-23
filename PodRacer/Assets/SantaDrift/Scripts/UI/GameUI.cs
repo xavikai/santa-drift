@@ -53,7 +53,8 @@ namespace SantaDrift.UnityDemo
         // HUD
         Label circuitLabel, cargoValue, cargoSub, lapValue, timeValue, caganerText, caganerSub, placeValue, placeTotal, placeState;
         Label speedValue, driftText, surfaceLabel, abilityKicker, abilityName, abilityEffects, hintLabel, toastLabel, countdownLabel, countdownSub, mapTitle;
-        VisualElement toast, countdown;
+        VisualElement toast, countdown, flightFill;
+        Label flightLabel;
         UiIcon caganerIcon, abilityIcon, giftIcon;
         MiniMap minimap;
         DriftBar driftBar;
@@ -483,6 +484,8 @@ namespace SantaDrift.UnityDemo
             driftText.style.fontSize = 12;
             driftBar = new DriftBar();
             speedCard.Add(driftBar);
+            flightLabel = Txt(speedCard, "RESISTÈNCIA DE VOL", "hud-k flight-label");
+            flightFill = Box(Box(speedCard, "flight-bar"), "flight-fill");
 
             var ability = Box(bottom, "hud-card ability-card");
             abilityIcon = new UiIcon(UiIcon.Kind.Ability);
@@ -770,7 +773,7 @@ namespace SantaDrift.UnityDemo
                 float travel = Mathf.Max(0, altSlider.resolvedStyle.height - AltThumb);
                 altThumb.style.bottom = altitudeLevel * travel;
                 altFill.style.height = altitudeLevel * travel + AltThumb * .5f;
-                altSlider.EnableInClassList("alt-slider--off", R.Player.FlightReady < .5f);
+                altSlider.EnableInClassList("alt-slider--off", R.Player.FlightReady < .5f || R.Player.FlightExhausted);
                 foreach (var b in touchButtons)
                 {
                     if (b.Down && b.Hold.HasValue) SantaDrift.Engine.Input.Virtual.Add(b.Hold.Value);
@@ -918,9 +921,14 @@ namespace SantaDrift.UnityDemo
             Set(driftText, drift);
             Tint(driftText, p.Drifting || p.Boost > 0 ? UiColors.Of(Game.Sleigh.TierColor(tier > 0 ? tier : Math.Max(1, p.BoostTier))) : UiColors.Muted);
             driftBar.Set(p.DriftCharge);
+            Set(flightLabel, p.FlightExhausted
+                ? p.Lift > 0 ? "VOL ESGOTAT · BAIXANT" : "VOL ESGOTAT · CARREGANT"
+                : "RESISTÈNCIA DE VOL");
+            flightFill.style.width = Length.Percent(p.FlightEnergy * 100);
+            flightFill.EnableInClassList("flight-fill--exhausted", p.FlightExhausted);
 
             string surface = p.Airborne ? p.AirTrick ? "TRUC! · PREPARA L'ATERRATGE" : $"EN L'AIRE · {action} PER FER UN TRUC" : p.SurfaceName.Length > 0 ? p.SurfaceName
-                : p.FlightReady > .5f ? p.Lift > .4f ? (TouchMode ? $"VOLANT A {p.Lift:0.0} m" : $"VOLANT A {p.Lift:0.0} m · W PUJA · S BAIXA") : TouchMode ? "PUJA LA BARRA D'ALÇADA PER ENLAIRAR-TE" : "PREM W PER ENLAIRAR-TE" : "";
+                : p.FlightReady > .5f && !p.FlightExhausted ? p.Lift > .4f ? (TouchMode ? $"VOLANT A {p.Lift:0.0} m" : $"VOLANT A {p.Lift:0.0} m · W PUJA · S BAIXA") : TouchMode ? "PUJA LA BARRA D'ALÇADA PER ENLAIRAR-TE" : "PREM W PER ENLAIRAR-TE" : "";
             Set(surfaceLabel, surface);
             Show(surfaceLabel, surface.Length > 0 && !r.PlayerFinished);
 

@@ -710,13 +710,13 @@
 
 .speed-card {
     width: 270px;
-    height: 128px;
+    height: 154px;
     padding: 12px 18px;
 }
 
 .touch .speed-card {
     width: 230px;
-    height: 76px;
+    height: 102px;
     padding: 6px 12px;
     background-color: rgba(16, 36, 52, 0.62);
 }
@@ -756,6 +756,28 @@
 .drift-fill--1 { background-color: #56cfff; }
 .drift-fill--2 { background-color: #ffd15c; }
 .drift-fill--3 { background-color: #ff526b; }
+
+.flight-label {
+    margin-top: 7px;
+}
+
+.flight-bar {
+    height: 5px;
+    margin-top: 3px;
+    background-color: #304b5c;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.flight-fill {
+    height: 100%;
+    background-color: #91d6ef;
+    border-radius: 3px;
+}
+
+.flight-fill--exhausted {
+    background-color: #ffbf68;
+}
 
 .ability-divider {
     width: 1px;
