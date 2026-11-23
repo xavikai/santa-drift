@@ -19,6 +19,7 @@ Completa cada línia amb el fitxer GLB i els triangles.
 
 INTERFÍCIE
 Fitxers PNG i estats:
+Fitxer de distribució dels botons (si n'heu canviat la posició):
 Pantalles provades a l'escena ProvesUI:
 
 COMPROVACIÓ I CAPTURES

@@ -97,6 +97,12 @@ public sealed class AlumnatValidator : EditorWindow
             if (problems.Count == 0) Add(Level.Ok, file, "Circuit correcte: es pot triar al menú.");
             foreach (var p in problems) Add(Level.Error, file, p);
         }
+        var layout = catalog ? catalog.uiLayout : null;
+        if (layout)
+        {
+            if (UiLayout.IsValid(layout.text)) Add(Level.Ok, UiLayout.FileName, "Distribució dels botons correcta.");
+            else Add(Level.Error, UiLayout.FileName, "Torna a desar la distribució des de Proves de la interfície.");
+        }
         if (lines.Count == 0) Add(Level.Ok, "ALUMNAT", "Encara no hi ha cap fitxer a Assets/ALUMNAT (Models, UI o Circuits).");
 
         var sb = new StringBuilder();

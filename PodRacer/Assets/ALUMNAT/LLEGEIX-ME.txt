@@ -14,4 +14,6 @@ Deixa aquí els teus fitxers. Unity els detecta sols i el joc els fa servir en p
 Per comprovar-ho tot: menú Santa Drift > Alumnat > Comprova els assets.
 L'informe també es desa a INFORME.txt dins d'aquesta carpeta.
 Per provar els PNG en diferents pantalles: Santa Drift > Alumnat > Proves de la interfície.
+En Play, activa Redistribueix els botons i arrossega'ls a Game.
+Desa la distribució genera UI/distribucio-ui.json. Lliura'l amb els PNG.
 Si una peça no té fitxer, el joc fa servir la peça original.

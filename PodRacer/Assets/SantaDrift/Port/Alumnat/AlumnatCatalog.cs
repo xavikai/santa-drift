@@ -16,6 +16,7 @@ public sealed class AlumnatCatalog : U.ScriptableObject
     public List<ImageEntry> images = new();
     public List<TextEntry> circuits = new();
     public U.Font font;
+    public U.TextAsset uiLayout;
 
     public U.GameObject Model(string key) { foreach (var m in models) if (m.key == key && m.model) return m.model; return null; }
     public string ModelName(string key)

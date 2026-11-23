@@ -1,3 +1,8 @@
+# Edició de la distribució a Unity
+
+- A l'escena `ProvesUI`, una prova en Play ha arrossegat el botó **Partida Local**, ha desat el JSON i ha comprovat que la posició es recupera en tornar a entrar a Play.
+- La posició d'escriptori queda separada de la de mòbil. El garatge i els controls tàctils també s'identifiquen com a elements editables.
+
 # Unity 6000.6.10f1 i mostrari de la guia · 23/11/2026
 
 - El projecte s'ha obert i desat amb Unity 6000.6.10f1 (40e81493c67d). Les validacions de Unity i l'exportació WebGL han passat.

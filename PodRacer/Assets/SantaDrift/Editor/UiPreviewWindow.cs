@@ -1,3 +1,5 @@
+using System;
+using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -10,6 +12,8 @@ namespace SantaDrift.UnityDemo.EditorTools
         internal enum Screen { Menu, Options, Room, Garage, Countdown, Race, Pause, Results }
 
         [SerializeField] bool touchPreview;
+        [SerializeField] Vector2 scroll;
+        string saveStatus;
 
         [MenuItem("Santa Drift/Alumnat/Proves de la interfície")]
         public static void Open()
@@ -20,17 +24,31 @@ namespace SantaDrift.UnityDemo.EditorTools
                 if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
                 EditorSceneManager.OpenScene(ScenePath);
             }
-            GetWindow<UiPreviewWindow>("Proves de la UI").Show();
+            var window = GetWindow<UiPreviewWindow>("Proves de la UI");
+            window.minSize = new Vector2(310, 320);
+            window.Show();
         }
 
         void OnEnable() => EditorApplication.playModeStateChanged += OnPlayModeChanged;
-        void OnDisable() => EditorApplication.playModeStateChanged -= OnPlayModeChanged;
+        void OnDisable()
+        {
+            EditorApplication.playModeStateChanged -= OnPlayModeChanged;
+            var bootstrap = FullRaceBootstrap.Current;
+            if (bootstrap && bootstrap.gameObject.scene.path == ScenePath && bootstrap.TryGetComponent<GameUI>(out var ui))
+                ui.PreviewLayout?.Edit(false);
+        }
 
         void OnPlayModeChanged(PlayModeStateChange change)
         {
-            if (change == PlayModeStateChange.ExitingPlayMode) touchPreview = false;
+            if (change == PlayModeStateChange.ExitingPlayMode)
+            {
+                touchPreview = false;
+                saveStatus = null;
+            }
             Repaint();
         }
+
+        void OnInspectorUpdate() => Repaint();
 
         void OnGUI()
         {
@@ -60,10 +78,19 @@ namespace SantaDrift.UnityDemo.EditorTools
                 return;
             }
 
+            using var area = new EditorGUILayout.ScrollViewScope(scroll);
+            scroll = area.scrollPosition;
             EditorGUILayout.HelpBox("Tria una pantalla i comprova-la a la pestanya Game. Pots provar els botons amb el ratolí.", MessageType.Info);
+            var layout = ui.PreviewLayout;
             EditorGUI.BeginChangeCheck();
             touchPreview = EditorGUILayout.ToggleLeft("Mostra els controls tàctils", touchPreview);
-            if (EditorGUI.EndChangeCheck()) ui.PreviewInputMode(touchPreview);
+            if (EditorGUI.EndChangeCheck())
+            {
+                bool editing = layout.Editing;
+                layout.Edit(false);
+                ui.PreviewInputMode(touchPreview);
+                layout.Edit(editing);
+            }
             PreviewButton("Menú principal", Screen.Menu);
             PreviewButton("Opcions", Screen.Options);
             PreviewButton("Pantalla de sales", Screen.Room);
@@ -73,9 +100,45 @@ namespace SantaDrift.UnityDemo.EditorTools
             PreviewButton("Pausa", Screen.Pause);
             PreviewButton("Resultats", Screen.Results);
 
+            EditorGUILayout.Space();
+            layout.Edit(EditorGUILayout.ToggleLeft("Redistribueix els botons", layout.Editing));
+            if (layout.Editing)
+                EditorGUILayout.HelpBox("Arrossega els botons a Game. Desactiva l'edició per provar-los al lloc nou.", MessageType.Info);
+            using (new EditorGUI.DisabledScope(!layout.HasSelection))
+                if (GUILayout.Button("Restableix el botó seleccionat")) layout.ResetSelection();
+            if (GUILayout.Button("Desa la distribució")) SaveLayout(layout);
+            if (!string.IsNullOrEmpty(saveStatus)) EditorGUILayout.LabelField(saveStatus, EditorStyles.wordWrappedLabel);
+
             void PreviewButton(string label, Screen screen)
             {
-                if (GUILayout.Button(label)) ShowScreen(bootstrap.Race, ui, screen);
+                if (!GUILayout.Button(label)) return;
+                bool editing = layout.Editing;
+                layout.Edit(false);
+                ShowScreen(bootstrap.Race, ui, screen);
+                layout.Edit(editing);
+            }
+        }
+
+        void SaveLayout(UiLayout layout)
+        {
+            string path = $"{AlumnatImport.UiFolder}/{UiLayout.FileName}";
+            string temporary = path + ".tmp";
+            try
+            {
+                Directory.CreateDirectory(AlumnatImport.UiFolder);
+                File.WriteAllText(temporary, layout.Serialize());
+                if (File.Exists(path)) File.Replace(temporary, path, null);
+                else File.Move(temporary, path);
+                AssetDatabase.ImportAsset(path);
+                saveStatus = $"Distribució desada a {path}";
+            }
+            catch (Exception error)
+            {
+                saveStatus = $"No s'ha pogut desar: {error.Message}";
+            }
+            finally
+            {
+                if (File.Exists(temporary)) File.Delete(temporary);
             }
         }
 

@@ -41,4 +41,5 @@ Obre el projecte `PodRacer` amb Unity **6000.6.10f1**.
 1. Desa els GLB i TXT a `Assets/ALUMNAT/Models` i els PNG a `Assets/ALUMNAT/UI`.
 2. Executa **Santa Drift › Alumnat › Comprova els assets**. Revisa els avisos i corregeix els errors. Busca els personatges i els animals al garatge.
 3. Obre **Santa Drift › Alumnat › Proves de la interfície** i prem **Play**. Tria la pantalla i mira-la a la pestanya **Game**. Pots activar els controls tàctils. Quan canviïs un PNG, surt de Play i torna-hi a entrar.
-4. Adjunta la fitxa, els fitxers i captures que mostrin el resultat al joc.
+4. Per canviar la posició dels botons, activa **Redistribueix els botons** i arrossega'ls a **Game**. Desactiva l'edició per provar-los i prem **Desa la distribució**. Pots ajustar escriptori i mòbil per separat.
+5. Adjunta `Assets/ALUMNAT/UI/distribucio-ui.json` amb els PNG, la fitxa i les captures del resultat al joc.

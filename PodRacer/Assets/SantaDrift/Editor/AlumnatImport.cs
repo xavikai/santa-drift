@@ -114,6 +114,7 @@ public sealed class AlumnatImport : AssetPostprocessor
             if (image) catalog.images.Add(new AlumnatCatalog.ImageEntry { key = Path.GetFileNameWithoutExtension(path).ToLowerInvariant(), file = path, image = image });
         }
         catalog.font = Files(UiFolder, ".ttf", ".otf").Select(AssetDatabase.LoadAssetAtPath<Font>).FirstOrDefault(f => f);
+        catalog.uiLayout = AssetDatabase.LoadAssetAtPath<TextAsset>($"{UiFolder}/{UiLayout.FileName}");
         foreach (var path in Files(CircuitsFolder, ".json"))
         {
             var text = AssetDatabase.LoadAssetAtPath<TextAsset>(path);
