@@ -55,7 +55,7 @@ public sealed class OnlineSession:Node {
   else if(clock-lastInput>=1f/30-.0001f){lastInput=clock;var c=Race.OnlineMenuOpen?DriveInput.Stopped:DriveInput.Keyboard();Send(new NetPacket{op="input",steer=c.Steer,throttle=c.Throttle,brake=c.Brake,drift=c.Drift,climb=c.Climb,manual=!c.AutoAltitude,level=c.Level});}
  }
  void Receive(NetPacket m){switch(m.op){
- case "connected":Send(new NetPacket{op=connectOp,code=requestedCode,name=LocalName,style=Race.Appearance.Values.ToArray()});break;
+ case "connected":Send(new NetPacket{op=connectOp,code=requestedCode,name=LocalName,style=Race.Appearance.OnlineStyle()});break;
  case "welcome":Connecting=false;Active=true;peer=m.peer;LocalSlot=m.slot;IsHost=peer==1;Code=m.code;Race.ModeScreen=false;Race.RoomOpen=true;Status="Sala "+Code+" · Comparteix el codi.";break;
  case "roster":Players.Clear();if(m.players!=null)Players.AddRange(m.players);if(Active&&!InMatch)ApplyRoster();break;
  case "prepare":Round=m.round;Circuit=m.circuit;lastSequence=-1;sequence=0;InMatch=false;Race.ChangeCircuit(Circuit);Race.Reset();ApplyRoster();Race.RoomOpen=true;Status="Preparant "+SnowTrack.CircuitName+"…";SantaDrift.UnityDemo.FullRaceBootstrap.Current?.BatchWorld();Send(new NetPacket{op="loaded"});break;
@@ -69,12 +69,17 @@ public sealed class OnlineSession:Node {
  case "error":Status=m.message;if(!Active)Connecting=false;break;
  case "closed":if(Active||Connecting){bool joining=Connecting&&!Active;Leave();if(joining)StayInRoom("No s'ha pogut connectar amb la sala. Revisa la connexió i torna-ho a provar.");else Status="S'ha tancat la connexió amb la sala.";}break;
  }}
- void ApplyRoster(){for(int i=0;i<Race.Racers.Count;i++){var s=Race.Racers[i];var p=Players.FirstOrDefault(p=>p.Slot==i);s.IsPlayer=i==LocalSlot;s.RemoteHuman=p!=null&&i!=LocalSlot;s.DriverName=p?.Name??Race.RacerNames[i];if(p!=null&&ValidStyle(p.Style)){var style=p.Style;s.CharacterIndex=style[0];s.Paint=GarageConfig.Paints[style[1]];s.StyleIndex=style[2];s.TrimIndex=style[3];s.AnimalKind=style[5];s.RebuildAppearance();}s.RefreshName();}Race.Player=Race.Racers[LocalSlot];}
+ void ApplyRoster(){for(int i=0;i<Race.Racers.Count;i++){var s=Race.Racers[i];var p=Players.FirstOrDefault(p=>p.Slot==i);s.IsPlayer=i==LocalSlot;s.RemoteHuman=p!=null&&i!=LocalSlot;s.DriverName=p?.Name??Race.RacerNames[i];if(p!=null&&ValidStyle(p.Style)){var style=p.Style;s.CharacterIndex=style[0];s.Paint=GarageConfig.Paints[style[1]];s.StyleIndex=style[2];s.TrimIndex=style[3];s.AnimalKind=RosterAnimal(s.IsPlayer,style);s.RebuildAppearance();}s.RefreshName();}Race.Player=Race.Racers[LocalSlot];}
+ int RosterAnimal(bool isLocal, int[] style)
+ {
+  int localAnimal = Race.Appearance.Values[GarageConfig.AnimalField];
+  return isLocal && GarageConfig.ExtraAnimal(localAnimal) != null ? localAnimal : style[GarageConfig.AnimalField];
+ }
  // Si la connexió falla abans d'entrar, el jugador continua a la pantalla de la sala per tornar-ho a provar.
  void StayInRoom(string message){Race.ModeScreen=false;Race.RoomOpen=true;Status=message;}
  public static bool ValidStyle(int[] a)=>a!=null&&a.Length==6&&a.Select((v,i)=>v>=0&&v<GarageConfig.Options[i].Length).All(v=>v);
  public void Ready(bool ready)=>Send(new NetPacket{op="ready",ready=ready});public void StartRace(){if(CanStart)Send(new NetPacket{op="start"});}public void ReturnToRoom(){if(IsHost)Send(new NetPacket{op="lobby"});}
- public void UpdateLocalStyle()=>Send(new NetPacket{op="style",style=Race.Appearance.Values.ToArray()});
+ public void UpdateLocalStyle()=>Send(new NetPacket{op="style",style=Race.Appearance.OnlineStyle()});
  public void Notify(int slot,string text,float seconds)=>Send(new NetPacket{op="notice",slot=slot,message=text});
  public void SendAction(int action){if(IsHost)Action(Race.Player,action);else Send(new NetPacket{op="action",action=action});}
  void Action(Sleigh s,int action){if(!InMatch||!Race.Started||Race.Countdown>0||Race.Finished||s.FinishTime>=0||s.Stun>0)return;if(action==1)Race.ThrowGift(s);if(action==2)Race.UseAbility(s);if(action==3){float t=SnowTrack.Nearest(s.Position);s.Reposition(t,SnowTrack.DividerHalf(t)>.05f?SnowTrack.BranchCenter(s.LaneSide):0);}}

@@ -1,6 +1,6 @@
-// Constructor de circuits: un circuit és una llista de peces amb mides fixes (Assets/ALUMNAT/Circuits/*.json).
+// Constructor de circuits: un circuit és una llista de peces amb mides fixes (Assets/SantaDrift/Circuits/Tracats/*.json).
 // Totes les peces comencen i acaben igual (calçada de 40 m, plana i sense peralt), de manera que encaixen entre elles.
-// La calçada, els marges i la física els fa el joc; l'alumnat pot modelar el "panell" de cada tipus de peça.
+// El joc genera la calçada, els marges i la física i hi afegeix els panells de cada tipus de peça.
 using System;
 using System.Collections.Generic;
 using System.Linq;

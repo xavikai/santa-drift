@@ -15,383 +15,384 @@ MonoBehaviour:
   palette: {fileID: 2800000, guid: df0fd7cc8277f44b8b2dfea15d763412, type: 3}
   models:
   - key: animal-camell
-    file: Assets/ALUMNAT/Models/Animals/animal-camell.glb
+    file: Assets/ALUMNAT/ANIMALS/animal-camell.glb
     displayName: 
     model: {fileID: -5649851376898500678, guid: 21120d8ffe0354a03b31f07de52550b4, type: 3}
     useRaceColors: 0
   - key: animal-husky
-    file: Assets/ALUMNAT/Models/Animals/animal-husky.glb
+    file: Assets/ALUMNAT/ANIMALS/animal-husky.glb
     displayName: 
     model: {fileID: 1791762457800562338, guid: e26bc617487d840429b199bb0980f11e, type: 3}
     useRaceColors: 0
   - key: animal-ren
-    file: Assets/ALUMNAT/Models/Animals/animal-ren.glb
+    file: Assets/ALUMNAT/ANIMALS/animal-ren.glb
     displayName: 
     model: {fileID: -7482303032103807994, guid: f2bc69a4723814fc9af061ceff838f76, type: 3}
     useRaceColors: 0
-  - key: conductor-08
-    file: Assets/ALUMNAT/Models/Personatges/conductor-08.glb
-    displayName:
-    model: {fileID: 844899315482466166, guid: 02ef8c4d04774053ad45e502782c8d0f, type: 3}
-    useRaceColors: 0
-  - key: conductor-caganer
-    file: Assets/ALUMNAT/Models/Personatges/conductor-caganer.glb
-    displayName: 
-    model: {fileID: 3943755849879390556, guid: 8fa461b8d346943faa389a1b98e79fa9, type: 3}
-    useRaceColors: 0
-  - key: conductor-elf
-    file: Assets/ALUMNAT/Models/Personatges/conductor-elf.glb
-    displayName: 
-    model: {fileID: -3847302083720429759, guid: 0ef51e66a992d43f580e94d6b6fb4a79, type: 3}
-    useRaceColors: 0
-  - key: conductor-mare-noel
-    file: Assets/ALUMNAT/Models/Personatges/conductor-mare-noel.glb
-    displayName: 
-    model: {fileID: 6211167660583680393, guid: d91b6fb22d6f9451d802179096cb2117, type: 3}
-    useRaceColors: 0
-  - key: conductor-ninot-de-neu
-    file: Assets/ALUMNAT/Models/Personatges/conductor-ninot-de-neu.glb
-    displayName: 
-    model: {fileID: -392961807834896217, guid: 79436de7207d04ac1824c633b9024bfc, type: 3}
-    useRaceColors: 0
-  - key: conductor-pare-noel
-    file: Assets/ALUMNAT/Models/Personatges/conductor-pare-noel.glb
-    displayName: 
-    model: {fileID: 379666754113386044, guid: 056fdfec3cb244e14beb6166529ad0b0, type: 3}
-    useRaceColors: 0
-  - key: conductor-rei-melcior
-    file: Assets/ALUMNAT/Models/Personatges/conductor-rei-melcior.glb
-    displayName: 
-    model: {fileID: -5416762757800718154, guid: 19c2c79e174a14b81afb38042f574c3a, type: 3}
-    useRaceColors: 0
-  - key: conductor-tio
-    file: Assets/ALUMNAT/Models/Personatges/conductor-tio.glb
-    displayName: 
-    model: {fileID: 403763366081760086, guid: f4254c66edff945d9b8e0773f95afd06, type: 3}
-    useRaceColors: 0
   - key: trineu-caramel
-    file: Assets/ALUMNAT/Models/Trineus/trineu-caramel.glb
+    file: Assets/ALUMNAT/MODELS/Trineus/trineu-caramel.glb
     displayName: 
     model: {fileID: -7800883673134660568, guid: 6b101fb1364a949e5a233c1143e532e7, type: 3}
     useRaceColors: 1
   - key: trineu-classic
-    file: Assets/ALUMNAT/Models/Trineus/trineu-classic.glb
+    file: Assets/ALUMNAT/MODELS/Trineus/trineu-classic.glb
     displayName: 
     model: {fileID: -7027391400670504062, guid: 231d881cf781349ee9062bc5912cc0d4, type: 3}
     useRaceColors: 1
   - key: trineu-esportiu
-    file: Assets/ALUMNAT/Models/Trineus/trineu-esportiu.glb
+    file: Assets/ALUMNAT/MODELS/Trineus/trineu-esportiu.glb
     displayName: 
     model: {fileID: 5363278988875936350, guid: 379e0ae65d2354b92ae3c2b6bee2675e, type: 3}
     useRaceColors: 1
   - key: adorn-bastons
-    file: Assets/ALUMNAT/Models/adorn-bastons.glb
+    file: Assets/ALUMNAT/MODELS/adorn-bastons.glb
     displayName: 
     model: {fileID: 4702544068557833802, guid: f968444c37d63f4418c96dc3a03f68ec, type: 3}
     useRaceColors: 0
   - key: adorn-campanetes
-    file: Assets/ALUMNAT/Models/adorn-campanetes.glb
+    file: Assets/ALUMNAT/MODELS/adorn-campanetes.glb
     displayName: 
     model: {fileID: 6788531356311275830, guid: c167bbcd57ed54f45bb34dc9fb7479b8, type: 3}
     useRaceColors: 0
   - key: adorn-estrelles
-    file: Assets/ALUMNAT/Models/adorn-estrelles.glb
+    file: Assets/ALUMNAT/MODELS/adorn-estrelles.glb
     displayName: 
     model: {fileID: 865613361711752231, guid: c1b999e60ba7e674f98efa3a8f6fc05f, type: 3}
     useRaceColors: 0
   - key: anella-vent
-    file: Assets/ALUMNAT/Models/anella-vent.glb
+    file: Assets/ALUMNAT/OBJECTES/anella-vent.glb
     displayName: 
     model: {fileID: -6817218964497187238, guid: bd225678007434841958a09ec4e5d793, type: 3}
     useRaceColors: 0
   - key: arbre-gegant
-    file: Assets/ALUMNAT/Models/arbre-gegant.glb
+    file: Assets/ALUMNAT/OBJECTES/arbre-gegant.glb
     displayName: 
     model: {fileID: -4116494129870326320, guid: 247955d4fb23d45efb0eb3d4a7101ec2, type: 3}
     useRaceColors: 0
   - key: arc-sortida
-    file: Assets/ALUMNAT/Models/arc-sortida.glb
+    file: Assets/ALUMNAT/OBJECTES/arc-sortida.glb
     displayName: 
     model: {fileID: -2644975901801875441, guid: 20814c4ac7a24704e834fdb66743e277, type: 3}
     useRaceColors: 0
   - key: avet
-    file: Assets/ALUMNAT/Models/avet.glb
+    file: Assets/ALUMNAT/OBJECTES/avet.glb
     displayName: 
     model: {fileID: -8724936677396837137, guid: d484eb064a1d840b4b4f89759f7f7574, type: 3}
     useRaceColors: 0
   - key: bola-de-neu
-    file: Assets/ALUMNAT/Models/bola-de-neu.glb
+    file: Assets/ALUMNAT/OBJECTES/bola-de-neu.glb
     displayName: 
     model: {fileID: 193485889135747237, guid: 194b2d5f804db4fcb9d1c88ed7dbecdb, type: 3}
     useRaceColors: 0
   - key: caganer-amagat
-    file: Assets/ALUMNAT/Models/caganer-amagat.glb
+    file: Assets/ALUMNAT/OBJECTES/caganer-amagat.glb
     displayName: 
     model: {fileID: 4436717107534806294, guid: 9b1d6a1ff85954fe2bb54b0fbe4d8781, type: 3}
     useRaceColors: 0
   - key: caixa-sorpresa
-    file: Assets/ALUMNAT/Models/caixa-sorpresa.glb
+    file: Assets/ALUMNAT/OBJECTES/caixa-sorpresa.glb
     displayName: 
     model: {fileID: 3993373371412623368, guid: 7a1701ec82c3d4a93b9bd0457e682d13, type: 3}
     useRaceColors: 0
   - key: carbo
-    file: Assets/ALUMNAT/Models/carbo.glb
+    file: Assets/ALUMNAT/OBJECTES/carbo.glb
     displayName: 
     model: {fileID: 9190676096156403553, guid: 5bc27e010e8da644a9940ea95c513dc9, type: 3}
     useRaceColors: 0
   - key: casa
-    file: Assets/ALUMNAT/Models/casa.glb
+    file: Assets/ALUMNAT/OBJECTES/casa.glb
     displayName: 
     model: {fileID: -2496249603401596364, guid: 175846fe9b6274306bde6439e0713e2f, type: 3}
     useRaceColors: 0
   - key: fanal
-    file: Assets/ALUMNAT/Models/fanal.glb
+    file: Assets/ALUMNAT/OBJECTES/fanal.glb
     displayName: 
     model: {fileID: -3092708541995803458, guid: d8c23312e5a34450b93f55efa6921200, type: 3}
     useRaceColors: 0
   - key: ninot-obstacle
-    file: Assets/ALUMNAT/Models/ninot-obstacle.glb
+    file: Assets/ALUMNAT/OBJECTES/ninot-obstacle.glb
     displayName: 
     model: {fileID: -8615113123525820780, guid: 37db5ffe5ff274865a0f6362dd284f24, type: 3}
     useRaceColors: 0
-  - key: pista-baixada
-    file: Assets/ALUMNAT/Models/pista-baixada.glb
-    displayName: 
-    model: {fileID: 9009621672029999079, guid: a617e044becb14b099632eeff0022f61, type: 3}
-    useRaceColors: 0
-  - key: pista-bifurcacio-gorja
-    file: Assets/ALUMNAT/Models/pista-bifurcacio-gorja.glb
-    displayName: 
-    model: {fileID: 8173733074360190375, guid: 22fb07431975446e7a8c795fd00946f6, type: 3}
-    useRaceColors: 0
-  - key: pista-bifurcacio
-    file: Assets/ALUMNAT/Models/pista-bifurcacio.glb
-    displayName: 
-    model: {fileID: -7826376813935619997, guid: e03c31839c21b4548956e0e8cd5fa5cc, type: 3}
-    useRaceColors: 0
-  - key: pista-corba-30
-    file: Assets/ALUMNAT/Models/pista-corba-30.glb
-    displayName: 
-    model: {fileID: 3233991772958571624, guid: e2f171d16bb064378b2f8f7f91ec7e1d, type: 3}
-    useRaceColors: 0
-  - key: pista-corba-45
-    file: Assets/ALUMNAT/Models/pista-corba-45.glb
-    displayName: 
-    model: {fileID: 2149356737709878743, guid: d8badf1c229e944ec9a40adc3dbd2d46, type: 3}
-    useRaceColors: 0
-  - key: pista-corba-90
-    file: Assets/ALUMNAT/Models/pista-corba-90.glb
-    displayName: 
-    model: {fileID: 4352577394752327011, guid: f78a651c05c2b44bc9f4ce8fb896b57f, type: 3}
-    useRaceColors: 0
-  - key: pista-pujada
-    file: Assets/ALUMNAT/Models/pista-pujada.glb
-    displayName: 
-    model: {fileID: 405158799063438843, guid: 1bcd7eb99bd4e4750aba7b0e2bb6a2f9, type: 3}
-    useRaceColors: 0
-  - key: pista-recta-llarga
-    file: Assets/ALUMNAT/Models/pista-recta-llarga.glb
-    displayName: 
-    model: {fileID: -334422103696148455, guid: 0e5d5a8f524c04f8caf0571451885aae, type: 3}
-    useRaceColors: 0
-  - key: pista-recta
-    file: Assets/ALUMNAT/Models/pista-recta.glb
-    displayName: 
-    model: {fileID: 7944579267787492382, guid: f3b57774550774a76baa7c0c6f50bb39, type: 3}
-    useRaceColors: 0
-  - key: pista-salt
-    file: Assets/ALUMNAT/Models/pista-salt.glb
-    displayName: 
-    model: {fileID: 5003943226072511620, guid: a73c5e8bfacf8453e80f5a97fec9022a, type: 3}
-    useRaceColors: 0
-  - key: pista-sortida
-    file: Assets/ALUMNAT/Models/pista-sortida.glb
-    displayName: 
-    model: {fileID: -3640593722558667007, guid: c8a5ea62bc012462495e353d3557c9bf, type: 3}
-    useRaceColors: 0
   - key: regal
-    file: Assets/ALUMNAT/Models/regal.glb
+    file: Assets/ALUMNAT/OBJECTES/regal.glb
     displayName: 
     model: {fileID: -8731732735765237062, guid: f4f58c097175e4d3e8fb7c004a0a9c8e, type: 3}
     useRaceColors: 0
   - key: tio-pista
-    file: Assets/ALUMNAT/Models/tio-pista.glb
+    file: Assets/ALUMNAT/OBJECTES/tio-pista.glb
     displayName: 
     model: {fileID: 2737576033364734383, guid: 31177cb0cadd043e4b18c75d8e9a6462, type: 3}
     useRaceColors: 0
+  - key: conductor-08
+    file: Assets/ALUMNAT/PERSONATGES/conductor-08.glb
+    displayName: 
+    model: {fileID: 844899315482466166, guid: 02ef8c4d04774053ad45e502782c8d0f, type: 3}
+    useRaceColors: 0
+  - key: conductor-caganer
+    file: Assets/ALUMNAT/PERSONATGES/conductor-caganer.glb
+    displayName: 
+    model: {fileID: 3943755849879390556, guid: 8fa461b8d346943faa389a1b98e79fa9, type: 3}
+    useRaceColors: 0
+  - key: conductor-elf
+    file: Assets/ALUMNAT/PERSONATGES/conductor-elf.glb
+    displayName: 
+    model: {fileID: -3847302083720429759, guid: 0ef51e66a992d43f580e94d6b6fb4a79, type: 3}
+    useRaceColors: 0
+  - key: conductor-mare-noel
+    file: Assets/ALUMNAT/PERSONATGES/conductor-mare-noel.glb
+    displayName: 
+    model: {fileID: 6211167660583680393, guid: d91b6fb22d6f9451d802179096cb2117, type: 3}
+    useRaceColors: 0
+  - key: conductor-ninot-de-neu
+    file: Assets/ALUMNAT/PERSONATGES/conductor-ninot-de-neu.glb
+    displayName: 
+    model: {fileID: -392961807834896217, guid: 79436de7207d04ac1824c633b9024bfc, type: 3}
+    useRaceColors: 0
+  - key: conductor-pare-noel
+    file: Assets/ALUMNAT/PERSONATGES/conductor-pare-noel.glb
+    displayName: 
+    model: {fileID: 379666754113386044, guid: 056fdfec3cb244e14beb6166529ad0b0, type: 3}
+    useRaceColors: 0
+  - key: conductor-rei-melcior
+    file: Assets/ALUMNAT/PERSONATGES/conductor-rei-melcior.glb
+    displayName: 
+    model: {fileID: -5416762757800718154, guid: 19c2c79e174a14b81afb38042f574c3a, type: 3}
+    useRaceColors: 0
+  - key: conductor-tio
+    file: Assets/ALUMNAT/PERSONATGES/conductor-tio.glb
+    displayName: 
+    model: {fileID: 403763366081760086, guid: f4254c66edff945d9b8e0773f95afd06, type: 3}
+    useRaceColors: 0
+  - key: pista-baixada
+    file: Assets/SantaDrift/Circuits/Peces/pista-baixada.glb
+    displayName: 
+    model: {fileID: 9009621672029999079, guid: a617e044becb14b099632eeff0022f61, type: 3}
+    useRaceColors: 0
+  - key: pista-bifurcacio
+    file: Assets/SantaDrift/Circuits/Peces/pista-bifurcacio.glb
+    displayName: 
+    model: {fileID: -7826376813935619997, guid: e03c31839c21b4548956e0e8cd5fa5cc, type: 3}
+    useRaceColors: 0
+  - key: pista-bifurcacio-gorja
+    file: Assets/SantaDrift/Circuits/Peces/pista-bifurcacio-gorja.glb
+    displayName: 
+    model: {fileID: 8173733074360190375, guid: 22fb07431975446e7a8c795fd00946f6, type: 3}
+    useRaceColors: 0
+  - key: pista-corba-30
+    file: Assets/SantaDrift/Circuits/Peces/pista-corba-30.glb
+    displayName: 
+    model: {fileID: 3233991772958571624, guid: e2f171d16bb064378b2f8f7f91ec7e1d, type: 3}
+    useRaceColors: 0
+  - key: pista-corba-45
+    file: Assets/SantaDrift/Circuits/Peces/pista-corba-45.glb
+    displayName: 
+    model: {fileID: 2149356737709878743, guid: d8badf1c229e944ec9a40adc3dbd2d46, type: 3}
+    useRaceColors: 0
+  - key: pista-corba-90
+    file: Assets/SantaDrift/Circuits/Peces/pista-corba-90.glb
+    displayName: 
+    model: {fileID: 4352577394752327011, guid: f78a651c05c2b44bc9f4ce8fb896b57f, type: 3}
+    useRaceColors: 0
+  - key: pista-pujada
+    file: Assets/SantaDrift/Circuits/Peces/pista-pujada.glb
+    displayName: 
+    model: {fileID: 405158799063438843, guid: 1bcd7eb99bd4e4750aba7b0e2bb6a2f9, type: 3}
+    useRaceColors: 0
+  - key: pista-recta
+    file: Assets/SantaDrift/Circuits/Peces/pista-recta.glb
+    displayName: 
+    model: {fileID: 7944579267787492382, guid: f3b57774550774a76baa7c0c6f50bb39, type: 3}
+    useRaceColors: 0
+  - key: pista-recta-llarga
+    file: Assets/SantaDrift/Circuits/Peces/pista-recta-llarga.glb
+    displayName: 
+    model: {fileID: -334422103696148455, guid: 0e5d5a8f524c04f8caf0571451885aae, type: 3}
+    useRaceColors: 0
+  - key: pista-salt
+    file: Assets/SantaDrift/Circuits/Peces/pista-salt.glb
+    displayName: 
+    model: {fileID: 5003943226072511620, guid: a73c5e8bfacf8453e80f5a97fec9022a, type: 3}
+    useRaceColors: 0
+  - key: pista-sortida
+    file: Assets/SantaDrift/Circuits/Peces/pista-sortida.glb
+    displayName: 
+    model: {fileID: -3640593722558667007, guid: c8a5ea62bc012462495e353d3557c9bf, type: 3}
+    useRaceColors: 0
+  extraAnimals: []
   mapPrefabs:
   - key: basto-tio
-    file: Assets/ALUMNAT/Mapa/Comu/basto-tio.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/Comu/basto-tio.prefab
     displayName: 
     model: {fileID: 678090235299383615, guid: 927dcfa4c97a64bac836a250d4eb63b1, type: 3}
     useRaceColors: 0
   - key: bola-projectil
-    file: Assets/ALUMNAT/Mapa/Comu/bola-projectil.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/Comu/bola-projectil.prefab
     displayName: 
     model: {fileID: 7664696460840538758, guid: 323d409c6c2324fc39b5593fbb08ae09, type: 3}
     useRaceColors: 0
   - key: caravana-baltasar
-    file: Assets/ALUMNAT/Mapa/Comu/caravana-baltasar.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/Comu/caravana-baltasar.prefab
     displayName: 
     model: {fileID: 437628375023314268, guid: e129ebe5401c546e5a6ff111aeaa4a04, type: 3}
     useRaceColors: 0
   - key: caravana-gaspar
-    file: Assets/ALUMNAT/Mapa/Comu/caravana-gaspar.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/Comu/caravana-gaspar.prefab
     displayName: 
     model: {fileID: 3806117473816545971, guid: 2f1203a2142164be1b5480875af65202, type: 3}
     useRaceColors: 0
   - key: caravana-melcior
-    file: Assets/ALUMNAT/Mapa/Comu/caravana-melcior.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/Comu/caravana-melcior.prefab
     displayName: 
     model: {fileID: 8670256176928615624, guid: 3de641de7c8754919952392d577d7e95, type: 3}
     useRaceColors: 0
   - key: feix-anella
-    file: Assets/ALUMNAT/Mapa/Comu/feix-anella.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/Comu/feix-anella.prefab
     displayName: 
     model: {fileID: 3816978776467093840, guid: d5c2c08cfc5bd4388abe57f1beadafe2, type: 3}
     useRaceColors: 0
   - key: gel
-    file: Assets/ALUMNAT/Mapa/Comu/gel.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/Comu/gel.prefab
     displayName: 
     model: {fileID: 3896769867926673699, guid: 98133611bfb984c349ea9b56a76e6176, type: 3}
     useRaceColors: 0
   - key: linia-meta
-    file: Assets/ALUMNAT/Mapa/Comu/linia-meta.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/Comu/linia-meta.prefab
     displayName: 
     model: {fileID: 1216404392076353990, guid: 1b87d00bebb6446a5b0017e824878f30, type: 3}
     useRaceColors: 0
   - key: muntanyes
-    file: Assets/ALUMNAT/Mapa/Comu/muntanyes.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/Comu/muntanyes.prefab
     displayName: 
     model: {fileID: 5351740907603136420, guid: 6acb7e2882fa941b7914981d959decf3, type: 3}
     useRaceColors: 0
   - key: neu-fonda
-    file: Assets/ALUMNAT/Mapa/Comu/neu-fonda.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/Comu/neu-fonda.prefab
     displayName: 
     model: {fileID: 6399608860702906392, guid: 86e3e436a68b94383ba296cd68346e03, type: 3}
     useRaceColors: 0
   - key: pal-avis
-    file: Assets/ALUMNAT/Mapa/Comu/pal-avis.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/Comu/pal-avis.prefab
     displayName: 
     model: {fileID: 8330703967739836905, guid: 06e62e807639f41d1ad1f2e34b06a725, type: 3}
     useRaceColors: 0
   - key: pas-bola-de-neu
-    file: Assets/ALUMNAT/Mapa/Comu/pas-bola-de-neu.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/Comu/pas-bola-de-neu.prefab
     displayName: 
     model: {fileID: 7228480489317931513, guid: c44f6692f7a1a468a89d1ab3ac204560, type: 3}
     useRaceColors: 0
   - key: pessebre
-    file: Assets/ALUMNAT/Mapa/Comu/pessebre.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/Comu/pessebre.prefab
     displayName: 
     model: {fileID: 6313375214251259190, guid: 00abc1eecd3674730b29b06f9dde2acb, type: 3}
     useRaceColors: 0
   - key: terra
-    file: Assets/ALUMNAT/Mapa/Comu/terra.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/Comu/terra.prefab
     displayName: 
     model: {fileID: 2665394096847184249, guid: 8691baa9b703943b18e9ec7ac5883562, type: 3}
     useRaceColors: 0
   - key: bosc-dels-rens-bifurcacions
-    file: Assets/ALUMNAT/Mapa/bosc-dels-rens/bosc-dels-rens-bifurcacions.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/bosc-dels-rens/bosc-dels-rens-bifurcacions.prefab
     displayName: 
     model: {fileID: 6386665453332904286, guid: 77f5648782b70487287f128ec974d973, type: 3}
     useRaceColors: 0
   - key: bosc-dels-rens-calcada
-    file: Assets/ALUMNAT/Mapa/bosc-dels-rens/bosc-dels-rens-calcada.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/bosc-dels-rens/bosc-dels-rens-calcada.prefab
     displayName: 
     model: {fileID: 7730953205933509645, guid: c1100aa90e7e34a669e5e3c60df9a401, type: 3}
     useRaceColors: 0
   - key: bosc-dels-rens-cartells
-    file: Assets/ALUMNAT/Mapa/bosc-dels-rens/bosc-dels-rens-cartells.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/bosc-dels-rens/bosc-dels-rens-cartells.prefab
     displayName: 
     model: {fileID: 4392050356640403869, guid: 507a1a35f42784f07bb33cfec98fb166, type: 3}
     useRaceColors: 0
   - key: bosc-dels-rens-garlandes
-    file: Assets/ALUMNAT/Mapa/bosc-dels-rens/bosc-dels-rens-garlandes.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/bosc-dels-rens/bosc-dels-rens-garlandes.prefab
     displayName: 
     model: {fileID: 2747056652388141934, guid: 9a9dd4ba3595a4fb48b6b5d64e1f0be1, type: 3}
     useRaceColors: 0
   - key: bosc-dels-rens-marges
-    file: Assets/ALUMNAT/Mapa/bosc-dels-rens/bosc-dels-rens-marges.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/bosc-dels-rens/bosc-dels-rens-marges.prefab
     displayName: 
     model: {fileID: 3452494101476517175, guid: d7bcf614d54594e22bcb33a833d4f470, type: 3}
     useRaceColors: 0
   - key: bosc-dels-rens-salts
-    file: Assets/ALUMNAT/Mapa/bosc-dels-rens/bosc-dels-rens-salts.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/bosc-dels-rens/bosc-dels-rens-salts.prefab
     displayName: 
     model: {fileID: 9097291060829317155, guid: cabb22422f097465e977d6a7a9b53f9a, type: 3}
     useRaceColors: 0
   - key: bosc-dels-rens-viaductes
-    file: Assets/ALUMNAT/Mapa/bosc-dels-rens/bosc-dels-rens-viaductes.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/bosc-dels-rens/bosc-dels-rens-viaductes.prefab
     displayName: 
     model: {fileID: 7967753995562038471, guid: 1f2a81b2625a640cc8dd461f3f8505c2, type: 3}
     useRaceColors: 0
   - key: poble-de-nadal-bifurcacions
-    file: Assets/ALUMNAT/Mapa/poble-de-nadal/poble-de-nadal-bifurcacions.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/poble-de-nadal/poble-de-nadal-bifurcacions.prefab
     displayName: 
     model: {fileID: 7234693008795900790, guid: d24e80103ac9b46aaa3c80363c3be18e, type: 3}
     useRaceColors: 0
   - key: poble-de-nadal-calcada
-    file: Assets/ALUMNAT/Mapa/poble-de-nadal/poble-de-nadal-calcada.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/poble-de-nadal/poble-de-nadal-calcada.prefab
     displayName: 
     model: {fileID: 3284444618105526654, guid: 21714d9de76c4442f91f98614c2f93b9, type: 3}
     useRaceColors: 0
   - key: poble-de-nadal-cartells
-    file: Assets/ALUMNAT/Mapa/poble-de-nadal/poble-de-nadal-cartells.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/poble-de-nadal/poble-de-nadal-cartells.prefab
     displayName: 
     model: {fileID: 2421783183515108194, guid: 344bafd9bdca54f76aefa2326f99afeb, type: 3}
     useRaceColors: 0
   - key: poble-de-nadal-garlandes
-    file: Assets/ALUMNAT/Mapa/poble-de-nadal/poble-de-nadal-garlandes.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/poble-de-nadal/poble-de-nadal-garlandes.prefab
     displayName: 
     model: {fileID: 8236301028635597580, guid: 2e6e2bd87b4104a76a0aa876544afc66, type: 3}
     useRaceColors: 0
   - key: poble-de-nadal-marges
-    file: Assets/ALUMNAT/Mapa/poble-de-nadal/poble-de-nadal-marges.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/poble-de-nadal/poble-de-nadal-marges.prefab
     displayName: 
     model: {fileID: 1981683180870182487, guid: 19534d964eff345648d50a96a4da384b, type: 3}
     useRaceColors: 0
   - key: poble-de-nadal-salts
-    file: Assets/ALUMNAT/Mapa/poble-de-nadal/poble-de-nadal-salts.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/poble-de-nadal/poble-de-nadal-salts.prefab
     displayName: 
     model: {fileID: 3085357195076662222, guid: 673090e4551ab499e8c19848cab7de3a, type: 3}
     useRaceColors: 0
   - key: poble-de-nadal-viaductes
-    file: Assets/ALUMNAT/Mapa/poble-de-nadal/poble-de-nadal-viaductes.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/poble-de-nadal/poble-de-nadal-viaductes.prefab
     displayName: 
     model: {fileID: 1108256812602689718, guid: 24b1cf5caa1e840af957ac56be1ec1eb, type: 3}
     useRaceColors: 0
   - key: viaducte-polar-bifurcacions
-    file: Assets/ALUMNAT/Mapa/viaducte-polar/viaducte-polar-bifurcacions.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/viaducte-polar/viaducte-polar-bifurcacions.prefab
     displayName: 
     model: {fileID: 6494176399329287494, guid: f3d86c169e3f24accbf7262fcae053bc, type: 3}
     useRaceColors: 0
   - key: viaducte-polar-calcada
-    file: Assets/ALUMNAT/Mapa/viaducte-polar/viaducte-polar-calcada.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/viaducte-polar/viaducte-polar-calcada.prefab
     displayName: 
     model: {fileID: 1168758451680953419, guid: 53891fc3569ca4fe0928ff5bf3feb0a6, type: 3}
     useRaceColors: 0
   - key: viaducte-polar-cartells
-    file: Assets/ALUMNAT/Mapa/viaducte-polar/viaducte-polar-cartells.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/viaducte-polar/viaducte-polar-cartells.prefab
     displayName: 
     model: {fileID: 4161421481428171704, guid: 86fbdc46b430846d49e772d0bd0dea7f, type: 3}
     useRaceColors: 0
   - key: viaducte-polar-garlandes
-    file: Assets/ALUMNAT/Mapa/viaducte-polar/viaducte-polar-garlandes.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/viaducte-polar/viaducte-polar-garlandes.prefab
     displayName: 
     model: {fileID: 8438873678281470499, guid: 7e26e34817c26491197019dfc4d723ab, type: 3}
     useRaceColors: 0
   - key: viaducte-polar-marges
-    file: Assets/ALUMNAT/Mapa/viaducte-polar/viaducte-polar-marges.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/viaducte-polar/viaducte-polar-marges.prefab
     displayName: 
     model: {fileID: 6582099055996471500, guid: 1883fb4b246954d688c42a3e781a46e4, type: 3}
     useRaceColors: 0
   - key: viaducte-polar-salts
-    file: Assets/ALUMNAT/Mapa/viaducte-polar/viaducte-polar-salts.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/viaducte-polar/viaducte-polar-salts.prefab
     displayName: 
     model: {fileID: 3547852639626611195, guid: acb05cf27cd7a4bff9ab2a343f225e0e, type: 3}
     useRaceColors: 0
   - key: viaducte-polar-viaductes
-    file: Assets/ALUMNAT/Mapa/viaducte-polar/viaducte-polar-viaductes.prefab
+    file: Assets/SantaDrift/Circuits/Mapa/viaducte-polar/viaducte-polar-viaductes.prefab
     displayName: 
     model: {fileID: 3939058056276783975, guid: 9e9409a506b484f0fbfcf79b328d4ef2, type: 3}
     useRaceColors: 0
@@ -644,10 +645,10 @@ MonoBehaviour:
     image: {fileID: 2800000, guid: 08cb1c0c5a3b2494f9565dca52149e04, type: 3}
   circuits:
   - key: exemple-eses
-    file: Assets/ALUMNAT/Circuits/exemple-eses.json
+    file: Assets/SantaDrift/Circuits/Tracats/exemple-eses.json
     text: {fileID: 4900000, guid: acb0a939d6158ba4a8689e3c8d31290e, type: 3}
   - key: exemple-rectangle
-    file: Assets/ALUMNAT/Circuits/exemple-rectangle.json
+    file: Assets/SantaDrift/Circuits/Tracats/exemple-rectangle.json
     text: {fileID: 4900000, guid: cb6211120da0ca24a906fce13f882dbb, type: 3}
   uiStyle: {fileID: 7433441132597879392, guid: fdc793754b1a2425c98075b49da40bde, type: 3}
   titleFont: {fileID: 12800000, guid: d4c43132cdfa2441eb6eb2864056912e, type: 3}

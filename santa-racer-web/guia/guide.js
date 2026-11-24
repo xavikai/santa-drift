@@ -330,7 +330,7 @@ function setupMission() {
   get('models-title').textContent = isAnimal ? 'El teu animal' : 'El teu personatge';
   get('mission-model').textContent = mission.model;
   get('ui-title').textContent = 'Les teves peces de la UI';
-  get('mission-model-folder').textContent = `Assets/ALUMNAT/Models/${isAnimal ? 'Animals' : 'Personatges'}`;
+  get('mission-model-folder').textContent = `Assets/ALUMNAT/${isAnimal ? 'ANIMALS' : 'PERSONATGES'}`;
   get('character-step').hidden = get('mission-delivery-txt').hidden = isAnimal;
   setupModels([assignedModel], mission.model);
   setupInterface(uiRows, true);

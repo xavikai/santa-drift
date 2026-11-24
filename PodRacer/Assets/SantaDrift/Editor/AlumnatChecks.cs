@@ -38,6 +38,7 @@ public static class AlumnatChecks
         foreach (var key in new[] { "animal-ren", "conductor-pare-noel", "conductor-08", "trineu-classic", "regal", "anella-vent", "avet" })
             test.models.Add(new AlumnatCatalog.ModelEntry { key = key, model = Ref(key), file = key });
         Check(test.models.All(m => m.model), "reference models load as prefabs");
+        test.extraAnimals.Add(new AlumnatCatalog.ModelEntry { key = "extra-animal", model = ren, displayName = "Animal de prova" });
         Models.UseCatalog(test);
         var world = new G.Node3D { Name = "Alumnat checks" }; world.Enter();
         try
@@ -58,6 +59,17 @@ public static class AlumnatChecks
             var rest = leg.localRotation;
             team.Animate(.25f, 20, false, false);
             Check(Quaternion.Angle(rest, leg.localRotation) > 2, "student reindeer legs are animated by the game");
+            var appearance = new GarageConfig();
+            appearance.Cycle(GarageConfig.AnimalField, -1);
+            int animal = appearance.Values[GarageConfig.AnimalField];
+            Check(animal == 3 && GarageConfig.OptionName(GarageConfig.AnimalField, animal) == "Animal de prova",
+                "an imported animal is added to the garage selector");
+            team.SetStyle(animal, Art.Red);
+            var animals = team.Go.GetComponentsInChildren<Transform>(true).Where(t => t.name == "extra-animal").ToArray();
+            Check(animals.Length == 2 && animals.All(t => t.GetComponentInChildren<Renderer>().sharedMaterial ==
+                  ren.GetComponentInChildren<Renderer>().sharedMaterial), "both custom animals use their original materials");
+            appearance.Cycle(GarageConfig.AnimalField, 1);
+            Check(appearance.Values[GarageConfig.AnimalField] == 0, "animal selector wraps to the original reindeer");
             // Conductor amb rig dins del trineu de l'alumnat.
             var sleigh = SantaDrift.Art.Sleigh(world, SantaDrift.Art.Red, 0, 0, 0);
             var rig = Rigs.Get(sleigh);
@@ -85,10 +97,14 @@ public static class AlumnatChecks
             Models.UseCatalog(null); Models.Reload();
             UnityEngine.Object.DestroyImmediate(test);
         }
-        // Circuits del constructor (els exemples d'Assets/ALUMNAT/Circuits).
+        Check(Circuits.Kit.PieceSlots.All(key => Slot.Find(key) == null && catalog.Model(key)),
+            "circuit panels have internal models and are absent from the student list");
+        Check(catalog.MapPrefab("bosc-dels-rens-calcada") && catalog.MapPrefab("poble-de-nadal-calcada") &&
+              catalog.MapPrefab("viaducte-polar-calcada"), "the three original circuits load their road prefabs");
+        // Traçats desats amb el constructor de circuits.
         SantaDrift.Circuits.CircuitPlan.Use(null);
         int custom = SantaDrift.Circuits.CircuitPlan.Loaded.Count;
-        Check(custom >= 1, $"student circuits loaded ({custom})");
+        Check(custom >= 1, $"saved circuits loaded ({custom})");
         Check(SantaDrift.SnowTrack.CircuitCount == 3 + custom, "custom circuits listed after the three original ones");
         // Comprovador: el ren de referència ha de passar sense errors.
         var lines = AlumnatValidator.Run(out var report);

@@ -4,9 +4,13 @@ Obre el projecte PodRacer amb Unity 6000.6.10f1. Treballa dins d'Assets/ALUMNAT.
 Unity actualitza el catàleg quan importes, canvies o esborres un fitxer.
 Després de fer un canvi, surt de Play i torna-hi a entrar.
 
-Models · 8 personatges i 3 animals
+Models 3D
+  PERSONATGES: els vuit conductors.
+  ANIMALS: els animals de tir. Un GLB amb nom propi, com ara animal-guineu.glb, afegeix una opció al garatge.
+  MODELS: trineus, ornaments i paleta.
+  OBJECTES: regals, obstacles i decorat independent.
   Obre el QR de la teva carta per veure el model i els PNG assignats.
-  Desa el GLB amb el patró curs-cognom-nom-peça.glb a Models/Personatges o Models/Animals.
+  Desa el GLB amb el patró curs-cognom-nom-peça.glb al costat del model de partida.
   Mantén el sufix de la referència, l'esquelet i les mides. Fes servir la paleta oficial.
   Per a un personatge, desa-hi també el TXT amb el mateix nom base que el GLB i el nom del garatge en una línia.
 

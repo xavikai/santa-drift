@@ -244,8 +244,8 @@ public partial class Race : Node3D
         if (key.PhysicalKeycode == Key.C) { Appearance.Cycle(1,1);Appearance.Apply(Player); }
         if(key.PhysicalKeycode==Key.V)
         {
-            Appearance.Cycle(5,1);Appearance.Apply(Player);
-            Toast(Player.AnimalKind==2?"EQUIP DE CAMELLS":Player.UsesDogs?"EQUIP DE HUSKIES":"EQUIP DE RENS",1);
+            Appearance.Cycle(GarageConfig.AnimalField,1);Appearance.Apply(Player);
+            Toast(GarageConfig.OptionName(GarageConfig.AnimalField, Player.AnimalKind).ToUpperInvariant(),1);
         }
     }
     private void Recover()

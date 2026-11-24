@@ -20,6 +20,7 @@ public sealed class AlumnatCatalog : U.ScriptableObject
 
     public U.Texture2D palette;
     public List<ModelEntry> models = new();
+    public List<ModelEntry> extraAnimals = new();
     public List<ModelEntry> mapPrefabs = new();
     public List<ImageEntry> images = new();
     public List<TextEntry> circuits = new();

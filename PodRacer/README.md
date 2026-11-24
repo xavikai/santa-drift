@@ -38,17 +38,21 @@ Obre aquesta carpeta a Unity Hub amb Unity **6000.6.10f1** i el mòdul WebGL. Pe
 | Carpeta | Què s'hi pot editar |
 | --- | --- |
 | `Assets/ALUMNAT/UI` | Imatges del menú, sales, garatge, HUD, controls tàctils, pausa i resultats, full d'estil i tipografies. |
-| `Assets/ALUMNAT/Models/Personatges` | Els vuit GLB de partida dels personatges. |
-| `Assets/ALUMNAT/Models/Animals` | Els tres GLB de partida dels animals. |
+| `Assets/ALUMNAT/MODELS` | Trineus, ornaments i paleta. |
+| `Assets/ALUMNAT/PERSONATGES` | Els vuit GLB de partida dels personatges. |
+| `Assets/ALUMNAT/ANIMALS` | Els tres animals de partida i els GLB o glTF dels animals nous. |
+| `Assets/ALUMNAT/OBJECTES` | Regals, obstacles i decorat independent. |
 
 Obre el QR de la teva carta per consultar les teves peces. Afegeix el GLB amb el nom `curs-cognom-nom-peça.glb` a la carpeta del model de partida. A `UI`, substitueix els PNG assignats mantenint-ne el nom i les dimensions. Unity incorpora els fitxers al catàleg quan els detecta. Torna a prémer **Play** després de cada canvi.
 
 
-El garatge té tres selectors, **Personatge**, **Trineu** i **Animal**. El circuit local es tria al menú principal. Els models de partida d’aquests selectors són a les subcarpetes `Personatges`, `Trineus` i `Animals` de `Assets/ALUMNAT/Models`.
+El garatge té tres selectors, **Personatge**, **Trineu** i **Animal**. El circuit local es tria al menú principal. Les peces de pista, els prefabs del mapa i els traçats són recursos interns a `Assets/SantaDrift/Circuits`.
 
-Exporta el trineu complet, amb la carrosseria, els patins i els ornaments, en un sol GLB. Fes servir el sufix `trineu-classic`, `trineu-esportiu` o `trineu-caramel` i desa'l a `Assets/ALUMNAT/Models/Trineus`. El joc conserva la geometria i els colors dels lliuraments amb prefix. Els trineus de partida fan servir els colors del corredor a les caselles reservades de la paleta.
+Per afegir un animal, desa un GLB o glTF amb un nom propi a `Assets/ALUMNAT/ANIMALS`, per exemple `animal-guineu.glb`. Unity l’incorpora al selector **Animal** amb el nom del fitxer. En una partida en línia veuràs el teu animal nou i els altres jugadors el veuran com una parella de rens.
 
-Per triar el nom d'un personatge, desa un `.txt` amb el mateix nom base que el seu `.glb` a `Assets/ALUMNAT/Models/Personatges`. Escriu el nom en una sola línia, fins a 32 caràcters. El sufix del GLB determina quin lloc ocupa el model al garatge. La [guia de l'alumnat](https://santa-drift-racer.pages.dev/guia/) pot generar el TXT.
+Exporta el trineu complet, amb la carrosseria, els patins i els ornaments, en un sol GLB. Fes servir el sufix `trineu-classic`, `trineu-esportiu` o `trineu-caramel` i desa'l a `Assets/ALUMNAT/MODELS/Trineus`. El joc conserva la geometria i els colors dels lliuraments amb prefix. Els trineus de partida fan servir els colors del corredor a les caselles reservades de la paleta.
+
+Per triar el nom d'un personatge, desa un `.txt` amb el mateix nom base que el seu `.glb` a `Assets/ALUMNAT/PERSONATGES`. Escriu el nom en una sola línia, fins a 32 caràcters. El sufix del GLB determina quin lloc ocupa el model al garatge. La [guia de l'alumnat](https://santa-drift-racer.pages.dev/guia/) pot generar el TXT.
 
 Per provar la interfície, executa **Santa Drift › Alumnat › Proves de la interfície**. Unity obre l'escena `ProvesUI`. Prem **Play**, selecciona una pantalla a la finestra de proves i comprova el resultat a **Game**. Si modifiques un PNG, surt de Play i torna-hi a entrar.
 

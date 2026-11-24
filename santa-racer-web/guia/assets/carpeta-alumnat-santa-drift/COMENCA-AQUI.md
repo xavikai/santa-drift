@@ -40,7 +40,7 @@ Per provar un trineu propi, exporta la carrosseria, els patins i els ornaments e
 
 Obre el projecte `PodRacer` amb Unity **6000.6.10f1**.
 
-1. Desa el GLB a `Assets/ALUMNAT/Models/Personatges` o `Assets/ALUMNAT/Models/Animals`, al costat del model de partida. Si fas un personatge, desa el TXT al costat del GLB. Substitueix els PNG assignats a `Assets/ALUMNAT/UI`, amb el mateix nom i les mateixes dimensions.
+1. Desa el GLB a `Assets/ALUMNAT/PERSONATGES` o `Assets/ALUMNAT/ANIMALS`, al costat del model de partida. Si fas un personatge, desa el TXT al costat del GLB. Substitueix els PNG assignats a `Assets/ALUMNAT/UI`, amb el mateix nom i les mateixes dimensions.
 2. Executa **Santa Drift › Alumnat › Comprova els assets**. Revisa els avisos i corregeix els errors. Busca els personatges i els animals al garatge.
 3. Obre **Santa Drift › Alumnat › Proves de la interfície** i prem **Play**. Tria la pantalla i mira-la a la pestanya **Game**. Pots activar els controls tàctils. Quan canviïs un PNG, surt de Play i torna-hi a entrar.
    Per a la carta del control d’alçada, tria **Cursa · HUD** i prova els quatre estats del selector **Resistència de vol**. Tria **En joc** per veure l’evolució de la càrrega mentre jugues.

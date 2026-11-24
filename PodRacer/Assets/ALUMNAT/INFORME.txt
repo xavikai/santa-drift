@@ -1,4 +1,4 @@
-Comprovació dels assets de l'alumnat · 23/11/2026 13:35
+Comprovació dels assets de l'alumnat · 24/11/2026 09:14
 Errors: 0 · Avisos: 4
 
 animal-camell.glb
@@ -21,56 +21,6 @@ animal-ren.glb
   OK     960 triangles (màxim 1200).
   OK     Material amb la paleta oficial.
   OK     Esquelet correcte (8 ossos).
-
-conductor-caganer.glb
-  OK     Peça: Caganer (conductor-caganer).
-  OK     Alçada 1.77 m (referència 1.77 m).
-  OK     992 triangles (màxim 1500).
-  OK     Material amb la paleta oficial.
-  OK     Esquelet correcte (5 ossos).
-
-conductor-elf.glb
-  OK     Peça: Elf del bosc (conductor-elf).
-  OK     Alçada 1.84 m (referència 1.84 m).
-  OK     948 triangles (màxim 1500).
-  OK     Material amb la paleta oficial.
-  OK     Esquelet correcte (5 ossos).
-
-conductor-mare-noel.glb
-  OK     Peça: Mare Noel (conductor-mare-noel).
-  OK     Alçada 1.84 m (referència 1.84 m).
-  OK     1200 triangles (màxim 1500).
-  OK     Material amb la paleta oficial.
-  OK     Esquelet correcte (5 ossos).
-
-conductor-ninot-de-neu.glb
-  OK     Peça: Ninot de neu (conductor-ninot-de-neu).
-  OK     Alçada 1.69 m (referència 1.69 m).
-  OK     584 triangles (màxim 1500).
-  OK     Material amb la paleta oficial.
-  OK     Esquelet correcte (5 ossos).
-
-conductor-pare-noel.glb
-  OK     Peça: Pare Noel (conductor-pare-noel).
-  OK     Alçada 1.84 m (referència 1.84 m).
-  OK     1028 triangles (màxim 1500).
-  OK     Material amb la paleta oficial.
-  OK     Esquelet correcte (5 ossos).
-
-conductor-rei-melcior.glb
-  OK     Peça: Rei Melcior (conductor-rei-melcior).
-  OK     Alçada 1.67 m (referència 1.68 m).
-  OK     1044 triangles (màxim 1500).
-  OK     Material amb la paleta oficial.
-  OK     Esquelet correcte (5 ossos).
-
-conductor-tio.glb
-  OK     Peça: Tió (conductor-tio).
-  OK     Alçada 1.20 m (referència 1.20 m).
-  OK     880 triangles (màxim 1500).
-  OK     Material amb la paleta oficial.
-  AVÍS   Ossos opcionals que no hi són (aquelles parts no es mouran): bras.L, bras.R
-  OK     Esquelet correcte (3 ossos).
 
 trineu-caramel.glb
   OK     Peça: Trineu bastó de caramel (trineu-caramel).
@@ -165,72 +115,6 @@ ninot-obstacle.glb
   OK     480 triangles (màxim 600).
   OK     Material amb la paleta oficial.
 
-pista-baixada.glb
-  OK     Peça: Panell: baixada (pista-baixada).
-  OK     Panell de peça de circuit: 51 x 61 m, fins a 14.2 m d'alçada. Recorda deixar lliure la calçada.
-  OK     480 triangles (màxim 2500).
-  OK     Material amb la paleta oficial.
-
-pista-bifurcacio-gorja.glb
-  OK     Peça: Panell: bifurcació (pont i gorja) (pista-bifurcacio-gorja).
-  OK     Panell de peça de circuit: 69 x 131 m, fins a 9.0 m d'alçada. Recorda deixar lliure la calçada.
-  OK     1564 triangles (màxim 3000).
-  OK     Material amb la paleta oficial.
-
-pista-bifurcacio.glb
-  OK     Peça: Panell: bifurcació (pont i vall) (pista-bifurcacio).
-  OK     Panell de peça de circuit: 69 x 131 m, fins a 9.0 m d'alçada. Recorda deixar lliure la calçada.
-  OK     1564 triangles (màxim 3000).
-  OK     Material amb la paleta oficial.
-
-pista-corba-30.glb
-  OK     Peça: Panell: corba 30° (pista-corba-30).
-  OK     Panell de peça de circuit: 55 x 41 m, fins a 8.2 m d'alçada. Recorda deixar lliure la calçada.
-  OK     292 triangles (màxim 2500).
-  OK     Material amb la paleta oficial.
-
-pista-corba-45.glb
-  OK     Peça: Panell: corba 45° (pista-corba-45).
-  OK     Panell de peça de circuit: 60 x 57 m, fins a 8.2 m d'alçada. Recorda deixar lliure la calçada.
-  OK     372 triangles (màxim 2500).
-  OK     Material amb la paleta oficial.
-
-pista-corba-90.glb
-  OK     Peça: Panell: corba 90° (pista-corba-90).
-  OK     Panell de peça de circuit: 81 x 81 m, fins a 8.2 m d'alçada. Recorda deixar lliure la calçada.
-  OK     644 triangles (màxim 2500).
-  OK     Material amb la paleta oficial.
-
-pista-pujada.glb
-  OK     Peça: Panell: pujada (pista-pujada).
-  OK     Panell de peça de circuit: 51 x 61 m, fins a 14.2 m d'alçada. Recorda deixar lliure la calçada.
-  OK     480 triangles (màxim 2500).
-  OK     Material amb la paleta oficial.
-
-pista-recta-llarga.glb
-  OK     Peça: Panell: recta llarga (pista-recta-llarga).
-  OK     Panell de peça de circuit: 51 x 81 m, fins a 8.2 m d'alçada. Recorda deixar lliure la calçada.
-  OK     608 triangles (màxim 2500).
-  OK     Material amb la paleta oficial.
-
-pista-recta.glb
-  OK     Peça: Panell: recta (pista-recta).
-  OK     Panell de peça de circuit: 51 x 41 m, fins a 8.2 m d'alçada. Recorda deixar lliure la calçada.
-  OK     364 triangles (màxim 2500).
-  OK     Material amb la paleta oficial.
-
-pista-salt.glb
-  OK     Peça: Panell: salt (pista-salt).
-  OK     Panell de peça de circuit: 51 x 61 m, fins a 8.2 m d'alçada. Recorda deixar lliure la calçada.
-  OK     480 triangles (màxim 2500).
-  OK     Material amb la paleta oficial.
-
-pista-sortida.glb
-  OK     Peça: Panell: sortida (pista-sortida).
-  OK     Panell de peça de circuit: 51 x 41 m, fins a 8.2 m d'alçada. Recorda deixar lliure la calçada.
-  OK     364 triangles (màxim 2500).
-  OK     Material amb la paleta oficial.
-
 regal.glb
   OK     Peça: Regal flotant (regal).
   OK     Alçada 1.03 m (referència 1.03 m).
@@ -243,9 +127,66 @@ tio-pista.glb
   OK     640 triangles (màxim 800).
   OK     Material amb la paleta oficial.
 
+conductor-08.glb
+  OK     Peça: Personatge 8 (conductor-08).
+  OK     Alçada 1.84 m (referència 1.84 m).
+  OK     948 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+  OK     Esquelet correcte (5 ossos).
+
+conductor-caganer.glb
+  OK     Peça: Caganer (conductor-caganer).
+  OK     Alçada 1.77 m (referència 1.77 m).
+  OK     992 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+  OK     Esquelet correcte (5 ossos).
+
+conductor-elf.glb
+  OK     Peça: Elf del bosc (conductor-elf).
+  OK     Alçada 1.84 m (referència 1.84 m).
+  OK     948 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+  OK     Esquelet correcte (5 ossos).
+
+conductor-mare-noel.glb
+  OK     Peça: Mare Noel (conductor-mare-noel).
+  OK     Alçada 1.84 m (referència 1.84 m).
+  OK     1200 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+  OK     Esquelet correcte (5 ossos).
+
+conductor-ninot-de-neu.glb
+  OK     Peça: Ninot de neu (conductor-ninot-de-neu).
+  OK     Alçada 1.69 m (referència 1.69 m).
+  OK     584 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+  OK     Esquelet correcte (5 ossos).
+
+conductor-pare-noel.glb
+  OK     Peça: Pare Noel (conductor-pare-noel).
+  OK     Alçada 1.84 m (referència 1.84 m).
+  OK     1028 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+  OK     Esquelet correcte (5 ossos).
+
+conductor-rei-melcior.glb
+  OK     Peça: Rei Melcior (conductor-rei-melcior).
+  OK     Alçada 1.67 m (referència 1.68 m).
+  OK     1044 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+  OK     Esquelet correcte (5 ossos).
+
+conductor-tio.glb
+  OK     Peça: Tió (conductor-tio).
+  OK     Alçada 1.20 m (referència 1.20 m).
+  OK     880 triangles (màxim 1500).
+  OK     Material amb la paleta oficial.
+  AVÍS   Ossos opcionals que no hi són (aquelles parts no es mouran): bras.L, bras.R
+  OK     Esquelet correcte (3 ossos).
+
 avis.png
   OK     Mida 400x88 px.
-  OK     Fons dels avisos (TURBO!, +2 REGALS...).
+  OK     Fons del resum de puntuació al menú d’opcions.
 
 boto-desactivat.png
   OK     Mida 360x108 px.
@@ -381,7 +322,7 @@ icona-avall.png
 
 icona-caganer.png
   OK     Mida 96x96 px.
-  OK     Icona: Caganer del pessebre (HUD).
+  OK     Icona: Caganer trobat (resultats).
 
 icona-dreta.png
   OK     Mida 96x96 px.
@@ -471,6 +412,18 @@ placa.png
   OK     Mida 600x112 px.
   OK     Places dels jugadors a la sala online.
 
+resistencia-vol-carrega-recarregant.png
+  OK     Mida 448x12 px.
+  OK     Càrrega de la barra de resistència de vol · estat recarregant.
+
+resistencia-vol-carrega.png
+  OK     Mida 448x12 px.
+  OK     Càrrega de la barra de resistència de vol.
+
+resistencia-vol-fons.png
+  OK     Mida 448x12 px.
+  OK     Fons de la barra de resistència de vol.
+
 tactil-alcada-boto-premut.png
   OK     Mida 160x96 px.
   OK     Mànec de la barra d'alçada (el que es llisca) · estat premut.
@@ -558,9 +511,3 @@ xip-hover.png
 xip.png
   OK     Mida 240x80 px.
   OK     Interruptors petits del menú (SO, CONTROLS...).
-
-exemple-eses.json
-  OK     Circuit correcte: es pot triar al menú.
-
-exemple-rectangle.json
-  OK     Circuit correcte: es pot triar al menú.

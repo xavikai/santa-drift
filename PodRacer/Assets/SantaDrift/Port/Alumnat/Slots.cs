@@ -57,18 +57,6 @@ public sealed class Slot
         new("caganer-amagat", "Caganer amagat", "Decorat", 1.43f, 800, 250, notes: "Escondit al costat del pessebre. El joc l'escala x1,15"),
         new("arbre-gegant", "Arbre de Nadal gegant", "Decorat", 33.5f, 3000, 600, notes: "Monument del circuit"),
         new("arc-sortida", "Arc de sortida i meta", "Decorat", 6.3f, 1500, 400, notes: "49 m d'ample: els pals a 24 m del centre, a cada costat de la pista. Sota l'arc ha de quedar lliure un pas de 40 m d'ample i 4,5 m d'alt. El joc no hi escriu el rètol: fes-lo al model"),
-        // Panells de les peces del constructor de circuits: tot el que hi ha al voltant de la calçada.
-        new("pista-sortida", "Panell: sortida", "Peces de circuit", 0, 2500, 500, notes: "40 m"),
-        new("pista-recta", "Panell: recta", "Peces de circuit", 0, 2500, 500, notes: "40 m"),
-        new("pista-recta-llarga", "Panell: recta llarga", "Peces de circuit", 0, 2500, 500, notes: "80 m"),
-        new("pista-corba-30", "Panell: corba 30°", "Peces de circuit", 0, 2500, 500, notes: "Corba a l'esquerra; a la dreta es fa servir en mirall"),
-        new("pista-corba-45", "Panell: corba 45°", "Peces de circuit", 0, 2500, 500, notes: "Corba a l'esquerra; a la dreta es fa servir en mirall"),
-        new("pista-corba-90", "Panell: corba 90°", "Peces de circuit", 0, 2500, 500, notes: "Corba a l'esquerra; a la dreta es fa servir en mirall"),
-        new("pista-pujada", "Panell: pujada", "Peces de circuit", 0, 2500, 500, notes: "60 m, puja 6 m"),
-        new("pista-baixada", "Panell: baixada", "Peces de circuit", 0, 2500, 500, notes: "60 m, baixa 6 m"),
-        new("pista-salt", "Panell: salt", "Peces de circuit", 0, 2500, 500, notes: "60 m amb rampa"),
-        new("pista-bifurcacio", "Panell: bifurcació (pont i vall)", "Peces de circuit", 0, 3000, 600, notes: "130 m; la calçada s'eixampla fins a 60 m"),
-        new("pista-bifurcacio-gorja", "Panell: bifurcació (pont i gorja)", "Peces de circuit", 0, 3000, 600, notes: "130 m; la calçada s'eixampla fins a 60 m"),
     };
 
     public static Slot Find(string key) { foreach (var s in All) if (s.Key == key) return s; return null; }

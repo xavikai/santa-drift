@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using SantaDrift.Alumnat;
+using SantaDrift.Circuits;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -14,11 +15,16 @@ namespace SantaDrift.UnityDemo.EditorTools {
 public sealed class AlumnatImport : AssetPostprocessor
 {
     public const string Root = "Assets/ALUMNAT";
-    public const string ModelsFolder = Root + "/Models", UiFolder = Root + "/UI", CircuitsFolder = Root + "/Circuits";
+    public const string UiFolder = Root + "/UI";
+    const string ModelsFolder = Root + "/MODELS", AnimalsFolder = Root + "/ANIMALS";
+    const string CharactersFolder = Root + "/PERSONATGES", ObjectsFolder = Root + "/OBJECTES";
+    static readonly string[] ModelFolders = { AnimalsFolder, ModelsFolder, ObjectsFolder, CharactersFolder };
+    const string CircuitAssetsFolder = "Assets/SantaDrift/Circuits";
+    public const string CircuitsFolder = CircuitAssetsFolder + "/Tracats";
+    const string CircuitModelsFolder = CircuitAssetsFolder + "/Peces", MapFolder = CircuitAssetsFolder + "/Mapa";
     public const string CatalogPath = "Assets/SantaDrift/Resources/AlumnatCatalog.asset";
     public const string PalettePath = ModelsFolder + "/paleta-santa-drift.png";
     const string OriginalPalettePath = "Assets/SantaDrift/Alumnat/paleta-santa-drift.png";
-    public const string MapFolder = Root + "/Mapa";
     public const string SleighsFolder = ModelsFolder + "/Trineus";
 
     void OnPreprocessTexture()
@@ -49,8 +55,9 @@ public sealed class AlumnatImport : AssetPostprocessor
         if (didDomainReload || imported.Concat(deleted).Concat(moved).Concat(movedFrom).Any(UsesCatalog))
         { EditorApplication.delayCall -= RebuildQuiet; EditorApplication.delayCall += RebuildQuiet; }
     }
-    static bool UsesCatalog(string path) => path == Root || path == OriginalPalettePath ||
-        (path.StartsWith(Root + "/", StringComparison.Ordinal) && path != Root + "/INFORME.txt");
+    static bool UsesCatalog(string path) => path == Root || path == OriginalPalettePath || path == CircuitAssetsFolder ||
+        (path.StartsWith(Root + "/", StringComparison.Ordinal) && path != Root + "/INFORME.txt") ||
+        path.StartsWith(CircuitAssetsFolder + "/", StringComparison.Ordinal);
 
     static void RebuildQuiet() => Rebuild();
 
@@ -58,7 +65,18 @@ public sealed class AlumnatImport : AssetPostprocessor
     public static Slot SlotForFile(string path)
     {
         string name = Path.GetFileNameWithoutExtension(path).ToLowerInvariant().Trim();
-        return Slot.All.Where(s => name == s.Key || name.EndsWith("-" + s.Key)).OrderByDescending(s => s.Key.Length).FirstOrDefault();
+        var slots = IsAnimalFile(path) ? Slot.All.Where(slot => slot.Rig == Rig.Animal) : Slot.All;
+        return slots.Where(s => name == s.Key || name.EndsWith("-" + s.Key)).OrderByDescending(s => s.Key.Length).FirstOrDefault();
+    }
+
+    public static bool IsAnimalFile(string path) => path.StartsWith(AnimalsFolder + "/", StringComparison.Ordinal);
+
+    public static string AnimalDisplayName(string path)
+    {
+        string name = Path.GetFileNameWithoutExtension(path);
+        if (name.StartsWith("animal-", StringComparison.OrdinalIgnoreCase)) name = name.Substring("animal-".Length);
+        name = name.Replace('-', ' ').Replace('_', ' ').Trim();
+        return name.Length > 0 ? char.ToUpperInvariant(name[0]) + name.Substring(1) : "Animal";
     }
 
     public static string ReadCharacterName(string modelPath, out string error)
@@ -89,10 +107,13 @@ public sealed class AlumnatImport : AssetPostprocessor
             .Where(p => extensions.Contains(Path.GetExtension(p).ToLowerInvariant())).OrderBy(p => p, StringComparer.Ordinal);
     }
 
+    public static IEnumerable<string> ModelFiles(params string[] extensions) =>
+        ModelFolders.SelectMany(folder => Files(folder, extensions));
+
     [MenuItem("Santa Drift/Alumnat/Actualitza el catàleg")]
     public static AlumnatCatalog Rebuild()
     {
-        foreach (var folder in new[] { ModelsFolder, UiFolder, CircuitsFolder })
+        foreach (var folder in ModelFolders.Append(UiFolder))
             if (!AssetDatabase.IsValidFolder(folder)) { Directory.CreateDirectory(folder); AssetDatabase.Refresh(); }
         var catalog = AssetDatabase.LoadAssetAtPath<AlumnatCatalog>(CatalogPath);
         if (!catalog)
@@ -104,6 +125,7 @@ public sealed class AlumnatImport : AssetPostprocessor
         catalog.palette = AssetDatabase.LoadAssetAtPath<Texture2D>(PalettePath);
         if (!catalog.palette) catalog.palette = AssetDatabase.LoadAssetAtPath<Texture2D>(OriginalPalettePath);
         catalog.models.Clear();
+        catalog.extraAnimals.Clear();
         catalog.mapPrefabs.Clear();
         catalog.images.Clear();
         catalog.circuits.Clear();
@@ -125,7 +147,8 @@ public sealed class AlumnatImport : AssetPostprocessor
         }
         // Un lliurament amb prefix té prioritat sobre el model de partida.
         // Si n'hi ha més d'un, es fa servir el més recent que Unity pot carregar.
-        foreach (var group in Files(ModelsFolder, ".glb", ".gltf").Select(p => (path: p, slot: SlotForFile(p))).Where(x => x.slot != null).GroupBy(x => x.slot.Key))
+        var modelFiles = ModelFiles(".glb", ".gltf").Select(path => (path, slot: SlotForFile(path))).ToArray();
+        foreach (var group in modelFiles.Where(x => x.slot != null).GroupBy(x => x.slot.Key))
         {
             var newest = group
                 .OrderBy(x => Path.GetFileNameWithoutExtension(x.path).Equals(group.Key, StringComparison.OrdinalIgnoreCase))
@@ -139,6 +162,21 @@ public sealed class AlumnatImport : AssetPostprocessor
                 // Les cel·les reservades dels trineus de partida donen un color propi a cada corredor.
                 useRaceColors = newest.slot.Group == "Trineus" && newest.path == $"{SleighsFolder}/{group.Key}.glb"
             });
+        }
+        foreach (var (path, _) in modelFiles.Where(x => x.slot == null && IsAnimalFile(x.path)))
+        {
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (!model || !model.GetComponentInChildren<Renderer>(true)) continue;
+            catalog.extraAnimals.Add(new AlumnatCatalog.ModelEntry {
+                key = AssetDatabase.AssetPathToGUID(path), file = path, model = model, displayName = AnimalDisplayName(path)
+            });
+        }
+        // Els panells del circuit es carreguen exclusivament des dels recursos interns.
+        foreach (var key in Kit.PieceSlots.OrderBy(key => key, StringComparer.Ordinal))
+        {
+            string path = $"{CircuitModelsFolder}/{key}.glb";
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (model) catalog.models.Add(new AlumnatCatalog.ModelEntry { key = key, file = path, model = model });
         }
         foreach (var path in Files(UiFolder, ".png", ".jpg", ".jpeg"))
         {

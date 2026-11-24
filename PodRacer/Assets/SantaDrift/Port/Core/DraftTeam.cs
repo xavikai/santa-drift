@@ -6,7 +6,7 @@ namespace SantaDrift {
 // Two articulated animals pull the sleigh, facing local -Z.
 public partial class DraftTeam : Node3D
 {
-    // 0 = rens, 1 = huskies, 2 = camells (per als Reis).
+    // 0 = rens, 1 = huskies, 2 = camells. Els animals nous van a continuació.
     public int Kind;
     private bool Dogs=>Kind==1;
     private bool Camels=>Kind==2;
@@ -51,7 +51,10 @@ public partial class DraftTeam : Node3D
     {
         var root=new Node3D {Name=$"{(Dogs?"Husky":Camels?"Camell":"Ren")}{index+1}",Position=new(index==0?-.62f:.62f,0,-2.95f)};AddChild(root);
         // Animal de l'alumnat: el joc en mou els ossos (potes, cap i cua).
-        var student=Alumnat.Models.Spawn(AnimalSlots[Mathf.Clamp(Kind,0,2)],root,Vector3.Zero,1,HarnessColor,Art.Gold);
+        var extra = GarageConfig.ExtraAnimal(Kind);
+        var student = extra != null
+            ? Alumnat.Models.Spawn(extra, root, Vector3.Zero, applyPalette: false)
+            : Alumnat.Models.Spawn(AnimalSlots[Kind >= 0 && Kind < AnimalSlots.Length ? Kind : 0], root, Vector3.Zero, 1, HarnessColor, Art.Gold);
         if(student!=null){_studentRigs.Add(new Alumnat.StudentRig(student));_animals.Add((root,new Node3D[0],null,null));return;}
         Color fur=Dogs?(index==0?new("526477"):new("8c756b")):Camels?(index==0?new("c49a62"):new("d9b47c")):(index==0?new("9b674c"):new("bc8a60"));
         Color cream=new("f5e8d3"),hoof=new("433243");

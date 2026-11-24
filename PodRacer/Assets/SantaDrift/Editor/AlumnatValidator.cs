@@ -51,17 +51,25 @@ public sealed class AlumnatValidator : EditorWindow
         var lines = new List<Line>();
         void Add(Level level, string file, string text) => lines.Add(new Line { Level = level, File = file, Text = text });
 
-        var models = AlumnatImport.Files(AlumnatImport.ModelsFolder, ".glb", ".gltf", ".fbx", ".obj", ".blend").ToList();
+        var models = AlumnatImport.ModelFiles(".glb", ".gltf", ".fbx", ".obj", ".blend").ToList();
         foreach (var path in models)
         {
             string file = Path.GetFileName(path);
             string ext = Path.GetExtension(path).ToLowerInvariant();
             if (ext != ".glb" && ext != ".gltf") { Add(Level.Error, file, "Format no admès: exporta en glTF Binary (.glb) des de Blender."); continue; }
             var slot = AlumnatImport.SlotForFile(path);
-            if (slot == null) { Add(Level.Error, file, "El nom no correspon a cap peça. Ha d'acabar amb el nom de la peça, per exemple 3d-garcia-marta-avet.glb. Peces: " + string.Join(", ", Slot.All.Select(s => s.Key))); continue; }
-            if (slot.Key.StartsWith("adorn-", StringComparison.Ordinal)) { Add(Level.Avis, file, "Exporta l'ornament com a part del GLB complet del trineu."); continue; }
+            if (slot == null && !AlumnatImport.IsAnimalFile(path)) { Add(Level.Error, file, "El nom no correspon a cap peça. Ha d'acabar amb el nom de la peça, per exemple 3d-garcia-marta-avet.glb. Peces: " + string.Join(", ", Slot.All.Select(s => s.Key))); continue; }
+            if (slot != null && slot.Key.StartsWith("adorn-", StringComparison.Ordinal)) { Add(Level.Avis, file, "Exporta l'ornament com a part del GLB complet del trineu."); continue; }
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
             if (!prefab) { Add(Level.Error, file, "Unity no ha pogut importar el fitxer. Torna'l a exportar des de Blender (glTF Binary)."); continue; }
+            if (slot == null)
+            {
+                if (prefab.GetComponentInChildren<Renderer>(true))
+                    Add(Level.Ok, file, $"Animal nou al garatge: {AlumnatImport.AnimalDisplayName(path)}.");
+                else
+                    Add(Level.Error, file, "El GLB no conté cap model visible.");
+                continue;
+            }
             CheckModel(slot, path, prefab, (lv, t) => Add(lv, file, t));
             if (slot.Rig == Rig.Conductor)
             {
@@ -90,21 +98,13 @@ public sealed class AlumnatValidator : EditorWindow
             if (importer != null) importer.GetSourceTextureWidthAndHeight(out w, out h);
             CheckImage(key, w, h, (lv, t) => Add(lv, file, t));
         }
-        foreach (var path in AlumnatImport.Files(AlumnatImport.CircuitsFolder, ".json"))
-        {
-            string file = Path.GetFileName(path);
-            var text = AssetDatabase.LoadAssetAtPath<TextAsset>(path);
-            var problems = text ? SantaDrift.Circuits.CircuitPlan.Check(text.text) : new List<string> { "No s'ha pogut llegir el fitxer." };
-            if (problems.Count == 0) Add(Level.Ok, file, "Circuit correcte: es pot triar al menú.");
-            foreach (var p in problems) Add(Level.Error, file, p);
-        }
         var layout = catalog ? catalog.uiLayout : null;
         if (layout)
         {
             if (UiLayout.IsValid(layout.text)) Add(Level.Ok, UiLayout.FileName, "Distribució dels botons correcta.");
             else Add(Level.Error, UiLayout.FileName, "Torna a desar la distribució des de Proves de la interfície.");
         }
-        if (lines.Count == 0) Add(Level.Ok, "ALUMNAT", "Encara no hi ha cap fitxer a Assets/ALUMNAT (Models, UI o Circuits).");
+        if (lines.Count == 0) Add(Level.Ok, "ALUMNAT", "Encara no hi ha cap fitxer a MODELS, PERSONATGES, ANIMALS, OBJECTES o UI.");
 
         var sb = new StringBuilder();
         sb.AppendLine($"Comprovació dels assets de l'alumnat · {DateTime.Now:dd/MM/yyyy HH:mm}");
@@ -143,8 +143,6 @@ public sealed class AlumnatValidator : EditorWindow
                 if (mesh.uv == null || mesh.uv.Length == 0) uvs = false;
             }
             var size = max - min;
-            if (slot.Height > 0)
-            {
             // Alçada (a l'anella, el diàmetre).
             float height = size.y, expected = slot.Height, ratio = height / expected;
             string h = $"{height:0.00} m (referència {expected:0.00} m)";
@@ -159,8 +157,6 @@ public sealed class AlumnatValidator : EditorWindow
             var center = (min + max) / 2;
             if (Mathf.Abs(center.x) > Mathf.Max(.15f, size.x * .25f) || (!slot.Key.StartsWith("conductor-") && Mathf.Abs(center.z) > Mathf.Max(.2f, size.z * .3f)))
                 add(Level.Avis, $"El model no està centrat sobre l'origen (desplaçat {center.x:0.00} m en X i {-center.z:0.00} m en Y de Blender).");
-            }
-            else add(Level.Ok, $"Panell de peça de circuit: {size.x:0} x {size.z:0} m, fins a {max.y:0.0} m d'alçada. Recorda deixar lliure la calçada.");
             if (slot.Key.StartsWith("trineu-") && (size.z < 2.4f || size.z > 3.6f)) add(Level.Avis, $"Llargada del trineu {size.z:0.00} m (referència 3,0 m, eix Y de Blender). Comprova que el davant mira cap a -Y.");
             // Triangles i pes.
             if (tris > slot.MaxTriangles) add(Level.Error, $"{tris} triangles: el màxim és {slot.MaxTriangles}. Simplifica el model (Decimate o menys segments).");

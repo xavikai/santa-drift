@@ -1,4 +1,4 @@
-// Constructor de circuits: encadena peces de mida fixa i desa el circuit a Assets/ALUMNAT/Circuits.
+// Constructor de circuits: encadena peces de mida fixa i desa el traçat a la carpeta interna de circuits.
 // Menú: Santa Drift > Constructor de circuits.
 using System.Collections.Generic;
 using System.IO;
@@ -64,7 +64,7 @@ public sealed class CircuitBuilderWindow : EditorWindow
         if (GUILayout.Button("Obre…", GUILayout.Height(28))) Load();
         if (GUILayout.Button("Buida", GUILayout.Height(28)) && EditorUtility.DisplayDialog("Buidar el circuit", "Vols treure totes les peces?", "Sí", "No")) { pieces.Clear(); pieces.Add("sortida"); selected = -1; Rebuild(); }
         GUI.enabled = plan.Valid;
-        if (GUILayout.Button("Desa a ALUMNAT", GUILayout.Height(28))) Save();
+        if (GUILayout.Button("Desa el circuit", GUILayout.Height(28))) Save();
         GUI.enabled = true;
         EditorGUILayout.EndHorizontal();
         EditorGUILayout.EndVertical();
@@ -140,8 +140,13 @@ public sealed class CircuitBuilderWindow : EditorWindow
     {
         Directory.CreateDirectory(AlumnatImport.CircuitsFolder);
         string slug = new string(circuitName.ToLowerInvariant().Select(c => char.IsLetterOrDigit(c) ? c : '-').ToArray()).Trim('-');
-        string path = EditorUtility.SaveFilePanelInProject("Desa el circuit", string.IsNullOrEmpty(slug) ? "circuit" : slug, "json", "Desa'l a Assets/ALUMNAT/Circuits", AlumnatImport.CircuitsFolder);
+        string path = EditorUtility.SaveFilePanelInProject("Desa el circuit", string.IsNullOrEmpty(slug) ? "circuit" : slug, "json", $"Desa'l a {AlumnatImport.CircuitsFolder}", AlumnatImport.CircuitsFolder);
         if (string.IsNullOrEmpty(path)) return;
+        if (!path.StartsWith(AlumnatImport.CircuitsFolder + "/", System.StringComparison.Ordinal))
+        {
+            EditorUtility.DisplayDialog("Constructor de circuits", $"Desa el traçat a {AlumnatImport.CircuitsFolder}.", "D'acord");
+            return;
+        }
         File.WriteAllText(path, JsonUtility.ToJson(new CircuitFile { nom = circuitName, autor = author, peces = pieces.ToArray() }, true));
         AssetDatabase.ImportAsset(path);
         AlumnatImport.Rebuild();

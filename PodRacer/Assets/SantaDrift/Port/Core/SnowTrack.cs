@@ -16,7 +16,7 @@ public partial class SnowTrack : Node3D
     public static readonly string[] BuiltInNames={"Viaducte Polar","Bosc dels Rens","Poble de Nadal"};
     public const int BuiltInCount=3;
     public static readonly string[] BuiltInKeys = { "viaducte-polar", "bosc-dels-rens", "poble-de-nadal" };
-    // Circuits fets amb el constructor de peces (Assets/ALUMNAT/Circuits) després dels tres originals.
+    // Circuits fets amb el constructor de peces (Assets/SantaDrift/Circuits/Tracats) després dels tres originals.
     public static int CircuitCount=>BuiltInCount+Circuits.CircuitPlan.Loaded.Count;
     public static string[] CircuitNames{get{var names=new string[CircuitCount];for(int i=0;i<names.Length;i++)names[i]=i<BuiltInCount?BuiltInNames[i]:Circuits.CircuitPlan.Loaded[i-BuiltInCount].Name;return names;}}
     public static Circuits.CircuitPlan Plan=>Circuit>=BuiltInCount&&Circuit-BuiltInCount<Circuits.CircuitPlan.Loaded.Count?Circuits.CircuitPlan.Loaded[Circuit-BuiltInCount]:null;
@@ -685,7 +685,7 @@ public partial class SnowTrack : Node3D
         foreach (var (t,text) in new[] { (.95f,CircuitName.ToUpper()), (3.65f,Plan!=null?(Plan.Author.Length>0?Plan.Author.ToUpper():"CIRCUIT DE LA CLASSE"):Circuit==0?"CORBES DEL CEL":Circuit==1?"CLARIANA DELS RENS":"PLAÇA DEL NADAL"), (5.78f,"BAIXADA DELS REGALS") })
             AddChild(new Label3D { Hint = true, Text = text, Position = Surface(t, -10) + Vector3.Up * 5, FontSize = 65, PixelSize = .012f, Billboard = BaseMaterial3D.BillboardModeEnum.Enabled, Modulate = Art.Ice, OutlineSize = 12 });
     }
-    // Panells de les peces del circuit fets per l'alumnat (pista-recta.glb, pista-corba-90.glb...).
+    // Panells de les peces del circuit (pista-recta.glb, pista-corba-90.glb...).
     private void BuildPieceModels()
     {
         if (Plan == null) return;
