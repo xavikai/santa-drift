@@ -36,6 +36,10 @@ PNG_TITLES = {
     'tactil-alcada-boto-premut.png': 'Mànec del control d’alçada · Premut',
 }
 UI_WORDS = {'boto': 'botó', 'rodo': 'rodó', 'tactil': 'tàctil', 'opcio': 'opció', 'alcada': 'alçada'}
+BUTTON_ARTWORK = {
+    'boto-rodo', 'tactil-gas', 'tactil-fre', 'tactil-derrapa', 'tactil-regal', 'tactil-recupera',
+    'tactil-esquerra', 'tactil-dreta', 'tactil-alcada-boto', 'boto-fletxa-esquerra', 'boto-fletxa-dreta',
+}
 
 
 def reference(source, *alternatives):
@@ -116,6 +120,11 @@ for source in sorted(ui.iterdir()):
             where=piece['where'] if piece else {'icona-avall.png': 'Fletxa avall de la interfície'}.get(source.name, ''),
             fit=piece['fit'] if piece else '', note=piece['note'] if piece else '',
         )
+        if piece and Path(piece['file']).stem in BUTTON_ARTWORK:
+            asset['note'] = 'Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.'
+            if piece['file'] == 'tactil-regal.png':
+                asset['where'] = 'Botó per llançar regals'
+                asset['note'] += ' El joc hi mostra el nombre de regals disponibles.'
     else:
         title, where, note = CUSTOM_UI[source.name]
         asset.update(title=title, where=where, note=note, group='Estils i tipografia')

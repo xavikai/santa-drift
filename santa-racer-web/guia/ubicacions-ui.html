@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ubicació de les peces de la UI · Santa Drift Racer</title>
+  <link rel="icon" href="assets/icona.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ubicacions-ui.css">
+  <script defer src="assets/fitxes-data.js"></script>
+  <script defer src="assets/ubicacions-ui.js"></script>
+  <script defer src="ubicacions-ui.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="index.html"><img src="assets/icona.png" alt="" width="37" height="37"> Santa Drift Racer</a>
+    <nav aria-label="Guia del Racer"><a href="missions.html">Cartes</a><a href="index.html">Guia de l’alumnat</a></nav>
+  </div></header>
+  <main class="wrap module">
+    <header class="module-heading"><p class="eyebrow">Interfície</p><h1>On surt cada peça</h1><p>Tria una peça per veure el seu lloc a la pantalla de proves de Unity.</p></header>
+    <div class="atlas-picker">
+      <label for="atlas-select">Peça de la UI</label>
+      <select id="atlas-select"></select>
+    </div>
+    <div class="atlas-grid">
+      <figure class="atlas-figure" id="atlas-figure" hidden>
+        <div class="atlas-screen">
+          <img id="atlas-image" alt="" width="1280" height="747">
+          <div id="atlas-markers" aria-hidden="true"></div>
+        </div>
+        <figcaption id="atlas-caption"></figcaption>
+      </figure>
+      <div class="tool atlas-piece">
+        <h2 id="atlas-piece-title">Peça</h2>
+        <img id="atlas-preview" class="atlas-preview" alt="" hidden>
+        <p id="atlas-note" class="small" aria-live="polite"></p>
+        <a id="atlas-link" class="button secondary">Fitxa i fitxers</a>
+      </div>
+    </div>
+    <noscript>Activa JavaScript per seleccionar les peces.</noscript>
+  </main>
+</body>
+</html>

@@ -585,7 +585,7 @@ const racerAssetCards = {
       "state": "Desactivat",
       "where": "Fletxa › dels selectors",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/boto-fletxa-dreta-desactivat.png.png"
     },
     {
@@ -601,7 +601,7 @@ const racerAssetCards = {
       "state": "Hover (ratolí a sobre)",
       "where": "Fletxa › dels selectors",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/boto-fletxa-dreta-hover.png.png"
     },
     {
@@ -617,7 +617,7 @@ const racerAssetCards = {
       "state": "Premut",
       "where": "Fletxa › dels selectors",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/boto-fletxa-dreta-premut.png.png"
     },
     {
@@ -633,7 +633,7 @@ const racerAssetCards = {
       "state": null,
       "where": "Fletxa › dels selectors",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/boto-fletxa-dreta.png.png"
     },
     {
@@ -649,7 +649,7 @@ const racerAssetCards = {
       "state": "Desactivat",
       "where": "Fletxa ‹ dels selectors",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/boto-fletxa-esquerra-desactivat.png.png"
     },
     {
@@ -665,7 +665,7 @@ const racerAssetCards = {
       "state": "Hover (ratolí a sobre)",
       "where": "Fletxa ‹ dels selectors",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/boto-fletxa-esquerra-hover.png.png"
     },
     {
@@ -681,7 +681,7 @@ const racerAssetCards = {
       "state": "Premut",
       "where": "Fletxa ‹ dels selectors",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/boto-fletxa-esquerra-premut.png.png"
     },
     {
@@ -697,7 +697,7 @@ const racerAssetCards = {
       "state": null,
       "where": "Fletxa ‹ dels selectors",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/boto-fletxa-esquerra.png.png"
     },
     {
@@ -809,7 +809,7 @@ const racerAssetCards = {
       "state": "Desactivat",
       "where": "Botó rodó de pausa (cantonada)",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/boto-rodo-desactivat.png.png"
     },
     {
@@ -825,7 +825,7 @@ const racerAssetCards = {
       "state": "Hover (ratolí a sobre)",
       "where": "Botó rodó de pausa (cantonada)",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/boto-rodo-hover.png.png"
     },
     {
@@ -841,7 +841,7 @@ const racerAssetCards = {
       "state": "Premut",
       "where": "Botó rodó de pausa (cantonada)",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/boto-rodo-premut.png.png"
     },
     {
@@ -857,7 +857,7 @@ const racerAssetCards = {
       "state": null,
       "where": "Botó rodó de pausa (cantonada)",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/boto-rodo.png.png"
     },
     {
@@ -1541,15 +1541,15 @@ const racerAssetCards = {
       "filename": "tactil-alcada-boto-premut.png",
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/fitxes/referencies/tactil-alcada-boto-premut.png",
+      "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-alcada-boto-premut.png",
       "title": "Mànec del control d’alçada · Premut",
       "group": "Controls tàctils",
-      "preview": "assets/fitxes/referencies/tactil-alcada-boto-premut.png",
+      "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-alcada-boto-premut.png",
       "dimensions": "160 × 96 px",
       "state": "Premut",
       "where": "Mànec de la barra d'alçada (el que es llisca)",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/tactil-alcada-boto-premut.png.png"
     },
     {
@@ -1557,15 +1557,15 @@ const racerAssetCards = {
       "filename": "tactil-alcada-boto.png",
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/fitxes/referencies/tactil-alcada-boto.png",
+      "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-alcada-boto.png",
       "title": "Mànec del control d’alçada",
       "group": "Controls tàctils",
-      "preview": "assets/fitxes/referencies/tactil-alcada-boto.png",
+      "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-alcada-boto.png",
       "dimensions": "160 × 96 px",
       "state": null,
       "where": "Mànec de la barra d'alçada (el que es llisca)",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/tactil-alcada-boto.png.png"
     },
     {
@@ -1589,15 +1589,15 @@ const racerAssetCards = {
       "filename": "tactil-derrapa-premut.png",
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/fitxes/referencies/tactil-derrapa-premut.png",
+      "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-derrapa-premut.png",
       "title": "Tàctil derrapa premut",
       "group": "Controls tàctils",
-      "preview": "assets/fitxes/referencies/tactil-derrapa-premut.png",
+      "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-derrapa-premut.png",
       "dimensions": "256 × 256 px",
       "state": "Premut",
       "where": "Botó DERRAPA",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/tactil-derrapa-premut.png.png"
     },
     {
@@ -1605,15 +1605,15 @@ const racerAssetCards = {
       "filename": "tactil-derrapa.png",
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/fitxes/referencies/tactil-derrapa.png",
+      "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-derrapa.png",
       "title": "Tàctil derrapa",
       "group": "Controls tàctils",
-      "preview": "assets/fitxes/referencies/tactil-derrapa.png",
+      "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-derrapa.png",
       "dimensions": "256 × 256 px",
       "state": null,
       "where": "Botó DERRAPA",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/tactil-derrapa.png.png"
     },
     {
@@ -1621,15 +1621,15 @@ const racerAssetCards = {
       "filename": "tactil-dreta-premut.png",
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/fitxes/referencies/tactil-dreta-premut.png",
+      "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-dreta-premut.png",
       "title": "Tàctil dreta premut",
       "group": "Controls tàctils",
-      "preview": "assets/fitxes/referencies/tactil-dreta-premut.png",
+      "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-dreta-premut.png",
       "dimensions": "256 × 256 px",
       "state": "Premut",
       "where": "Gir a la dreta (si no es juga inclinant el mòbil)",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/tactil-dreta-premut.png.png"
     },
     {
@@ -1637,15 +1637,15 @@ const racerAssetCards = {
       "filename": "tactil-dreta.png",
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/fitxes/referencies/tactil-dreta.png",
+      "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-dreta.png",
       "title": "Tàctil dreta",
       "group": "Controls tàctils",
-      "preview": "assets/fitxes/referencies/tactil-dreta.png",
+      "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-dreta.png",
       "dimensions": "256 × 256 px",
       "state": null,
       "where": "Gir a la dreta (si no es juga inclinant el mòbil)",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/tactil-dreta.png.png"
     },
     {
@@ -1653,15 +1653,15 @@ const racerAssetCards = {
       "filename": "tactil-esquerra-premut.png",
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/fitxes/referencies/tactil-esquerra-premut.png",
+      "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-esquerra-premut.png",
       "title": "Tàctil esquerra premut",
       "group": "Controls tàctils",
-      "preview": "assets/fitxes/referencies/tactil-esquerra-premut.png",
+      "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-esquerra-premut.png",
       "dimensions": "256 × 256 px",
       "state": "Premut",
       "where": "Gir a l'esquerra (si no es juga inclinant el mòbil)",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/tactil-esquerra-premut.png.png"
     },
     {
@@ -1669,15 +1669,15 @@ const racerAssetCards = {
       "filename": "tactil-esquerra.png",
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/fitxes/referencies/tactil-esquerra.png",
+      "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-esquerra.png",
       "title": "Tàctil esquerra",
       "group": "Controls tàctils",
-      "preview": "assets/fitxes/referencies/tactil-esquerra.png",
+      "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-esquerra.png",
       "dimensions": "256 × 256 px",
       "state": null,
       "where": "Gir a l'esquerra (si no es juga inclinant el mòbil)",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/tactil-esquerra.png.png"
     },
     {
@@ -1685,15 +1685,15 @@ const racerAssetCards = {
       "filename": "tactil-fre-premut.png",
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/fitxes/referencies/tactil-fre-premut.png",
+      "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-fre-premut.png",
       "title": "Tàctil fre premut",
       "group": "Controls tàctils",
-      "preview": "assets/fitxes/referencies/tactil-fre-premut.png",
+      "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-fre-premut.png",
       "dimensions": "256 × 256 px",
       "state": "Premut",
       "where": "Botó FRENA",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/tactil-fre-premut.png.png"
     },
     {
@@ -1701,15 +1701,15 @@ const racerAssetCards = {
       "filename": "tactil-fre.png",
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/fitxes/referencies/tactil-fre.png",
+      "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-fre.png",
       "title": "Tàctil fre",
       "group": "Controls tàctils",
-      "preview": "assets/fitxes/referencies/tactil-fre.png",
+      "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-fre.png",
       "dimensions": "256 × 256 px",
       "state": null,
       "where": "Botó FRENA",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/tactil-fre.png.png"
     },
     {
@@ -1717,15 +1717,15 @@ const racerAssetCards = {
       "filename": "tactil-gas-premut.png",
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/fitxes/referencies/tactil-gas-premut.png",
+      "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-gas-premut.png",
       "title": "Tàctil gas premut",
       "group": "Controls tàctils",
-      "preview": "assets/fitxes/referencies/tactil-gas-premut.png",
+      "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-gas-premut.png",
       "dimensions": "256 × 256 px",
       "state": "Premut",
       "where": "Botó GAS",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/tactil-gas-premut.png.png"
     },
     {
@@ -1733,15 +1733,15 @@ const racerAssetCards = {
       "filename": "tactil-gas.png",
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/fitxes/referencies/tactil-gas.png",
+      "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-gas.png",
       "title": "Tàctil gas",
       "group": "Controls tàctils",
-      "preview": "assets/fitxes/referencies/tactil-gas.png",
+      "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-gas.png",
       "dimensions": "256 × 256 px",
       "state": null,
       "where": "Botó GAS",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/tactil-gas.png.png"
     },
     {
@@ -1781,15 +1781,15 @@ const racerAssetCards = {
       "filename": "tactil-recupera-premut.png",
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/fitxes/referencies/tactil-recupera-premut.png",
+      "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-recupera-premut.png",
       "title": "Tàctil recupera premut",
       "group": "Controls tàctils",
-      "preview": "assets/fitxes/referencies/tactil-recupera-premut.png",
+      "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-recupera-premut.png",
       "dimensions": "128 × 128 px",
       "state": "Premut",
       "where": "Botó per tornar a la pista",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/tactil-recupera-premut.png.png"
     },
     {
@@ -1797,15 +1797,15 @@ const racerAssetCards = {
       "filename": "tactil-recupera.png",
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/fitxes/referencies/tactil-recupera.png",
+      "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-recupera.png",
       "title": "Tàctil recupera",
       "group": "Controls tàctils",
-      "preview": "assets/fitxes/referencies/tactil-recupera.png",
+      "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-recupera.png",
       "dimensions": "128 × 128 px",
       "state": null,
       "where": "Botó per tornar a la pista",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis.",
       "qr": "assets/fitxes/qr/tactil-recupera.png.png"
     },
     {
@@ -1813,15 +1813,15 @@ const racerAssetCards = {
       "filename": "tactil-regal-premut.png",
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/fitxes/referencies/tactil-regal-premut.png",
+      "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-regal-premut.png",
       "title": "Tàctil regal premut",
       "group": "Controls tàctils",
-      "preview": "assets/fitxes/referencies/tactil-regal-premut.png",
+      "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-regal-premut.png",
       "dimensions": "256 × 256 px",
       "state": "Premut",
-      "where": "Botó per llançar regals (el número es manté)",
+      "where": "Botó per llançar regals",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis. El joc hi mostra el nombre de regals disponibles.",
       "qr": "assets/fitxes/qr/tactil-regal-premut.png.png"
     },
     {
@@ -1829,15 +1829,15 @@ const racerAssetCards = {
       "filename": "tactil-regal.png",
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/fitxes/referencies/tactil-regal.png",
+      "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-regal.png",
       "title": "Tàctil regal",
       "group": "Controls tàctils",
-      "preview": "assets/fitxes/referencies/tactil-regal.png",
+      "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-regal.png",
       "dimensions": "256 × 256 px",
       "state": null,
-      "where": "Botó per llançar regals (el número es manté)",
+      "where": "Botó per llançar regals",
       "fit": "s'estira a la mida",
-      "note": "",
+      "note": "Dibuixa dins del PNG el text o el símbol que identifica el botó, també als estats que exportis. El joc hi mostra el nombre de regals disponibles.",
       "qr": "assets/fitxes/qr/tactil-regal.png.png"
     },
     {

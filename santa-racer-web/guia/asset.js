@@ -72,6 +72,9 @@ async function previewFont() {
 }
 
 function uiSteps() {
+  const locationLink = get('asset-location');
+  locationLink.href = `ubicacions-ui.html?a=${encodeURIComponent(asset.id)}`;
+  locationLink.hidden = false;
   addSpec('Mida del llenç', asset.dimensions);
   addSpec('Estat', asset.state);
   addSpec('On surt', asset.where);
