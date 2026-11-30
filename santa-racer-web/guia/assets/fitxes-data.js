@@ -1093,22 +1093,6 @@ const racerAssetCards = {
       "qr": "assets/fitxes/qr/icona-amunt.png.png"
     },
     {
-      "id": "icona-avall.png",
-      "filename": "icona-avall.png",
-      "type": "UI",
-      "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/fitxes/referencies/icona-avall.png",
-      "title": "Icona avall",
-      "group": "Icones",
-      "preview": "assets/fitxes/referencies/icona-avall.png",
-      "dimensions": "96 × 96 px",
-      "state": null,
-      "where": "Fletxa avall de la interfície",
-      "fit": "",
-      "note": "",
-      "qr": "assets/fitxes/qr/icona-avall.png.png"
-    },
-    {
       "id": "icona-caganer.png",
       "filename": "icona-caganer.png",
       "type": "UI",
@@ -1171,22 +1155,6 @@ const racerAssetCards = {
       "fit": "encaixa sense deformar",
       "note": "",
       "qr": "assets/fitxes/qr/icona-estrella.png.png"
-    },
-    {
-      "id": "icona-floc.png",
-      "filename": "icona-floc.png",
-      "type": "UI",
-      "folder": "Assets/ALUMNAT/UI",
-      "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/icona-floc.png",
-      "title": "Icona floc",
-      "group": "Icones",
-      "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/icona-floc.png",
-      "dimensions": "96 × 96 px",
-      "state": null,
-      "where": "Floc de neu",
-      "fit": "encaixa sense deformar",
-      "note": "",
-      "qr": "assets/fitxes/qr/icona-floc.png.png"
     },
     {
       "id": "icona-habilitat-bola.png",
@@ -2138,12 +2106,6 @@ const racerAssetCards = {
       ]
     },
     {
-      "id": "icona-avall.png",
-      "files": [
-        "icona-avall.png"
-      ]
-    },
-    {
       "id": "icona-caganer.png",
       "files": [
         "icona-caganer.png"
@@ -2165,12 +2127,6 @@ const racerAssetCards = {
       "id": "icona-estrella.png",
       "files": [
         "icona-estrella.png"
-      ]
-    },
-    {
-      "id": "icona-floc.png",
-      "files": [
-        "icona-floc.png"
       ]
     },
     {

@@ -36,6 +36,7 @@ PNG_TITLES = {
     'tactil-alcada-boto-premut.png': 'Mànec del control d’alçada · Premut',
 }
 UI_WORDS = {'boto': 'botó', 'rodo': 'rodó', 'tactil': 'tàctil', 'opcio': 'opció', 'alcada': 'alçada'}
+UI_REFERENCE_ONLY = {'icona-avall.png', 'icona-floc.png'}
 BUTTON_ARTWORK = {
     'boto-rodo', 'tactil-gas', 'tactil-fre', 'tactil-derrapa', 'tactil-regal', 'tactil-recupera',
     'tactil-esquerra', 'tactil-dreta', 'tactil-alcada-boto', 'boto-fletxa-esquerra', 'boto-fletxa-dreta',
@@ -104,7 +105,7 @@ for source in sorted((ASSETS / 'ALUMNAT').rglob('*.glb')):
 
 ui = ASSETS / 'ALUMNAT/UI'
 for source in sorted(ui.iterdir()):
-    if source.suffix.lower() not in {'.png', '.ttf', '.uss'}:
+    if source.name in UI_REFERENCE_ONLY or source.suffix.lower() not in {'.png', '.ttf', '.uss'}:
         continue
     asset = dict(id=source.name.lower(), filename=source.name, type='UI',
                  folder=ui.relative_to(PROJECT).as_posix(),
@@ -117,7 +118,7 @@ for source in sorted(ui.iterdir()):
             title=PNG_TITLES.get(source.name, ' '.join(UI_WORDS.get(word, word) for word in source.stem.split('-')).capitalize()),
             group=piece['group'] if piece else 'Icones',
             preview=asset['reference'], dimensions=f'{width} × {height} px', state=STATES.get(state),
-            where=piece['where'] if piece else {'icona-avall.png': 'Fletxa avall de la interfície'}.get(source.name, ''),
+            where=piece['where'] if piece else '',
             fit=piece['fit'] if piece else '', note=piece['note'] if piece else '',
         )
         if piece and Path(piece['file']).stem in BUTTON_ARTWORK:
