@@ -82,10 +82,10 @@ if(bytes[0]===0x1f&&bytes[1]===0x8b)bytes=new Uint8Array(await new Response(new 
 return new Response(bytes,{status:200,headers:{'Content-Type':gzTypes[m[1]]}});};
 // El motor es carrega com a <script>, que no passa per fetch: es descomprimeix abans.
 const gzScript=async url=>url.endsWith('.gz')?URL.createObjectURL(await (await fetch(url)).blob()):url;
-const script=document.createElement('script');script.src='Build/Web.ab48392ae24c.loader.js';
+const script=document.createElement('script');script.src='Build/Web.cf34a253564f.loader.js';
 script.onload=async()=>createUnityInstance(canvas,{
-dataUrl:'Build/Web.7c8d9c3c37c1.data.gz',frameworkUrl:await gzScript('Build/Web.e8ee37dc6a94.framework.js.gz'),codeUrl:'Build/Web.626cf74932d0.wasm.gz',
-streamingAssetsUrl:'StreamingAssets',companyName:'Santa Drift',productName:'Santa Drift Racer',productVersion:'0.3.2',
+dataUrl:'Build/Web.1b0e11f630cc.data.gz',frameworkUrl:await gzScript('Build/Web.68bd0f4b87a9.framework.js.gz'),codeUrl:'Build/Web.44940a194d43.wasm.gz',
+streamingAssetsUrl:'StreamingAssets',companyName:'Santa Drift',productName:'Santa Drift Racer',productVersion:'0.3.3',
 devicePixelRatio:Math.min(window.devicePixelRatio||1,touch?1.75:1.5),
 showBanner:(message,type)=>{if(type==='error')document.getElementById('error').textContent=message}
 },p=>document.getElementById('progress').value=p).then(instance=>{game=instance;document.getElementById('loading').style.display='none';canvas.focus()}).catch(error=>document.getElementById('error').textContent=String(error));
