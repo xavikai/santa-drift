@@ -19,8 +19,10 @@ UI · Interfície
   Pots editar SantaDrift.uss per adaptar els colors, mides, marges i distribució.
   El mateix full d'estil conté els colors del minimapa i la barra de derrapatge.
   Substitueix font-titols.ttf i font-text.ttf per canviar les dues tipografies.
-  Conserva l'espai per al text i les icones que el joc dibuixa sobre els botons.
-  DERRAPA/TRUC, el recompte de regals i l'habilitat canvien durant la partida.
+  Dibuixa GAS, FRENA, DERRAPA/TRUC i les fletxes dins dels PNG dels controls tàctils.
+  Inclou el símbol al PNG del mànec d'alçada i dels botons de recuperar, llançar un regal i pausar.
+  El recompte de regals i la icona de l'habilitat mostren l'estat de la partida.
+  Ubicació a la pantalla: https://santa-drift-racer.pages.dev/guia/ubicacions-ui.html
   Els sufixos -hover, -premut i -desactivat corresponen als estats dels botons.
   Obre Santa Drift > Alumnat > Proves de la interfície per veure totes les pantalles.
   A Cursa · HUD, el selector Resistència de vol mostra la barra plena, mitja, esgotada o recarregant.
