@@ -248,24 +248,42 @@ namespace SantaDrift.UnityDemo
                 horizontalScrollerVisibility = ScrollerVisibility.Hidden
             }, "options-guide");
             scroll.pickingMode = PickingMode.Position;
-            var controls = Box(scroll.contentContainer, "options-guide-page");
+            var keyboard = Box(scroll.contentContainer, "options-guide-page");
+            var mobile = Box(scroll.contentContainer, "options-guide-page");
             var scoring = Box(scroll.contentContainer, "options-guide-page");
-            bool showScoring = false;
-            Chip(tabs, "guia-controls", () => "CONTROLS", () => !showScoring, () => SelectPage(false));
-            Chip(tabs, "guia-puntuacio", () => "PUNTUACIÓ", () => showScoring, () => SelectPage(true));
+            VisualElement current = null;
+            Chip(tabs, "guia-controls", () => "TECLAT", () => current == keyboard, () => SelectPage(keyboard));
+            Chip(tabs, "guia-mobil", () => "MÒBIL", () => current == mobile, () => SelectPage(mobile));
+            Chip(tabs, "guia-puntuacio", () => "PUNTUACIÓ", () => current == scoring, () => SelectPage(scoring));
 
-            GuideSection(controls, "Teclat",
-                "A / D o fletxes esquerra i dreta · Gira",
-                "Espai o K · Accelera | Q o J · Frena",
-                "W o fletxa amunt · Puja | S o fletxa avall · Baixa",
-                "Maj o L · Derrapa o fes un truc en un salt",
-                "E · Llança un regal | F · Activa l’habilitat",
-                "R · Recol·loca el trineu | Esc · Obre la pausa",
-                "M · Silencia | N · Música sí/no | + / − · Volum");
-            GuideSection(controls, "Mòbil",
-                "Inclina el mòbil o prem les fletxes per girar. Fes servir GAS i FRENA per ajustar la velocitat.",
-                "Arrossega ALÇADA per pujar o baixar. La reserva permet uns 6 s de vol i es recarrega en 5 s a terra.",
-                "Amb DERRAPA pots carregar l’impuls si gires. Durant un salt, el mateix botó fa un truc.");
+            Txt(keyboard, "Conducció i vol", "options-guide-title");
+            GuideKeys(keyboard, "Accelera", "Espai", "K");
+            GuideKeys(keyboard, "Frena", "Q", "J");
+            GuideKeys(keyboard, "Gira a l’esquerra / dreta", "A / D", "Fletxes");
+            GuideKeys(keyboard, "Puja / baixa", "W / S", "Fletxes");
+            GuideKeys(keyboard, "Derrapa o fes un truc en un salt", "Maj", "L");
+            Txt(keyboard, "Regals i partida", "options-guide-title");
+            GuideKeys(keyboard, "Llança un regal", "E");
+            GuideKeys(keyboard, "Activa l’habilitat", "F");
+            GuideKeys(keyboard, "Recol·loca el trineu", "R");
+            GuideKeys(keyboard, "Obre la pausa", "Esc");
+            Txt(keyboard, "So", "options-guide-title");
+            GuideKeys(keyboard, "Silencia", "M");
+            GuideKeys(keyboard, "Activa o desactiva la música", "N");
+            GuideKeys(keyboard, "Ajusta el volum", "+ / -");
+
+            Txt(mobile, "Conducció i vol", "options-guide-title");
+            GuideButtons(mobile, "Accelera", "GAS", "tactil-gas");
+            GuideButtons(mobile, "Frena", "FRENA", "tactil-fre");
+            GuideButtons(mobile, "Gira amb les fletxes o inclinant el mòbil", "Fletxes", "tactil-esquerra", "tactil-dreta");
+            GuideButtons(mobile, "Arrossega el control per pujar o baixar", "ALÇADA", "tactil-alcada-boto");
+            Txt(mobile, "La reserva permet uns 6 s de vol i es recarrega en 5 s a terra.", "options-control-hint");
+            GuideButtons(mobile, "Gira mentre derrapes per carregar l’impuls o prem durant un salt per fer un truc", "DERRAPA", "tactil-derrapa");
+            Txt(mobile, "Regals i partida", "options-guide-title");
+            GuideButtons(mobile, "Llança un regal", "REGAL", "tactil-regal");
+            GuideButtons(mobile, "Activa l’habilitat equipada", "HABILITAT", "icona-habilitat-escut");
+            GuideButtons(mobile, "Recol·loca el trineu", "RECOL·LOCA", "tactil-recupera");
+            GuideButtons(mobile, "Obre la pausa", "PAUSA", "boto-rodo");
 
             Txt(scoring, "Cada regal que lliures a meta resta 1 segon al teu temps. Guanya el temps ajustat més baix.", "rules-summary");
             GuideSection(scoring, "Regals",
@@ -276,15 +294,42 @@ namespace SantaDrift.UnityDemo
                 "El Regal dels Reis hi afegeix 3 regals. El carbó en fa perdre 1 al rival que el trepitja.",
                 "La bola de neu atura un rival sense fer-li perdre regals. L’escut bloqueja un impacte durant 6 s.",
                 "Les galetes donen turbo durant 2,5 s. Les anelles de vent donen impuls.");
-            SelectPage(false);
+            SelectPage(WebPlatform.IsTouchDevice ? mobile : keyboard);
 
-            void SelectPage(bool showScores)
+            void SelectPage(VisualElement page)
             {
-                showScoring = showScores;
-                Show(controls, !showScoring);
-                Show(scoring, showScoring);
+                current = page;
+                Show(keyboard, page == keyboard);
+                Show(mobile, page == mobile);
+                Show(scoring, page == scoring);
                 scroll.scrollOffset = Vector2.zero;
             }
+        }
+
+        static VisualElement GuideControl(VisualElement page, string action)
+        {
+            var row = Box(page, "options-control-row");
+            var input = Box(row, "options-control-input");
+            Txt(row, action, "options-control-action");
+            return input;
+        }
+
+        static void GuideKeys(VisualElement page, string action, params string[] keys)
+        {
+            var input = GuideControl(page, action);
+            foreach (string key in keys) Txt(input, key, "options-control-key");
+        }
+
+        static void GuideButtons(VisualElement page, string action, string label, params string[] assets)
+        {
+            var input = GuideControl(page, action);
+            foreach (string asset in assets)
+            {
+                var texture = UiSkin.Image(asset);
+                if (texture)
+                    Add(input, new Image { image = texture, scaleMode = ScaleMode.ScaleToFit, pickingMode = PickingMode.Ignore }, "options-control-image");
+            }
+            if (input.childCount == 0) Txt(input, label, "options-control-key");
         }
 
         static void GuideSection(VisualElement page, string heading, params string[] lines)
