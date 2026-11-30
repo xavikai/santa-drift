@@ -337,6 +337,7 @@
 .options-tabs {
     flex-direction: row;
     justify-content: center;
+    flex-wrap: wrap;
     margin-top: 12px;
     flex-shrink: 0;
 }
@@ -352,6 +353,25 @@
     height: 218px;
 }
 
+.options-guide .unity-scroll-view__vertical-scroller {
+    width: 14px;
+    margin-left: 4px;
+}
+
+.options-guide .unity-scroller__low-button,
+.options-guide .unity-scroller__high-button,
+.options-guide .unity-base-slider__tracker {
+    background-image: none;
+    background-color: var(--panel-solid);
+    border-color: var(--line);
+}
+
+.options-guide .unity-base-slider__dragger {
+    background-image: none;
+    background-color: var(--line);
+    border-color: var(--line);
+}
+
 .touch .options-screen .options-panel {
     padding: 14px 20px;
 }
@@ -365,6 +385,62 @@
     color: var(--ice);
     -unity-font-style: bold;
     margin: 10px 0 4px;
+}
+
+.options-control-row {
+    flex-direction: row;
+    align-items: center;
+    min-height: 40px;
+    margin-bottom: 3px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background-color: rgba(16, 36, 52, 0.65);
+}
+
+.options-control-input {
+    width: 150px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.sd .options-control-key {
+    margin-right: 6px;
+    margin-top: 2px;
+    margin-bottom: 2px;
+    padding: 3px 8px;
+    min-width: 26px;
+    border-radius: 4px;
+    background-color: rgb(37, 66, 85);
+    color: var(--ice);
+    font-size: 15px;
+    -unity-text-align: middle-center;
+}
+
+.options-control-image {
+    width: 46px;
+    height: 46px;
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+.options-control-action {
+    flex-grow: 1;
+    flex-shrink: 1;
+    font-size: 16px;
+    white-space: normal;
+}
+
+.sd .options-control-hint {
+    margin: 4px 0 6px 10px;
+    font-size: 14px;
+    color: var(--ice);
+    white-space: normal;
+}
+
+.touch .options-control-input {
+    width: 116px;
 }
 
 .options-guide-line, .rules-summary {
