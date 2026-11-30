@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fitxa d’asset · Santa Drift Racer</title>
+  <link rel="icon" href="assets/icona.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="missions.css">
+  <script defer src="assets/fitxes-data.js"></script>
+  <script defer src="asset.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner">
+    <span class="brand"><img src="assets/icona.png" alt="" width="37" height="37"> Santa Drift Racer</span>
+  </div></header>
+  <main class="wrap module" id="asset-content">
+    <p id="asset-group" class="eyebrow"></p>
+    <h1 id="asset-title">Fitxa d’asset</h1>
+    <p><code id="asset-file" hidden></code></p>
+    <p id="asset-error" role="alert" hidden>La peça no és al catàleg. Torna a escanejar el QR de la carta.</p>
+    <div id="asset-detail" class="work-grid asset-detail" hidden>
+      <div class="tool">
+        <img id="asset-image" class="asset-preview" alt="" hidden>
+        <p id="asset-font" class="asset-font" hidden>Santa Drift Racer · Àngels i trineus · 0123456789</p>
+        <dl class="specs" id="asset-specs"></dl>
+        <p id="asset-note" class="small" hidden></p>
+        <a class="button secondary" id="asset-download" download>Descarrega la referència</a>
+        <p class="small" id="asset-font-license" hidden><a download>Llicències de les fonts de referència</a></p>
+      </div>
+      <div class="steps">
+        <ol id="asset-steps"></ol>
+        <details id="asset-name" class="check-file" hidden>
+          <summary>Crea el TXT amb el nom del personatge</summary>
+          <form id="asset-name-form">
+            <label for="asset-prefix">Prefix del GLB (curs-cognom-nom)</label>
+            <input id="asset-prefix" placeholder="3d-garcia-marta" pattern="[\p{L}\p{N}_]+-[\p{L}\p{N}_]+-[\p{L}\p{N}_]+" spellcheck="false" required>
+            <label for="asset-driver">Nom al garatge</label>
+            <input id="asset-driver" maxlength="32" required>
+            <button class="button secondary" type="submit">Descarrega el TXT</button>
+          </form>
+        </details>
+        <a id="asset-palette" class="button secondary" download hidden>Descarrega la paleta oficial</a>
+      </div>
+    </div>
+    <noscript>Activa JavaScript per obrir la fitxa de la carta.</noscript>
+  </main>
+</body>
+</html>

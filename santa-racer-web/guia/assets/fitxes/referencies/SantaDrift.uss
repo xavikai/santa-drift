@@ -1,0 +1,1186 @@
+/* Santa Drift · UI Toolkit
+   Mida de referència: 1280×720 amb teclat, 960×540 amb pantalla tàctil (PanelSettings · Expand). */
+
+:root {
+    --ink: #0b1b28;
+    --panel: rgba(13, 32, 46, 0.9);
+    --panel-solid: #10283a;
+    --line: #3f5c70;
+    --slot: #183447;
+    --gold: #ffd782;
+    --ice: #8be9ed;
+    --red: #e34858;
+    --red-hover: #f46571;
+    --text: #eff6ff;
+    --muted: #a6bdce;
+}
+
+.sd {
+    flex-grow: 1;
+    color: var(--text);
+    font-size: 16px;
+}
+
+.sd .unity-label {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+}
+
+/* ---------- Capes ---------- */
+.layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    padding: 28px 40px;
+    background-color: rgba(8, 21, 32, 0.78);
+}
+
+.touch .screen {
+    padding: 16px 28px;
+}
+
+.dim {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(4, 12, 20, 0.68);
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- Text ---------- */
+.kicker {
+    font-size: 14px;
+    color: var(--ice);
+    letter-spacing: 2px;
+    -unity-font-style: bold;
+}
+
+.title {
+    font-size: 54px;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.title--hero {
+    font-size: 96px;
+    letter-spacing: 3px;
+}
+
+.title--small {
+    font-size: 36px;
+}
+
+.lead {
+    font-size: 19px;
+    color: var(--muted);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.ice {
+    color: var(--ice);
+}
+
+.small {
+    font-size: 14px;
+}
+
+.center {
+    -unity-text-align: middle-center;
+}
+
+.touch .title {
+    font-size: 42px;
+}
+
+.touch .title--hero {
+    font-size: 76px;
+}
+
+.touch .title--small {
+    font-size: 30px;
+}
+
+.touch .lead {
+    font-size: 17px;
+}
+
+.touch .desktop-only {
+    display: none;
+}
+
+.touch-only {
+    display: none;
+}
+
+.touch .touch-only {
+    display: flex;
+}
+
+/* ---------- Panells ---------- */
+.card {
+    background-color: var(--panel);
+    border-radius: 18px;
+    border-width: 1px;
+    border-color: var(--line);
+    padding: 20px 22px;
+}
+
+.card--solid {
+    background-color: var(--panel-solid);
+}
+
+.row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.col {
+    flex-direction: column;
+}
+
+.grow {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.spacer {
+    flex-grow: 1;
+}
+
+.gap-s > * {
+    margin-right: 8px;
+}
+
+.gap-m > * {
+    margin-right: 14px;
+}
+
+.gap-s > .last,
+.gap-m > .last {
+    margin-right: 0;
+}
+
+/* ---------- Botons ---------- */
+.sd .btn {
+    margin: 0;
+    padding: 0 22px;
+    height: 54px;
+    border-radius: 14px;
+    border-width: 0;
+    background-color: #24465b;
+    color: var(--text);
+    font-size: 19px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 1px;
+    transition-property: background-color, scale;
+    transition-duration: 0.12s;
+}
+
+.sd .btn:hover {
+    background-color: #33607a;
+}
+
+.sd .btn:active,
+.sd .btn:hover:active {
+    background-color: #487083;
+    scale: 0.97 0.97;
+}
+
+.sd .btn:disabled {
+    background-color: #182e3a;
+    color: #5f7a8c;
+    opacity: 1;
+}
+
+.sd .btn--primary {
+    background-color: var(--red);
+    border-bottom-width: 4px;
+    border-color: #a72a3a;
+}
+
+.sd .btn--primary:hover {
+    background-color: var(--red-hover);
+}
+
+.sd .btn--primary:disabled {
+    background-color: #3a2a33;
+    border-color: #2a1e25;
+    color: #8f7480;
+}
+
+.sd .btn--ghost {
+    background-color: rgba(255, 255, 255, 0.06);
+    border-width: 1px;
+    border-color: var(--line);
+}
+
+.sd .btn--small {
+    height: 42px;
+    font-size: 15px;
+    padding: 0 16px;
+    border-radius: 12px;
+}
+
+.sd .btn--arrow {
+    width: 48px;
+    height: 46px;
+    padding: 0;
+    font-size: 30px;
+    border-radius: 12px;
+}
+
+.sd .chip {
+    margin: 0 4px 6px 4px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 20px;
+    border-width: 1px;
+    border-color: var(--line);
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+.sd .chip:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.sd .chip--on {
+    color: var(--ice);
+    border-color: var(--ice);
+}
+
+/* ---------- Camps de text ---------- */
+.sd .field {
+    margin: 0;
+    height: 50px;
+}
+
+.sd .field .unity-base-text-field__input,
+.sd .field .unity-text-field__input {
+    background-color: #0d2232;
+    border-color: var(--line);
+    border-width: 1px;
+    border-radius: 12px;
+    padding: 0 16px;
+    font-size: 20px;
+    color: var(--text);
+    -unity-font-style: bold;
+}
+
+.sd .field:focus .unity-base-text-field__input,
+.sd .field:focus .unity-text-field__input {
+    border-color: var(--gold);
+}
+
+.field-label {
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 2px;
+    -unity-font-style: bold;
+    margin-bottom: 6px;
+}
+
+/* ---------- Menú principal ---------- */
+.menu-actions {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-actions > .btn {
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: 14px;
+}
+
+.menu-actions > .local-circuit {
+    width: 100%;
+    max-width: 420px;
+    flex-shrink: 0;
+}
+
+.options-screen {
+    align-items: center;
+    justify-content: center;
+}
+
+.options-screen .options-panel {
+    width: 740px;
+    max-height: 96%;
+}
+
+.options-tabs {
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 12px;
+    flex-shrink: 0;
+}
+
+.options-guide {
+    height: 330px;
+    min-height: 0;
+    flex-shrink: 1;
+    margin-top: 8px;
+}
+
+.touch .options-guide {
+    height: 218px;
+}
+
+.touch .options-screen .options-panel {
+    padding: 14px 20px;
+}
+
+.options-guide-page {
+    padding: 0 9px 10px;
+}
+
+.options-guide-title {
+    font-size: 19px;
+    color: var(--ice);
+    -unity-font-style: bold;
+    margin: 10px 0 4px;
+}
+
+.options-guide-line, .rules-summary {
+    font-size: 16px;
+    white-space: normal;
+    margin-bottom: 4px;
+}
+
+.rules-summary {
+    background-color: rgba(16, 36, 52, 0.84);
+    padding: 8px 12px;
+    color: var(--gold);
+    -unity-font-style: bold;
+}
+
+.menu-hero {
+    align-items: center;
+    margin-top: 4px;
+    margin-bottom: 18px;
+}
+
+.menu-cards {
+    flex-direction: row;
+    justify-content: center;
+    flex-grow: 1;
+    align-items: stretch;
+}
+
+.mode-card {
+    width: 46%;
+    max-width: 520px;
+    margin: 0 10px;
+    justify-content: space-between;
+}
+
+.mode-card .lead {
+    margin-top: 6px;
+    margin-bottom: 14px;
+}
+
+.mode-title {
+    font-size: 34px;
+    color: var(--ice);
+}
+
+.touch .mode-title {
+    font-size: 28px;
+}
+
+.selector {
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 14px;
+    padding: 4px;
+    margin-bottom: 14px;
+}
+
+.selector-value {
+    flex-grow: 1;
+    font-size: 21px;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+}
+
+.menu-footer {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 16px;
+}
+
+.menu-footer > * {
+    margin: 0 5px 6px 5px;
+}
+
+/* ---------- Sala online ---------- */
+.room-header {
+    flex-direction: row;
+    align-items: flex-end;
+    margin-bottom: 14px;
+}
+
+.room-body {
+    flex-grow: 1;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.connect-card {
+    width: 560px;
+    max-width: 90%;
+}
+
+.slots {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    flex-grow: 1;
+    align-content: flex-start;
+}
+
+.slot {
+    width: 49.4%;
+    height: 56px;
+    margin-bottom: 8px;
+    border-radius: 14px;
+    background-color: var(--slot);
+    flex-direction: row;
+    align-items: center;
+    padding: 0 14px;
+    border-left-width: 6px;
+    border-color: #2b475a;
+}
+
+.touch .slot {
+    height: 48px;
+    margin-bottom: 6px;
+}
+
+.slot--human {
+    background-color: #1f4157;
+}
+
+.slot--ready {
+    border-color: var(--ice);
+}
+
+.slot--me {
+    background-color: #2c4c33;
+}
+
+.slot-number {
+    width: 30px;
+    font-size: 22px;
+    color: var(--gold);
+}
+
+.slot-name {
+    font-size: 18px;
+    -unity-font-style: bold;
+}
+
+.slot-detail {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.room-footer {
+    flex-direction: row;
+    margin-top: 10px;
+}
+
+.room-footer > .btn {
+    flex-grow: 1;
+    margin-right: 10px;
+}
+
+.room-footer > .btn.last {
+    margin-right: 0;
+    flex-grow: 1.6;
+}
+
+.status {
+    color: var(--gold);
+    font-size: 16px;
+    margin-top: 6px;
+    min-height: 22px;
+}
+
+/* ---------- Garatge ---------- */
+.garage-head {
+    flex-direction: row;
+    align-items: flex-start;
+    margin-bottom: 14px;
+}
+
+.touch .garage-head {
+    margin-bottom: 8px;
+}
+
+.garage-body {
+    flex-direction: row;
+    flex-grow: 1;
+}
+
+.garage-options {
+    width: 42%;
+    min-width: 360px;
+    margin-right: 18px;
+}
+
+.option {
+    flex-direction: row;
+    align-items: center;
+    height: 56px;
+    margin-bottom: 7px;
+    border-radius: 14px;
+    border-width: 1px;
+    border-color: #2f4b5e;
+    background-color: rgba(23, 47, 64, 0.92);
+    padding: 0 5px;
+}
+
+.touch .option {
+    height: 47px;
+    margin-bottom: 5px;
+}
+
+.option--selected {
+    border-color: var(--gold);
+    background-color: rgba(41, 71, 88, 0.96);
+}
+
+.option-text {
+    flex-grow: 1;
+    align-items: center;
+}
+
+.option-title {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    -unity-font-style: bold;
+}
+
+.option-value {
+    font-size: 20px;
+    -unity-font-style: bold;
+}
+
+.touch .option-value {
+    font-size: 18px;
+}
+
+.preview {
+    flex-grow: 1;
+    border-radius: 18px;
+    border-width: 1px;
+    border-color: var(--line);
+    background-color: #132c3e;
+    overflow: hidden;
+    -unity-background-scale-mode: scale-and-crop;
+    justify-content: space-between;
+    padding: 14px 18px;
+}
+
+.preview-caption {
+    font-size: 24px;
+    color: var(--gold);
+}
+
+.garage-footer {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.touch .garage-footer {
+    margin-top: 8px;
+}
+
+.garage-footer .btn--primary {
+    width: 380px;
+}
+
+/* ---------- HUD ---------- */
+.hud {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    padding: 16px 20px;
+}
+
+.touch .hud {
+    padding: 10px 26px;
+}
+
+.hud-top {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.hud-card {
+    background-color: rgba(16, 36, 52, 0.86);
+    border-radius: 16px;
+    border-width: 1px;
+    border-color: #496378;
+    padding: 9px 16px;
+    margin-right: 10px;
+    height: 76px;
+    justify-content: center;
+}
+
+.touch .hud-card {
+    height: 58px;
+    padding: 5px 12px;
+    margin-right: 7px;
+    border-radius: 13px;
+}
+
+.hud-k {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    -unity-font-style: bold;
+}
+
+.touch .hud-k {
+    font-size: 11px;
+}
+
+.hud-v {
+    font-size: 30px;
+    color: var(--text);
+}
+
+.touch .hud-v {
+    font-size: 24px;
+}
+
+.hud-brand {
+    font-size: 25px;
+    color: var(--gold);
+}
+
+.place-big {
+    font-size: 48px;
+    color: var(--gold);
+}
+
+.touch .place-big {
+    font-size: 38px;
+}
+
+.hud-right {
+    position: absolute;
+    right: 20px;
+    bottom: 34px;
+    align-items: flex-end;
+}
+
+.touch .hud-right {
+    right: 26px;
+    top: 76px;
+    bottom: auto;
+}
+
+.map-card {
+    width: 200px;
+    height: 214px;
+    padding: 8px 10px;
+    margin-right: 0;
+}
+
+.touch .map-card {
+    width: 150px;
+    height: 150px;
+    padding: 5px 7px;
+    background-color: rgba(16, 36, 52, 0.62);
+}
+
+.minimap {
+    --minimapa-calcada: #a2d0df;
+    --minimapa-contorn: #54778e;
+    --minimapa-anella: #8be9ed;
+    --minimapa-obstacle: #e34858;
+    --minimapa-punt: #ffd782;
+    --minimapa-caixa: #c889ff;
+    --minimapa-carbo: #ff6a2b;
+    --minimapa-jugador: #ffffff;
+    flex-grow: 1;
+}
+
+.minimap .minimap-landmark {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    margin-top: -6px;
+}
+
+
+.hud-bottom {
+    position: absolute;
+    left: 20px;
+    right: 240px;
+    bottom: 34px;
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.speed-card {
+    width: 270px;
+    height: 154px;
+    padding: 12px 18px;
+}
+
+.touch .speed-card {
+    width: 230px;
+    height: 102px;
+    padding: 6px 12px;
+    background-color: rgba(16, 36, 52, 0.62);
+}
+
+.speed {
+    font-size: 54px;
+    color: var(--text);
+}
+
+.touch .speed {
+    font-size: 32px;
+}
+
+.drift-bar {
+    flex-direction: row;
+    height: 6px;
+    margin-top: 6px;
+}
+
+.drift-segment {
+    flex-grow: 1;
+    flex-basis: 0;
+    background-color: #304b5c;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.drift-segment--gap {
+    margin-right: 6px;
+}
+
+.drift-fill {
+    height: 100%;
+    border-radius: 3px;
+}
+
+.drift-fill--1 { background-color: #56cfff; }
+.drift-fill--2 { background-color: #ffd15c; }
+.drift-fill--3 { background-color: #ff526b; }
+
+.flight-label {
+    margin-top: 7px;
+}
+
+.flight-bar {
+    height: 5px;
+    margin-top: 3px;
+    background-color: #304b5c;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.flight-fill {
+    height: 100%;
+    background-color: #91d6ef;
+    border-radius: 3px;
+}
+
+.flight-fill--exhausted {
+    background-color: #ffbf68;
+}
+
+.ability-divider {
+    width: 1px;
+    height: 46px;
+    margin-left: 18px;
+    margin-right: 16px;
+    background-color: #365263;
+}
+
+.ability-card {
+    height: 76px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.ability-card .icon {
+    width: 50px;
+    height: 50px;
+    margin-right: 12px;
+}
+
+.countdown {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 30%;
+    align-items: center;
+}
+
+.countdown-number {
+    font-size: 128px;
+    color: var(--gold);
+    text-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.touch .countdown-number {
+    font-size: 96px;
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* ---------- Finestres ---------- */
+.modal {
+    width: 560px;
+    max-width: 92%;
+    align-items: stretch;
+    background-color: rgba(13, 32, 46, 0.97);
+    border-radius: 22px;
+    border-width: 1px;
+    border-color: var(--line);
+    padding: 26px 30px;
+}
+
+.modal > .btn {
+    margin-top: 10px;
+}
+
+.modal .title {
+    -unity-text-align: middle-center;
+}
+
+.modal .lead {
+    -unity-text-align: middle-center;
+    margin-bottom: 8px;
+}
+
+.results {
+    width: 840px;
+    max-width: 96%;
+    padding: 20px 26px;
+}
+
+.touch .results {
+    padding: 12px 20px;
+}
+
+.res-row {
+    flex-direction: row;
+    align-items: center;
+    height: 31px;
+    border-radius: 9px;
+    padding: 0 10px;
+}
+
+.touch .res-row {
+    height: 27px;
+}
+
+.res-row--me {
+    background-color: rgba(255, 215, 130, 0.14);
+}
+
+.res-head {
+    height: 24px;
+}
+
+.res-head > .unity-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    -unity-font-style: bold;
+}
+
+.res-name {
+    width: 40%;
+    font-size: 17px;
+    -unity-font-style: bold;
+}
+
+.res-time {
+    width: 20%;
+    color: var(--muted);
+}
+
+.res-gifts {
+    width: 20%;
+    color: var(--gold);
+}
+
+.res-final {
+    width: 20%;
+    color: var(--ice);
+    -unity-font-style: bold;
+}
+
+.res-row .icon {
+    width: 22px;
+    height: 22px;
+    margin-left: 6px;
+}
+
+/* ---------- Controls tàctils ---------- */
+.touch-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.tbtn {
+    position: absolute;
+    border-radius: 999px;
+    background-color: rgba(16, 36, 52, 0.45);
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.35);
+    align-items: center;
+    justify-content: center;
+}
+
+.tbtn--down {
+    background-color: rgba(139, 233, 237, 0.42);
+    border-color: var(--ice);
+    scale: 0.94 0.94;
+}
+
+.tbtn--off {
+    opacity: 0.45;
+}
+
+.tbtn-label {
+    font-size: 15px;
+    color: var(--text);
+    -unity-font-style: bold;
+    letter-spacing: 1px;
+    -unity-text-align: middle-center;
+}
+
+.tbtn .icon {
+    width: 46px;
+    height: 46px;
+}
+
+.tbtn-count {
+    position: absolute;
+    right: 2px;
+    top: -2px;
+    background-color: var(--red);
+    border-radius: 12px;
+    padding: 1px 8px;
+    font-size: 14px;
+    -unity-font-style: bold;
+}
+
+.corner-btns {
+    position: absolute;
+    top: 10px;
+    right: 26px;
+    flex-direction: row;
+}
+
+.sd .round {
+    width: 56px;
+    height: 56px;
+    border-radius: 28px;
+    padding: 0;
+    margin: 0 0 0 8px;
+    background-color: rgba(16, 36, 52, 0.75);
+    border-width: 1px;
+    border-color: #496378;
+    align-items: center;
+    justify-content: center;
+}
+
+.sd .round .icon {
+    width: 30px;
+    height: 30px;
+}
+
+.rotate-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(8, 21, 32, 0.96);
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- Ajustos després de les proves ---------- */
+.touch .hud-bottom {
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    justify-content: center;
+}
+
+.touch .ability-card {
+    display: none;
+}
+
+.room-body {
+    align-items: flex-start;
+}
+
+.menu-hero .lead {
+    max-width: 780px;
+}
+
+/* ---------- Controls del mòbil: gas, derrapatge i volant per inclinació ---------- */
+.tbtn--gas {
+    background-color: rgba(46, 125, 72, 0.5);
+    border-color: rgba(150, 240, 170, 0.6);
+}
+
+.tbtn--gas.tbtn--down {
+    background-color: rgba(92, 214, 128, 0.6);
+    border-color: #b8ffcb;
+}
+
+.tbtn--drift {
+    background-color: rgba(30, 70, 110, 0.5);
+}
+
+.tbtn-label--big {
+    font-size: 24px;
+    letter-spacing: 2px;
+}
+
+.tilt-meter {
+    position: absolute;
+    left: 50%;
+    bottom: 98px;
+    width: 180px;
+    height: 12px;
+    margin-left: -90px;
+    border-radius: 6px;
+    background-color: rgba(16, 36, 52, 0.55);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+.tilt-mid {
+    position: absolute;
+    left: 50%;
+    top: -3px;
+    bottom: -3px;
+    width: 2px;
+    margin-left: -1px;
+    background-color: rgba(255, 255, 255, 0.45);
+}
+
+.tilt-knob {
+    position: absolute;
+    left: 50%;
+    top: -5px;
+    width: 20px;
+    height: 20px;
+    margin-left: -10px;
+    border-radius: 10px;
+    background-color: var(--gold);
+    border-width: 2px;
+    border-color: #ffffff;
+}
+
+/* Garatge al mòbil: el botó de començar va a la capçalera. */
+.garage-start-top {
+    margin-left: 10px;
+    min-width: 210px;
+}
+
+/* Barra d'alçada del vol (controls tàctils) */
+.alt-slider {
+    position: absolute;
+    display: none;
+    border-radius: 38px;
+    background-color: rgba(16, 36, 52, 0.45);
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.35);
+    overflow: hidden;
+}
+.alt-slider--off {
+    opacity: 0.45;
+}
+.alt-fill {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(139, 233, 237, 0.28);
+}
+.alt-label {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    right: 0;
+    -unity-text-align: middle-center;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: rgba(239, 246, 255, 0.75);
+}
+.alt-thumb {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    height: 44px;
+    border-radius: 22px;
+    background-color: rgba(255, 215, 130, 0.9);
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.8);
+    align-items: center;
+    justify-content: center;
+}
+.alt-thumb.tbtn--down {
+    background-color: rgba(92, 214, 128, 0.95);
+    border-color: #b8ffcb;
+}
+.alt-thumb .icon {
+    width: 22px;
+    height: 22px;
+}

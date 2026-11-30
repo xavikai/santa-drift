@@ -11,6 +11,6 @@ Joc de curses de trineus voladors amb set rivals, partides en línia de fins a v
 
 La [guia interactiva de l'alumnat](https://santa-drift-racer.pages.dev/guia/) és pública. El [paquet de l'aula](carpeta-alumnat-santa-drift.zip) conté la plantilla de Blender per a vuit personatges i tres animals, la plantilla de Photoshop i les instruccions de prova i lliurament.
 
-Les [cartes de missió](https://santa-drift-racer.pages.dev/guia/missions.html) reparteixen els encàrrecs 3D i d'interfície entre onze alumnes i inclouen el pla de les sis sessions.
+Les [cartes de missió](https://santa-drift-racer.pages.dev/guia/missions.html) tenen un QR per cada asset editable d’`Assets/ALUMNAT` i inclouen el pla de les sis sessions. El catàleg i els QR es generen amb `python tools/alumnat/genera-cartes.py` (Pillow i ReportLab).
 
 Consulta les [instruccions de desplegament](DEPLOYMENT.md) i el [registre de validació](VALIDATION.md).
