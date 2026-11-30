@@ -562,7 +562,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-desactivat.png",
-      "title": "Boto desactivat",
+      "title": "Botó desactivat",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-desactivat.png",
       "dimensions": "360 × 108 px",
@@ -578,7 +578,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-fletxa-dreta-desactivat.png",
-      "title": "Boto fletxa dreta desactivat",
+      "title": "Botó fletxa dreta desactivat",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-fletxa-dreta-desactivat.png",
       "dimensions": "96 × 92 px",
@@ -594,11 +594,11 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-fletxa-dreta-hover.png",
-      "title": "Boto fletxa dreta hover",
+      "title": "Botó fletxa dreta hover",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-fletxa-dreta-hover.png",
       "dimensions": "96 × 92 px",
-      "state": "Ratolí a sobre",
+      "state": "Hover (ratolí a sobre)",
       "where": "Fletxa › dels selectors",
       "fit": "s'estira a la mida",
       "note": "",
@@ -610,7 +610,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-fletxa-dreta-premut.png",
-      "title": "Boto fletxa dreta premut",
+      "title": "Botó fletxa dreta premut",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-fletxa-dreta-premut.png",
       "dimensions": "96 × 92 px",
@@ -626,7 +626,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-fletxa-dreta.png",
-      "title": "Boto fletxa dreta",
+      "title": "Fletxa dreta",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-fletxa-dreta.png",
       "dimensions": "96 × 92 px",
@@ -642,7 +642,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-fletxa-esquerra-desactivat.png",
-      "title": "Boto fletxa esquerra desactivat",
+      "title": "Botó fletxa esquerra desactivat",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-fletxa-esquerra-desactivat.png",
       "dimensions": "96 × 92 px",
@@ -658,11 +658,11 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-fletxa-esquerra-hover.png",
-      "title": "Boto fletxa esquerra hover",
+      "title": "Botó fletxa esquerra hover",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-fletxa-esquerra-hover.png",
       "dimensions": "96 × 92 px",
-      "state": "Ratolí a sobre",
+      "state": "Hover (ratolí a sobre)",
       "where": "Fletxa ‹ dels selectors",
       "fit": "s'estira a la mida",
       "note": "",
@@ -674,7 +674,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-fletxa-esquerra-premut.png",
-      "title": "Boto fletxa esquerra premut",
+      "title": "Botó fletxa esquerra premut",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-fletxa-esquerra-premut.png",
       "dimensions": "96 × 92 px",
@@ -690,7 +690,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-fletxa-esquerra.png",
-      "title": "Boto fletxa esquerra",
+      "title": "Fletxa esquerra",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-fletxa-esquerra.png",
       "dimensions": "96 × 92 px",
@@ -706,11 +706,11 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-hover.png",
-      "title": "Boto hover",
+      "title": "Botó hover",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-hover.png",
       "dimensions": "360 × 108 px",
-      "state": "Ratolí a sobre",
+      "state": "Hover (ratolí a sobre)",
       "where": "La resta de botons",
       "fit": "9-slice (36 px)",
       "note": "",
@@ -722,7 +722,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-premut.png",
-      "title": "Boto premut",
+      "title": "Botó premut",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-premut.png",
       "dimensions": "360 × 108 px",
@@ -738,7 +738,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-principal-desactivat.png",
-      "title": "Boto principal desactivat",
+      "title": "Botó principal desactivat",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-principal-desactivat.png",
       "dimensions": "360 × 108 px",
@@ -754,11 +754,11 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-principal-hover.png",
-      "title": "Boto principal hover",
+      "title": "Botó principal hover",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-principal-hover.png",
       "dimensions": "360 × 108 px",
-      "state": "Ratolí a sobre",
+      "state": "Hover (ratolí a sobre)",
       "where": "Botons importants (JUGAR, A LA GRAELLA!...)",
       "fit": "9-slice (36 px)",
       "note": "",
@@ -770,7 +770,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-principal-premut.png",
-      "title": "Boto principal premut",
+      "title": "Botó principal premut",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-principal-premut.png",
       "dimensions": "360 × 108 px",
@@ -786,7 +786,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-principal.png",
-      "title": "Boto principal",
+      "title": "Botó principal",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-principal.png",
       "dimensions": "360 × 108 px",
@@ -802,7 +802,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-rodo-desactivat.png",
-      "title": "Boto rodo desactivat",
+      "title": "Botó rodó desactivat",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-rodo-desactivat.png",
       "dimensions": "112 × 112 px",
@@ -818,11 +818,11 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-rodo-hover.png",
-      "title": "Boto rodo hover",
+      "title": "Botó rodó hover",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-rodo-hover.png",
       "dimensions": "112 × 112 px",
-      "state": "Ratolí a sobre",
+      "state": "Hover (ratolí a sobre)",
       "where": "Botó rodó de pausa (cantonada)",
       "fit": "s'estira a la mida",
       "note": "",
@@ -834,7 +834,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-rodo-premut.png",
-      "title": "Boto rodo premut",
+      "title": "Botó rodó premut",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-rodo-premut.png",
       "dimensions": "112 × 112 px",
@@ -850,7 +850,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-rodo.png",
-      "title": "Boto rodo",
+      "title": "Botó rodó",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-rodo.png",
       "dimensions": "112 × 112 px",
@@ -866,7 +866,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-secundari-desactivat.png",
-      "title": "Boto secundari desactivat",
+      "title": "Botó secundari desactivat",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-secundari-desactivat.png",
       "dimensions": "360 × 108 px",
@@ -882,11 +882,11 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-secundari-hover.png",
-      "title": "Boto secundari hover",
+      "title": "Botó secundari hover",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-secundari-hover.png",
       "dimensions": "360 × 108 px",
-      "state": "Ratolí a sobre",
+      "state": "Hover (ratolí a sobre)",
       "where": "Botons secundaris (MENÚ, SURT...)",
       "fit": "9-slice (36 px)",
       "note": "",
@@ -898,7 +898,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-secundari-premut.png",
-      "title": "Boto secundari premut",
+      "title": "Botó secundari premut",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-secundari-premut.png",
       "dimensions": "360 × 108 px",
@@ -914,7 +914,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-secundari.png",
-      "title": "Boto secundari",
+      "title": "Botó secundari",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto-secundari.png",
       "dimensions": "360 × 108 px",
@@ -930,7 +930,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto.png",
-      "title": "Boto",
+      "title": "Botó",
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/boto.png",
       "dimensions": "360 × 108 px",
@@ -1370,7 +1370,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/opcio-seleccionada.png",
-      "title": "Opcio seleccionada",
+      "title": "Opció seleccionada",
       "group": "Garatge",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/opcio-seleccionada.png",
       "dimensions": "640 × 112 px",
@@ -1386,7 +1386,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/opcio.png",
-      "title": "Opcio",
+      "title": "Opció",
       "group": "Garatge",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/opcio.png",
       "dimensions": "640 × 112 px",
@@ -1590,7 +1590,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/fitxes/referencies/tactil-derrapa-premut.png",
-      "title": "Tactil derrapa premut",
+      "title": "Tàctil derrapa premut",
       "group": "Controls tàctils",
       "preview": "assets/fitxes/referencies/tactil-derrapa-premut.png",
       "dimensions": "256 × 256 px",
@@ -1606,7 +1606,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/fitxes/referencies/tactil-derrapa.png",
-      "title": "Tactil derrapa",
+      "title": "Tàctil derrapa",
       "group": "Controls tàctils",
       "preview": "assets/fitxes/referencies/tactil-derrapa.png",
       "dimensions": "256 × 256 px",
@@ -1622,7 +1622,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/fitxes/referencies/tactil-dreta-premut.png",
-      "title": "Tactil dreta premut",
+      "title": "Tàctil dreta premut",
       "group": "Controls tàctils",
       "preview": "assets/fitxes/referencies/tactil-dreta-premut.png",
       "dimensions": "256 × 256 px",
@@ -1638,7 +1638,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/fitxes/referencies/tactil-dreta.png",
-      "title": "Tactil dreta",
+      "title": "Tàctil dreta",
       "group": "Controls tàctils",
       "preview": "assets/fitxes/referencies/tactil-dreta.png",
       "dimensions": "256 × 256 px",
@@ -1654,7 +1654,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/fitxes/referencies/tactil-esquerra-premut.png",
-      "title": "Tactil esquerra premut",
+      "title": "Tàctil esquerra premut",
       "group": "Controls tàctils",
       "preview": "assets/fitxes/referencies/tactil-esquerra-premut.png",
       "dimensions": "256 × 256 px",
@@ -1670,7 +1670,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/fitxes/referencies/tactil-esquerra.png",
-      "title": "Tactil esquerra",
+      "title": "Tàctil esquerra",
       "group": "Controls tàctils",
       "preview": "assets/fitxes/referencies/tactil-esquerra.png",
       "dimensions": "256 × 256 px",
@@ -1686,7 +1686,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/fitxes/referencies/tactil-fre-premut.png",
-      "title": "Tactil fre premut",
+      "title": "Tàctil fre premut",
       "group": "Controls tàctils",
       "preview": "assets/fitxes/referencies/tactil-fre-premut.png",
       "dimensions": "256 × 256 px",
@@ -1702,7 +1702,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/fitxes/referencies/tactil-fre.png",
-      "title": "Tactil fre",
+      "title": "Tàctil fre",
       "group": "Controls tàctils",
       "preview": "assets/fitxes/referencies/tactil-fre.png",
       "dimensions": "256 × 256 px",
@@ -1718,7 +1718,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/fitxes/referencies/tactil-gas-premut.png",
-      "title": "Tactil gas premut",
+      "title": "Tàctil gas premut",
       "group": "Controls tàctils",
       "preview": "assets/fitxes/referencies/tactil-gas-premut.png",
       "dimensions": "256 × 256 px",
@@ -1734,7 +1734,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/fitxes/referencies/tactil-gas.png",
-      "title": "Tactil gas",
+      "title": "Tàctil gas",
       "group": "Controls tàctils",
       "preview": "assets/fitxes/referencies/tactil-gas.png",
       "dimensions": "256 × 256 px",
@@ -1750,7 +1750,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-habilitat-premut.png",
-      "title": "Tactil habilitat premut",
+      "title": "Tàctil habilitat premut",
       "group": "Controls tàctils",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-habilitat-premut.png",
       "dimensions": "256 × 256 px",
@@ -1766,7 +1766,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-habilitat.png",
-      "title": "Tactil habilitat",
+      "title": "Tàctil habilitat",
       "group": "Controls tàctils",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/tactil-habilitat.png",
       "dimensions": "256 × 256 px",
@@ -1782,7 +1782,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/fitxes/referencies/tactil-recupera-premut.png",
-      "title": "Tactil recupera premut",
+      "title": "Tàctil recupera premut",
       "group": "Controls tàctils",
       "preview": "assets/fitxes/referencies/tactil-recupera-premut.png",
       "dimensions": "128 × 128 px",
@@ -1798,7 +1798,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/fitxes/referencies/tactil-recupera.png",
-      "title": "Tactil recupera",
+      "title": "Tàctil recupera",
       "group": "Controls tàctils",
       "preview": "assets/fitxes/referencies/tactil-recupera.png",
       "dimensions": "128 × 128 px",
@@ -1814,7 +1814,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/fitxes/referencies/tactil-regal-premut.png",
-      "title": "Tactil regal premut",
+      "title": "Tàctil regal premut",
       "group": "Controls tàctils",
       "preview": "assets/fitxes/referencies/tactil-regal-premut.png",
       "dimensions": "256 × 256 px",
@@ -1830,7 +1830,7 @@ const racerAssetCards = {
       "type": "UI",
       "folder": "Assets/ALUMNAT/UI",
       "reference": "assets/fitxes/referencies/tactil-regal.png",
-      "title": "Tactil regal",
+      "title": "Tàctil regal",
       "group": "Controls tàctils",
       "preview": "assets/fitxes/referencies/tactil-regal.png",
       "dimensions": "256 × 256 px",
@@ -1866,7 +1866,7 @@ const racerAssetCards = {
       "group": "Botons",
       "preview": "assets/carpeta-alumnat-santa-drift/plantilla-ui/peces/xip-hover.png",
       "dimensions": "240 × 80 px",
-      "state": "Ratolí a sobre",
+      "state": "Hover (ratolí a sobre)",
       "where": "Interruptors petits del menú (SO, CONTROLS...)",
       "fit": "9-slice (38 px)",
       "note": "",
@@ -1887,6 +1887,485 @@ const racerAssetCards = {
       "fit": "9-slice (38 px)",
       "note": "",
       "qr": "assets/fitxes/qr/xip.png.png"
+    }
+  ],
+  "cards": [
+    {
+      "id": "animal-camell.glb",
+      "files": [
+        "animal-camell.glb"
+      ]
+    },
+    {
+      "id": "animal-husky.glb",
+      "files": [
+        "animal-husky.glb"
+      ]
+    },
+    {
+      "id": "animal-ren.glb",
+      "files": [
+        "animal-ren.glb"
+      ]
+    },
+    {
+      "id": "adorn-bastons.glb",
+      "files": [
+        "adorn-bastons.glb"
+      ]
+    },
+    {
+      "id": "adorn-campanetes.glb",
+      "files": [
+        "adorn-campanetes.glb"
+      ]
+    },
+    {
+      "id": "adorn-estrelles.glb",
+      "files": [
+        "adorn-estrelles.glb"
+      ]
+    },
+    {
+      "id": "trineu-caramel.glb",
+      "files": [
+        "trineu-caramel.glb"
+      ]
+    },
+    {
+      "id": "trineu-classic.glb",
+      "files": [
+        "trineu-classic.glb"
+      ]
+    },
+    {
+      "id": "trineu-esportiu.glb",
+      "files": [
+        "trineu-esportiu.glb"
+      ]
+    },
+    {
+      "id": "anella-vent.glb",
+      "files": [
+        "anella-vent.glb"
+      ]
+    },
+    {
+      "id": "arbre-gegant.glb",
+      "files": [
+        "arbre-gegant.glb"
+      ]
+    },
+    {
+      "id": "arc-sortida.glb",
+      "files": [
+        "arc-sortida.glb"
+      ]
+    },
+    {
+      "id": "avet.glb",
+      "files": [
+        "avet.glb"
+      ]
+    },
+    {
+      "id": "bola-de-neu.glb",
+      "files": [
+        "bola-de-neu.glb"
+      ]
+    },
+    {
+      "id": "caganer-amagat.glb",
+      "files": [
+        "caganer-amagat.glb"
+      ]
+    },
+    {
+      "id": "caixa-sorpresa.glb",
+      "files": [
+        "caixa-sorpresa.glb"
+      ]
+    },
+    {
+      "id": "carbo.glb",
+      "files": [
+        "carbo.glb"
+      ]
+    },
+    {
+      "id": "casa.glb",
+      "files": [
+        "casa.glb"
+      ]
+    },
+    {
+      "id": "fanal.glb",
+      "files": [
+        "fanal.glb"
+      ]
+    },
+    {
+      "id": "ninot-obstacle.glb",
+      "files": [
+        "ninot-obstacle.glb"
+      ]
+    },
+    {
+      "id": "regal.glb",
+      "files": [
+        "regal.glb"
+      ]
+    },
+    {
+      "id": "tio-pista.glb",
+      "files": [
+        "tio-pista.glb"
+      ]
+    },
+    {
+      "id": "avis.png",
+      "files": [
+        "avis.png"
+      ]
+    },
+    {
+      "id": "boto-fletxa-dreta.png",
+      "files": [
+        "boto-fletxa-dreta.png",
+        "boto-fletxa-dreta-hover.png",
+        "boto-fletxa-dreta-premut.png",
+        "boto-fletxa-dreta-desactivat.png"
+      ]
+    },
+    {
+      "id": "boto-fletxa-esquerra.png",
+      "files": [
+        "boto-fletxa-esquerra.png",
+        "boto-fletxa-esquerra-hover.png",
+        "boto-fletxa-esquerra-premut.png",
+        "boto-fletxa-esquerra-desactivat.png"
+      ]
+    },
+    {
+      "id": "boto-principal.png",
+      "files": [
+        "boto-principal.png",
+        "boto-principal-hover.png",
+        "boto-principal-premut.png",
+        "boto-principal-desactivat.png"
+      ]
+    },
+    {
+      "id": "boto-rodo.png",
+      "files": [
+        "boto-rodo.png",
+        "boto-rodo-hover.png",
+        "boto-rodo-premut.png",
+        "boto-rodo-desactivat.png"
+      ]
+    },
+    {
+      "id": "boto-secundari.png",
+      "files": [
+        "boto-secundari.png",
+        "boto-secundari-hover.png",
+        "boto-secundari-premut.png",
+        "boto-secundari-desactivat.png"
+      ]
+    },
+    {
+      "id": "boto.png",
+      "files": [
+        "boto.png",
+        "boto-hover.png",
+        "boto-premut.png",
+        "boto-desactivat.png"
+      ]
+    },
+    {
+      "id": "compte-1.png",
+      "files": [
+        "compte-1.png"
+      ]
+    },
+    {
+      "id": "compte-2.png",
+      "files": [
+        "compte-2.png"
+      ]
+    },
+    {
+      "id": "compte-3.png",
+      "files": [
+        "compte-3.png"
+      ]
+    },
+    {
+      "id": "compte-som-hi.png",
+      "files": [
+        "compte-som-hi.png"
+      ]
+    },
+    {
+      "id": "fila-resultat.png",
+      "files": [
+        "fila-resultat.png",
+        "fila-resultat-jo.png"
+      ]
+    },
+    {
+      "id": "fons-menu.png",
+      "files": [
+        "fons-menu.png"
+      ]
+    },
+    {
+      "id": "font-text.ttf",
+      "files": [
+        "font-text.ttf"
+      ]
+    },
+    {
+      "id": "font-titols.ttf",
+      "files": [
+        "font-titols.ttf"
+      ]
+    },
+    {
+      "id": "icona-amunt.png",
+      "files": [
+        "icona-amunt.png"
+      ]
+    },
+    {
+      "id": "icona-avall.png",
+      "files": [
+        "icona-avall.png"
+      ]
+    },
+    {
+      "id": "icona-caganer.png",
+      "files": [
+        "icona-caganer.png"
+      ]
+    },
+    {
+      "id": "icona-dreta.png",
+      "files": [
+        "icona-dreta.png"
+      ]
+    },
+    {
+      "id": "icona-esquerra.png",
+      "files": [
+        "icona-esquerra.png"
+      ]
+    },
+    {
+      "id": "icona-estrella.png",
+      "files": [
+        "icona-estrella.png"
+      ]
+    },
+    {
+      "id": "icona-floc.png",
+      "files": [
+        "icona-floc.png"
+      ]
+    },
+    {
+      "id": "icona-habilitat-bola.png",
+      "files": [
+        "icona-habilitat-bola.png"
+      ]
+    },
+    {
+      "id": "icona-habilitat-buida.png",
+      "files": [
+        "icona-habilitat-buida.png"
+      ]
+    },
+    {
+      "id": "icona-habilitat-carbo.png",
+      "files": [
+        "icona-habilitat-carbo.png"
+      ]
+    },
+    {
+      "id": "icona-habilitat-escut.png",
+      "files": [
+        "icona-habilitat-escut.png"
+      ]
+    },
+    {
+      "id": "icona-habilitat-galetes.png",
+      "files": [
+        "icona-habilitat-galetes.png"
+      ]
+    },
+    {
+      "id": "icona-habilitat-reis.png",
+      "files": [
+        "icona-habilitat-reis.png"
+      ]
+    },
+    {
+      "id": "icona-pausa.png",
+      "files": [
+        "icona-pausa.png"
+      ]
+    },
+    {
+      "id": "icona-recupera.png",
+      "files": [
+        "icona-recupera.png"
+      ]
+    },
+    {
+      "id": "icona-regal.png",
+      "files": [
+        "icona-regal.png"
+      ]
+    },
+    {
+      "id": "logo-hud.png",
+      "files": [
+        "logo-hud.png"
+      ]
+    },
+    {
+      "id": "logo.png",
+      "files": [
+        "logo.png"
+      ]
+    },
+    {
+      "id": "opcio.png",
+      "files": [
+        "opcio.png",
+        "opcio-seleccionada.png"
+      ]
+    },
+    {
+      "id": "panell-hud.png",
+      "files": [
+        "panell-hud.png"
+      ]
+    },
+    {
+      "id": "panell-resultats.png",
+      "files": [
+        "panell-resultats.png"
+      ]
+    },
+    {
+      "id": "panell.png",
+      "files": [
+        "panell.png"
+      ]
+    },
+    {
+      "id": "placa.png",
+      "files": [
+        "placa.png",
+        "placa-jo.png"
+      ]
+    },
+    {
+      "id": "resistencia-vol-carrega.png",
+      "files": [
+        "resistencia-vol-carrega.png",
+        "resistencia-vol-carrega-recarregant.png"
+      ]
+    },
+    {
+      "id": "resistencia-vol-fons.png",
+      "files": [
+        "resistencia-vol-fons.png"
+      ]
+    },
+    {
+      "id": "santadrift.uss",
+      "files": [
+        "santadrift.uss"
+      ]
+    },
+    {
+      "id": "tactil-alcada-boto.png",
+      "files": [
+        "tactil-alcada-boto.png",
+        "tactil-alcada-boto-premut.png"
+      ]
+    },
+    {
+      "id": "tactil-alcada.png",
+      "files": [
+        "tactil-alcada.png"
+      ]
+    },
+    {
+      "id": "tactil-derrapa.png",
+      "files": [
+        "tactil-derrapa.png",
+        "tactil-derrapa-premut.png"
+      ]
+    },
+    {
+      "id": "tactil-dreta.png",
+      "files": [
+        "tactil-dreta.png",
+        "tactil-dreta-premut.png"
+      ]
+    },
+    {
+      "id": "tactil-esquerra.png",
+      "files": [
+        "tactil-esquerra.png",
+        "tactil-esquerra-premut.png"
+      ]
+    },
+    {
+      "id": "tactil-fre.png",
+      "files": [
+        "tactil-fre.png",
+        "tactil-fre-premut.png"
+      ]
+    },
+    {
+      "id": "tactil-gas.png",
+      "files": [
+        "tactil-gas.png",
+        "tactil-gas-premut.png"
+      ]
+    },
+    {
+      "id": "tactil-habilitat.png",
+      "files": [
+        "tactil-habilitat.png",
+        "tactil-habilitat-premut.png"
+      ]
+    },
+    {
+      "id": "tactil-recupera.png",
+      "files": [
+        "tactil-recupera.png",
+        "tactil-recupera-premut.png"
+      ]
+    },
+    {
+      "id": "tactil-regal.png",
+      "files": [
+        "tactil-regal.png",
+        "tactil-regal-premut.png"
+      ]
+    },
+    {
+      "id": "xip.png",
+      "files": [
+        "xip.png",
+        "xip-hover.png",
+        "xip-actiu.png"
+      ]
     }
   ],
   "palette": "assets/fitxes/referencies/paleta-santa-drift.png",

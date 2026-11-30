@@ -24,7 +24,7 @@
       <div class="wrap mission-intro">
         <p class="eyebrow">Santa Drift Racer</p>
         <h1>Cartes de<br> <em>missió.</em></h1>
-        <p class="intro">Cada carta correspon a una peça de la carpeta ALUMNAT. Escaneja el QR per veure què has de redissenyar i com provar-ho a Unity.</p>
+        <p class="intro">Dues baralles per al taller del Racer. Cada carta té un QR amb la referència, els fitxers i les proves de la seva peça.</p>
         <p class="mission-time">3 setmanes <span></span> 6 sessions <span></span> 20 hores</p>
       </div>
     </div>
@@ -36,7 +36,8 @@
             <label>Tipus de peça <select id="card-type"><option value="">Totes les peces</option><option value="3D">Models 3D</option><option value="UI">Interfície</option></select></label>
             <label>Busca una peça <input type="search" id="card-search" placeholder="Nom o fitxer"></label>
           </div>
-          <div class="draw-actions"><button class="button primary" id="draw" type="button">Treu una carta</button><button class="button secondary" id="print" type="button">Imprimeix les cartes visibles</button><button class="text-button" id="undo" type="button">Torna l’última carta</button></div>
+          <div class="draw-actions"><button class="button primary" id="draw" type="button">Treu una carta</button><a class="button secondary" href="assets/cartes-racer-doble-cara.pdf" download>Descarrega el PDF a doble cara</a><button class="text-button" id="undo" type="button">Torna l’última carta</button></div>
+          <p class="small">Cartes de 61,5 × 95 mm. Imprimeix en A4 a mida real (100 %), a doble cara i girant per la vora llarga.</p>
           <p id="deck-progress" class="deck-progress" aria-live="polite"></p>
           <div id="drawn-card" class="drawn-card" hidden></div>
         </div>
@@ -48,7 +49,10 @@
             <li><strong>Missió validada.</strong> Prova la teva peça a Unity i guarda una captura del resultat.</li>
           </ol>
         </div>
-        <div id="deck" class="mission-grid"></div>
+        <div id="deck" class="deck-categories">
+          <section id="deck-3d" aria-labelledby="deck-3d-title"><h3 id="deck-3d-title">Modelat 3D</h3><div class="mission-grid"></div></section>
+          <section id="deck-ui" aria-labelledby="deck-ui-title"><h3 id="deck-ui-title">Interfície (UI)</h3><div class="mission-grid"></div></section>
+        </div>
         <p id="deck-empty" hidden>Cap peça coincideix amb la cerca.</p>
         <noscript>Activa el JavaScript per consultar, sortejar o imprimir les cartes.</noscript>
       </section>

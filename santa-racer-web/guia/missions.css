@@ -14,12 +14,17 @@
 button:disabled { opacity: .58; cursor: default; }
 .text-button { padding: .4rem 0; border: 0; background: none; color: var(--blue); cursor: pointer; font-weight: 700; text-decoration: underline; }
 .deck-progress { margin-top: .65rem; font-weight: 700; }
+.draw-panel > .small { margin-top: .6rem; }
 .drawn-card .mission-card { margin-top: .85rem; max-width: 32rem; }
 .shared-rules { padding: 1rem 0 1.3rem; }
 .shared-rules h3 { margin-block: .4rem; }
 .shared-rules ol { color: var(--muted); margin: .5rem 0 0; padding-left: 1.3rem; }
 .shared-rules li + li { margin-top: .35rem; }
 .mission-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.deck-categories section + section { margin-top: 2rem; }
+.deck-categories h3[id] { margin-bottom: .75rem; }
+#deck-3d-title { color: #185773; }
+#deck-ui-title { color: #974807; }
 .mission-card { min-width: 0; background: white; border: 1px solid var(--edge); border-top: 4px solid #2b6380; border-radius: 10px; padding: .9rem; display: flex; flex-direction: column; gap: .55rem; }
 .mission-card[data-kind="UI"] { border-top-color: #ac722f; }
 .mission-card[data-drawn="true"] { border-color: #559ab5; }
@@ -27,12 +32,18 @@ button:disabled { opacity: .58; cursor: default; }
 .mission-card h3 { font-size: 1.18rem; margin-top: .2rem; }
 .mission-card p { color: var(--muted); font-size: .93rem; }
 .mission-card code { display: block; }
-.card-access { margin-top: auto; display: grid; grid-template-columns: 5rem minmax(0, 1fr); align-items: center; column-gap: .6rem; font-size: .9rem; font-weight: 700; }
+.card-files { margin: 0; padding: 0; list-style: none; font-size: .85rem; }
+.card-files li + li { margin-top: .35rem; }
+.card-access { display: block; width: 5rem; margin-top: auto; }
 .card-access img { width: 100%; height: auto; }
 .asset-detail { margin-top: 1.2rem; }
 #asset-title { font-size: clamp(2rem, 5vw, 3.7rem); }
 .asset-preview { display: block; width: 100%; max-height: 22rem; object-fit: contain; margin-bottom: .9rem; }
 .asset-font { font-family: ReferenceFont, sans-serif; font-size: 1.5rem; }
+.asset-subtasks h2 { font-size: 1.1rem; margin-top: .8rem; }
+.asset-subtasks ul { padding: 0; list-style: none; }
+.asset-subtasks li + li { margin-top: .5rem; }
+.asset-subtasks strong, .asset-subtasks a { display: block; overflow-wrap: anywhere; }
 #asset-palette { margin-top: .9rem; }
 .sessions { list-style: none; counter-reset: session; padding: 0; margin: 0; }
 .sessions li { counter-increment: session; display: grid; grid-template-columns: minmax(8rem, .85fr) minmax(0, 3fr); gap: .75rem 1.4rem; padding: 1rem 0; border-bottom: 1px solid var(--edge); }
@@ -58,7 +69,7 @@ button:disabled { opacity: .58; cursor: default; }
   .mission-card { display: inline-flex; width: 100%; break-inside: avoid; border: 1px solid #555 !important; margin-bottom: 4mm; padding: 3mm; gap: 2mm; }
   .mission-card h3 { font-size: 11pt; }
   .mission-card p, .card-id { font-size: 8.5pt; }
-  .card-access { grid-template-columns: 27mm minmax(0, 1fr); gap: 2mm; }
+  .card-access { width: 27mm; }
   .class-schedule { break-before: page; }
   .sessions li { break-inside: avoid; }
 }

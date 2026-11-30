@@ -1,6 +1,7 @@
 const get = id => document.getElementById(id);
 const id = new URLSearchParams(location.search).get('a');
 const asset = racerAssetCards.assets.find(card => card.id === id);
+const card = racerAssetCards.cards.find(card => card.files.includes(id));
 
 function addSpec(label, value) {
   if (!value) return;
@@ -78,7 +79,25 @@ function uiSteps() {
   if (asset.dimensions) {
     addStep('Redissenya la imatge', 'Obre el PNG de referència i conserva les dimensions del llenç i la transparència. Respecta la proporció i l’espai destinat al text o a la icona.');
   }
-  addStep('Substitueix el fitxer', `Desa ${asset.filename} a ${asset.folder} amb aquest mateix nom.`);
+  if (card?.files.length > 1) {
+    get('asset-subtasks').hidden = false;
+    get('asset-download').hidden = true;
+    for (const id of card.files) {
+      const file = racerAssetCards.assets.find(asset => asset.id === id);
+      const item = document.createElement('li');
+      const state = document.createElement('strong');
+      state.textContent = file.state || 'Base';
+      const link = document.createElement('a');
+      link.textContent = file.filename;
+      link.href = file.reference;
+      link.download = file.filename;
+      item.append(state, link);
+      get('asset-files').append(item);
+    }
+    addStep('Substitueix els fitxers', `Prepara els estats de la llista de subtasques i desa’ls a ${asset.folder} amb els noms indicats.`);
+  } else {
+    addStep('Substitueix el fitxer', `Desa ${asset.filename} a ${asset.folder} amb aquest mateix nom.`);
+  }
   const flight = asset.filename.startsWith('resistencia-vol-')
     ? ' A Cursa · HUD, fes servir el selector Resistència de vol per provar els estats de la barra.'
     : asset.filename.startsWith('tactil-')

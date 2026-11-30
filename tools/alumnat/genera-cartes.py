@@ -17,7 +17,7 @@ GUIDE = ROOT / 'santa-racer-web/guia'
 KIT = GUIDE / 'assets/carpeta-alumnat-santa-drift'
 PUBLIC = 'https://santa-drift-racer.pages.dev/guia/'
 STATES = {
-    'hover': 'Ratolí a sobre', 'premut': 'Premut', 'desactivat': 'Desactivat',
+    'hover': 'Hover (ratolí a sobre)', 'premut': 'Premut', 'desactivat': 'Desactivat',
     'actiu': 'Actiu', 'seleccionada': 'Seleccionada', 'jo': 'Jugador', 'recarregant': 'Recarregant',
 }
 CUSTOM_UI = {
@@ -26,6 +26,8 @@ CUSTOM_UI = {
     'SantaDrift.uss': ('Full d’estil de la interfície', 'Pantalles i HUD del joc', 'Edita els selectors USS per ajustar els colors, les mides o els marges. Conserva els noms de les classes i comprova la distribució a escriptori i mòbil.'),
 }
 PNG_TITLES = {
+    'boto-fletxa-dreta.png': 'Fletxa dreta',
+    'boto-fletxa-esquerra.png': 'Fletxa esquerra',
     'resistencia-vol-fons.png': 'Fons de la barra de resistència',
     'resistencia-vol-carrega.png': 'Càrrega de la barra de resistència',
     'resistencia-vol-carrega-recarregant.png': 'Càrrega de la barra de resistència · Recarregant',
@@ -33,6 +35,7 @@ PNG_TITLES = {
     'tactil-alcada-boto.png': 'Mànec del control d’alçada',
     'tactil-alcada-boto-premut.png': 'Mànec del control d’alçada · Premut',
 }
+UI_WORDS = {'boto': 'botó', 'rodo': 'rodó', 'tactil': 'tàctil', 'opcio': 'opció', 'alcada': 'alçada'}
 
 
 def reference(source, *alternatives):
@@ -107,7 +110,7 @@ for source in sorted(ui.iterdir()):
         with Image.open(source) as image:
             width, height = image.size
         asset.update(
-            title=PNG_TITLES.get(source.name, source.stem.replace('-', ' ').capitalize()),
+            title=PNG_TITLES.get(source.name, ' '.join(UI_WORDS.get(word, word) for word in source.stem.split('-')).capitalize()),
             group=piece['group'] if piece else 'Icones',
             preview=asset['reference'], dimensions=f'{width} × {height} px', state=STATES.get(state),
             where=piece['where'] if piece else {'icona-avall.png': 'Fletxa avall de la interfície'}.get(source.name, ''),
@@ -126,8 +129,20 @@ palette = reference(ASSETS / 'ALUMNAT/MODELS/paleta-santa-drift.png', KIT / 'pal
 license_path = GUIDE / 'assets/fitxes/referencies/Llicencies-tipografies.txt'
 license_text = (ui / license_path.name).read_text(encoding='utf-8-sig')
 license_path.write_text('\n'.join(line.rstrip() for line in license_text.splitlines()) + '\n', encoding='utf-8', newline='\n')
-manifest = dict(assets=deck, palette=palette, fontLicense=license_path.relative_to(GUIDE).as_posix())
+by_id = {item['id']: item for item in deck}
+cards = []
+for item in deck:
+    if item.get('kind') == 'Conductors':
+        continue
+    piece, state = ui_details.get(item['filename'], (None, None))
+    if state and state != 'base' and piece['files']['base'] in by_id:
+        continue
+    files = [item['id']]
+    if piece and state == 'base':
+        files = [name for name in piece['files'].values() if name in by_id]
+    cards.append(dict(id=item['id'], files=files))
+manifest = dict(assets=deck, cards=cards, palette=palette, fontLicense=license_path.relative_to(GUIDE).as_posix())
 (GUIDE / 'assets/fitxes-data.js').write_text(
     'const racerAssetCards = ' + json.dumps(manifest, ensure_ascii=False, indent=2) + ';\n', encoding='utf-8', newline='\n'
 )
-print(f"{sum(item['type'] == '3D' for item in deck)} fitxes 3D · {sum(item['type'] == 'UI' for item in deck)} fitxes UI")
+print(f"{sum(by_id[card['id']]['type'] == '3D' for card in cards)} cartes 3D · {sum(by_id[card['id']]['type'] == 'UI' for card in cards)} cartes UI")
