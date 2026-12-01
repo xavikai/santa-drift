@@ -1,0 +1,44 @@
+name: Publica la guia de Santa Drift
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - 'santa-racer-web/guia/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Obre el repositori
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout: santa-racer-web/guia
+          persist-credentials: false
+
+      - name: Configura GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empaqueta la guia
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: santa-racer-web/guia
+
+      - name: Publica la guia
+        id: deployment
+        uses: actions/deploy-pages@v4
