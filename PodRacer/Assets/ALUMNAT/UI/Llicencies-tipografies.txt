@@ -1,3 +1,13 @@
+Tipografies de la interfície de l’alumnat
+
+Bungee - SIL Open Font License 1.1
+Copyright 2023 The Bungee Project Authors (https://github.com/djrrb/Bungee)
+
+DynaPuff - SIL Open Font License 1.1
+Copyright 2021 The DynaPuff Project Authors (https://github.com/googlefonts/dynapuff)
+
+El text de la llicència OFL 1.1 es reprodueix a continuació amb els avisos de les tipografies base.
+
 Lilita One — SIL Open Font License 1.1
 Copyright (c) 2011 Juan Montoreano (juan@remolacha.biz), 
 with Reserved Font Name Lilita

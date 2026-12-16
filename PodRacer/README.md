@@ -46,7 +46,7 @@ Obre aquesta carpeta a Unity Hub amb Unity **6000.6.10f1** i el mòdul WebGL. Pe
 Obre el QR de la teva carta per consultar les teves peces. Afegeix el GLB amb el nom `curs-cognom-nom-peça.glb` a la carpeta del model de partida. A `UI`, substitueix els PNG assignats mantenint-ne el nom i les dimensions. Unity incorpora els fitxers al catàleg quan els detecta. Torna a prémer **Play** després de cada canvi.
 
 
-El garatge té tres selectors, **Personatge**, **Trineu** i **Animal**. El circuit local es tria al menú principal. Les peces de pista, els prefabs del mapa i els traçats són recursos interns a `Assets/SantaDrift/Circuits`.
+El garatge té tres selectors, **Personatge**, **Trineu** i **Animal**. Hi ha deu conductors disponibles i a la graella sempre hi ha vuit trineus. El circuit local es tria al menú principal. Les peces de pista, els prefabs del mapa i els traçats són recursos interns a `Assets/SantaDrift/Circuits`.
 
 Per afegir un animal, desa un GLB o glTF amb un nom propi a `Assets/ALUMNAT/ANIMALS`, per exemple `animal-guineu.glb`. Unity l’incorpora al selector **Animal** amb el nom del fitxer. En una partida en línia veuràs el teu animal nou i els altres jugadors el veuran com una parella de rens.
 

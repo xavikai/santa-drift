@@ -29,6 +29,17 @@ public static class AlumnatChecks
             AssetDatabase.Refresh();
         }
         var catalog = AlumnatImport.Rebuild();
+        foreach (var key in Art.ConductorSlots.Concat(new[] { "animal-ren", "animal-husky", "animal-camell" }))
+        {
+            var entry = catalog.FindModel(key);
+            Check(entry?.model != null, $"selectable {key} has a model");
+            var skins = entry.model.GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            var boneNames = skins.SelectMany(skin => skin.bones).Where(bone => bone).Select(bone => bone.name).ToHashSet();
+            var bones = Slot.Find(key).Rig == Rig.Animal
+                ? Slot.AnimalBones.Where(bone => bone != "cua")
+                : Slot.ConductorBones.Take(3);
+            Check(skins.Length > 0 && bones.All(boneNames.Contains), $"selectable {key} has the game rig");
+        }
         Check(catalog && catalog.palette && catalog.palette.isReadable, "student catalog and readable palette");
         GameObject Ref(string key) => AssetDatabase.LoadAssetAtPath<GameObject>($"{References}/{key}.glb");
         var ren = Ref("animal-ren");

@@ -66,6 +66,23 @@ public partial class Race : Node3D
         if(Online.Active){Online.UpdateLocalStyle();RoomOpen=true;return;}
         Start();
     }
+
+    void AssignLocalRivals()
+    {
+        int count = Art.ConductorSlots.Length;
+        int character = SnowTrack.Circuit % count;
+        foreach (var racer in Racers)
+        {
+            if (racer == Player) continue;
+            if (character == Player.CharacterIndex) character = (character + 1) % count;
+            if (racer.CharacterIndex != character)
+            {
+                racer.CharacterIndex = character;
+                racer.RebuildAppearance();
+            }
+            character = (character + 1) % count;
+        }
+    }
     public FestiveAudio Sound;
     public SnowEffects Snow;
     public float Elapsed, Countdown = 3.5f;
@@ -215,7 +232,12 @@ public partial class Race : Node3D
     }
     // Càmera de seguiment (m): distància darrere el trineu, alçada i punt on mira per davant.
     public const float CameraBack = 6.6f, CameraHeight = 3.7f, CameraAim = 9f;
-    public void Start() { Started = true; Paused = false; }
+    public void Start()
+    {
+        if (!Online.Active) AssignLocalRivals();
+        Started = true;
+        Paused = false;
+    }
     public void Toast(string text, float seconds) { Message = text; MessageTime = seconds; }
     public override void _UnhandledInput(InputEvent input)
     {

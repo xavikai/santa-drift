@@ -50,7 +50,7 @@ public static partial class Art
     }
 
     public static readonly string[] SleighSlots = { "trineu-classic", "trineu-esportiu", "trineu-caramel" };
-    public static readonly string[] ConductorSlots = { "conductor-pare-noel", "conductor-mare-noel", "conductor-elf", "conductor-ninot-de-neu", "conductor-caganer", "conductor-tio", "conductor-rei-melcior", "conductor-08" };
+    public static readonly string[] ConductorSlots = { "conductor-pare-noel", "conductor-mare-noel", "conductor-elf", "conductor-ninot-de-neu", "conductor-caganer", "conductor-tio", "conductor-rei-melcior", "conductor-08", "conductor-spiderman-elf", "conductor-miku" };
     // Seient del trineu: on es posa la base del conductor de l'alumnat.
     public static readonly Vector3 SeatPoint = new(0, .62f, -.15f);
 

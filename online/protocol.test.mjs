@@ -15,7 +15,11 @@ const sessions=new Map(),messages=new Map();
 const io={code:'A1B2C3',peers:()=>[...sessions],session:s=>sessions.get(s),save:(s,p)=>sessions.set(s,structuredClone(p)),remove:s=>sessions.delete(s),send:(s,p)=>{if(!messages.has(s))messages.set(s,[]);messages.get(s).push(p);},close:s=>sessions.delete(s),persist:async()=>{},alarm:async()=>{},randomCircuit:()=>2};
 const room=new RoomProtocol(io);let players=[];const style=[6,5,2,2,3,2];
 const send=(s,p)=>room.receive(s,JSON.stringify(p));const last=(s,op)=>messages.get(s)?.filter(x=>x.op===op).at(-1);
-for(let i=0;i<8;i++){let s={id:i};players.push(s);await send(s,{op:i===0?'create':'join',name:'Noel'+i,style});assert.equal(last(s,'welcome').slot,i);}
+for(let i=0;i<8;i++){let s={id:i};players.push(s);await send(s,{op:i===0?'create':'join',name:'Noel'+i,style,characters:i===0?10:undefined});assert.equal(last(s,'welcome').slot,i);}
+assert.equal(last(players[0], 'welcome').characters, 10);
+await send(players[0], {op:'style', style:[9,5,2,2,3,2]});
+assert.deepEqual(last(players[0], 'roster').players[0].Style, [9,5,2,2,3,2]);
+assert.deepEqual(last(players[1], 'roster').players[0].Style, [0,5,2,2,3,2]);
 const extra={};await send(extra,{op:'join',name:'Extra',style});assert.match(last(extra,'error').message,/plena/);assert.equal(room.peers().length,8);
 await send(players[0],{op:'start'});assert.equal(room.meta.racing,false);
 for(let s of players)await send(s,{op:'ready',ready:true});await send(players[1],{op:'start'});assert.equal(room.meta.racing,false);

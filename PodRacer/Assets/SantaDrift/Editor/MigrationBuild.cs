@@ -14,13 +14,17 @@ public static class MigrationBuild {
  [MenuItem("Santa Drift/Validate migrated game")]
  public static void Validate(){Directory.CreateDirectory("work");EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);var boot=new GameObject("Migration checks").AddComponent<FullRaceBootstrap>();boot.Palette=AssetDatabase.LoadAssetAtPath<WinterPalette>("Assets/SantaDrift/Generated/WinterPalette.asset");boot.Initialize(true);var r=boot.Race;var p=r.Player;
  Check(r.Racers.Count==8,"eight racers");Check(r.MysteryBoxes.Count==15,"fifteen surprise boxes");Check(r.Tions.Count==2,"two Tio stations");
- Check(GarageConfig.Options[0].Length==8 && Art.ConductorSlots.Length==8,"eight character slots");
- Check(OnlineSession.ValidStyle(new[]{7,0,0,0,0,0})&&!OnlineSession.ValidStyle(new[]{8,0,0,0,0,0}),"eighth character accepted online");
+ Check(GarageConfig.Options[0].Length==10 && Art.ConductorSlots.Length==10,"ten selectable drivers");
+ Check(OnlineSession.ValidStyle(new[]{9,0,0,0,0,0})&&!OnlineSession.ValidStyle(new[]{10,0,0,0,0,0}),"ten drivers accepted online");
  r.ChooseLocal(0);
  r.Garage.Row=0;r.Garage.HandleKey(G.Key.Up);Check(r.Garage.Row==2,"garage keyboard wraps across three selectors");
  r.Garage.Change(1,1);Check(r.Appearance.Values[GarageConfig.SleighField]==1,"middle selector changes the sleigh");
  r.Garage.Change(1,-1);
- r.Garage.Change(2,1);r.Garage.Change(0,-1);Check(r.Player.CharacterIndex==GarageConfig.ClassCharacter && r.Appearance.Values[GarageConfig.AnimalField]==1,"eighth character selectable without changing the animal");
+ r.Garage.Change(2,1);r.Garage.Change(0,-1);
+ Check(r.Player.CharacterIndex==9 && r.Appearance.Values[GarageConfig.AnimalField]==1,"tenth driver selectable without changing the animal");
+ r.Start();
+ Check(r.Racers.Count==8&&r.Racers.Select(s=>s.CharacterIndex).Distinct().Count()==8&&r.Player.CharacterIndex==9,"eight distinct drivers on the grid");
+ r.Reset();
  r.Garage.Change(0,1);r.Garage.Change(2,-1);
  ValidateFlightEnergy(r);
  // Measure steering against the actual Unity chase-camera right vector, rather than a world axis.

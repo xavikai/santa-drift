@@ -12,11 +12,11 @@ using System.Threading.Tasks;
 using System.Text;
 #endif
 namespace SantaDrift {
-[Serializable] public sealed class NetPacket {public string op="",code="",name="",data="",message="";public int peer,slot,circuit,round,seq,action;public int[] style;public RoomPlayer[] players;public bool ready,throttle,brake,drift,manual;public float steer,climb,level=-1;}
+[Serializable] public sealed class NetPacket {public string op="",code="",name="",data="",message="";public int peer,slot,circuit,round,seq,action,characters;public int[] style;public RoomPlayer[] players;public bool ready,throttle,brake,drift,manual;public float steer,climb,level=-1;}
 public sealed class OnlineSession:Node {
  public Race Race;public bool Active{get;private set;}public bool IsHost{get;private set;}public bool IsClient=>Active&&!IsHost;public bool InMatch{get;private set;}public bool Connecting{get;private set;}public bool CanStart=>IsHost&&!InMatch&&Players.Count>=2&&Players.All(p=>p.Ready);
  public string Status="Crea una sala o entra amb un codi.",Code="",Endpoint="",LocalName="Noel";public int LocalSlot,Round,Circuit,ReceivedFrames;public readonly List<RoomPlayer> Players=new();public readonly ConcurrentQueue<string> Inbox=new();
- float clock,lastFrame,lastInput,connectingAt,lastHeartbeat;int peer,sequence,lastSequence=-1;string connectOp,requestedCode;readonly Dictionary<int,float> lastControls=new();
+ float clock,lastFrame,lastInput,connectingAt,lastHeartbeat;int peer,sequence,lastSequence=-1,roomCharacterCount=GarageConfig.LegacyCharacterCount;string connectOp,requestedCode;readonly Dictionary<int,float> lastControls=new();
 #if UNITY_WEBGL && !UNITY_EDITOR
  [DllImport("__Internal")]static extern void SantaDriftConnect(string url,string receiver);
  [DllImport("__Internal")]static extern void SantaDriftSend(string json);
@@ -55,8 +55,16 @@ public sealed class OnlineSession:Node {
   else if(clock-lastInput>=1f/30-.0001f){lastInput=clock;var c=Race.OnlineMenuOpen?DriveInput.Stopped:DriveInput.Keyboard();Send(new NetPacket{op="input",steer=c.Steer,throttle=c.Throttle,brake=c.Brake,drift=c.Drift,climb=c.Climb,manual=!c.AutoAltitude,level=c.Level});}
  }
  void Receive(NetPacket m){switch(m.op){
- case "connected":Send(new NetPacket{op=connectOp,code=requestedCode,name=LocalName,style=Race.Appearance.OnlineStyle()});break;
- case "welcome":Connecting=false;Active=true;peer=m.peer;LocalSlot=m.slot;IsHost=peer==1;Code=m.code;Race.ModeScreen=false;Race.RoomOpen=true;Status="Sala "+Code+" · Comparteix el codi.";break;
+ case "connected":
+  Send(new NetPacket{op=connectOp,code=requestedCode,name=LocalName,
+   characters=Art.ConductorSlots.Length,style=Race.Appearance.OnlineStyle(GarageConfig.LegacyCharacterCount)});
+  break;
+ case "welcome":Connecting=false;Active=true;peer=m.peer;LocalSlot=m.slot;IsHost=peer==1;Code=m.code;Race.ModeScreen=false;Race.RoomOpen=true;Status="Sala "+Code+" · Comparteix el codi.";
+  roomCharacterCount = Mathf.Clamp(m.characters, GarageConfig.LegacyCharacterCount, Art.ConductorSlots.Length);
+  int selectedCharacter = Race.Appearance.Values[GarageConfig.CharacterField];
+  if (selectedCharacter >= GarageConfig.LegacyCharacterCount && selectedCharacter < roomCharacterCount)
+   UpdateLocalStyle();
+  break;
  case "roster":Players.Clear();if(m.players!=null)Players.AddRange(m.players);if(Active&&!InMatch)ApplyRoster();break;
  case "prepare":Round=m.round;Circuit=m.circuit;lastSequence=-1;sequence=0;InMatch=false;Race.ChangeCircuit(Circuit);Race.Reset();ApplyRoster();Race.RoomOpen=true;Status="Preparant "+SnowTrack.CircuitName+"…";SantaDrift.UnityDemo.FullRaceBootstrap.Current?.BatchWorld();Send(new NetPacket{op="loaded"});break;
  case "start":InMatch=true;Race.RoomOpen=Race.ModeScreen=Race.OnlineMenuOpen=false;Race.Start();break;
@@ -69,7 +77,7 @@ public sealed class OnlineSession:Node {
  case "error":Status=m.message;if(!Active)Connecting=false;break;
  case "closed":if(Active||Connecting){bool joining=Connecting&&!Active;Leave();if(joining)StayInRoom("No s'ha pogut connectar amb la sala. Revisa la connexió i torna-ho a provar.");else Status="S'ha tancat la connexió amb la sala.";}break;
  }}
- void ApplyRoster(){for(int i=0;i<Race.Racers.Count;i++){var s=Race.Racers[i];var p=Players.FirstOrDefault(p=>p.Slot==i);s.IsPlayer=i==LocalSlot;s.RemoteHuman=p!=null&&i!=LocalSlot;s.DriverName=p?.Name??Race.RacerNames[i];if(p!=null&&ValidStyle(p.Style)){var style=p.Style;s.CharacterIndex=style[0];s.Paint=GarageConfig.Paints[style[1]];s.StyleIndex=style[2];s.TrimIndex=style[3];s.AnimalKind=RosterAnimal(s.IsPlayer,style);s.RebuildAppearance();}s.RefreshName();}Race.Player=Race.Racers[LocalSlot];}
+ void ApplyRoster(){for(int i=0;i<Race.Racers.Count;i++){var s=Race.Racers[i];var p=Players.FirstOrDefault(p=>p.Slot==i);s.IsPlayer=i==LocalSlot;s.RemoteHuman=p!=null&&i!=LocalSlot;s.DriverName=p?.Name??Race.RacerNames[i];if(p!=null&&ValidStyle(p.Style)){var style=p.Style;s.CharacterIndex=s.IsPlayer?Race.Appearance.Values[GarageConfig.CharacterField]:style[GarageConfig.CharacterField];s.Paint=GarageConfig.Paints[style[1]];s.StyleIndex=style[2];s.TrimIndex=style[3];s.AnimalKind=RosterAnimal(s.IsPlayer,style);s.RebuildAppearance();}s.RefreshName();}Race.Player=Race.Racers[LocalSlot];}
  int RosterAnimal(bool isLocal, int[] style)
  {
   int localAnimal = Race.Appearance.Values[GarageConfig.AnimalField];
@@ -79,7 +87,7 @@ public sealed class OnlineSession:Node {
  void StayInRoom(string message){Race.ModeScreen=false;Race.RoomOpen=true;Status=message;}
  public static bool ValidStyle(int[] a)=>a!=null&&a.Length==6&&a.Select((v,i)=>v>=0&&v<GarageConfig.Options[i].Length).All(v=>v);
  public void Ready(bool ready)=>Send(new NetPacket{op="ready",ready=ready});public void StartRace(){if(CanStart)Send(new NetPacket{op="start"});}public void ReturnToRoom(){if(IsHost)Send(new NetPacket{op="lobby"});}
- public void UpdateLocalStyle()=>Send(new NetPacket{op="style",style=Race.Appearance.OnlineStyle()});
+ public void UpdateLocalStyle()=>Send(new NetPacket{op="style",style=Race.Appearance.OnlineStyle(roomCharacterCount)});
  public void Notify(int slot,string text,float seconds)=>Send(new NetPacket{op="notice",slot=slot,message=text});
  public void SendAction(int action){if(IsHost)Action(Race.Player,action);else Send(new NetPacket{op="action",action=action});}
  void Action(Sleigh s,int action){if(!InMatch||!Race.Started||Race.Countdown>0||Race.Finished||s.FinishTime>=0||s.Stun>0)return;if(action==1)Race.ThrowGift(s);if(action==2)Race.UseAbility(s);if(action==3){float t=SnowTrack.Nearest(s.Position);s.Reposition(t,SnowTrack.DividerHalf(t)>.05f?SnowTrack.BranchCenter(s.LaneSide):0);}}

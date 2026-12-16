@@ -589,7 +589,7 @@ namespace SantaDrift.UnityDemo
         {
             pauseDim = Box(root, "dim");
             pauseDim.pickingMode = PickingMode.Position;
-            var pause = Box(pauseDim, "modal");
+            var pause = Box(pauseDim, "modal modal--pause");
             Title(pause, "PAUSA", "title");
             Txt(pause, "El Nadal pot esperar un moment.", "lead");
             Btn(pause, "CONTINUA", () => R.Paused = false, "btn btn--primary");
@@ -940,7 +940,10 @@ namespace SantaDrift.UnityDemo
                 var p = net.Players.FirstOrDefault(x => x.Slot == i);
                 bool me = p != null && i == net.LocalSlot;
                 Set(slotNames[i], p == null ? "Màquina" : p.Name + (me ? " (tu)" : ""));
-                string character = p != null && Game.OnlineSession.ValidStyle(p.Style) ? Game.GarageConfig.OptionName(0, p.Style[0]) : "";
+                int field = Game.GarageConfig.CharacterField;
+                string character = p != null && Game.OnlineSession.ValidStyle(p.Style)
+                    ? Game.GarageConfig.OptionName(field, p.Slot == net.LocalSlot ? R.Appearance.Values[field] : p.Style[field])
+                    : "";
                 Set(slotDetails[i], p == null ? "Plaça lliure" : $"{character}{(character.Length > 0 ? " · " : "")}{(p.Ready ? "PREPARAT" : "Preparant…")}");
                 slots[i].EnableInClassList("slot--human", p != null);
                 slots[i].EnableInClassList("slot--ready", p?.Ready == true);
